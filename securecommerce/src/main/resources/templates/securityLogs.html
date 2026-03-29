@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Logs - Magazin Secure</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <style>
+        body { background: #1a1a2e; color: #fff; min-height: 100vh; }
+        .navbar { background: #16213e; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        .navbar-brand { font-weight: bold; letter-spacing: 1px; color: #e94560 !important; }
+        .card { background: #0f3460; border-radius: 15px; border: 1px solid #e94560; box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2); }
+        .table { color: #fff; }
+        .table thead th { background-color: #e94560; color: white; border: none; }
+        .table-hover tbody tr:hover { background-color: rgba(233, 69, 96, 0.1); color: white; }
+        .payload-box { background: #1a1a2e; border: 1px solid #dc3545; border-radius: 5px; padding: 5px; font-family: monospace; color: #ff6b6b; word-break: break-all; }
+
+        /* Stiluri noi pentru butoanele de export integrate în tema ta */
+        .btn-export-pdf { background-color: #ff4757; color: white; border: none; font-weight: bold; border-radius: 8px; transition: 0.3s; }
+        .btn-export-pdf:hover { background-color: #ff6b81; color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4); }
+        .btn-export-excel { background-color: #2ed573; color: white; border: none; font-weight: bold; border-radius: 8px; transition: 0.3s; }
+        .btn-export-excel:hover { background-color: #7bed9f; color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(46, 213, 115, 0.4); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/admin}"><i class="fas fa-shield-virus"></i> Cybersecurity Audit Panel</a>
+        <a class="btn btn-outline-light" th:href="@{/admin}" style="border-radius: 20px;"><i class="fas fa-arrow-left"></i> Înapoi</a>
+    </div>
+</nav>
+
+<div class="container-fluid px-4">
+    <div class="card p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <h2 style="color: #e94560; font-weight: bold; margin: 0;">
+                <i class="fas fa-radiation-alt fa-spin" style="animation-duration: 3s;"></i> Atacuri Respinse de Sistem
+            </h2>
+
+            <div class="export-buttons mt-3 mt-md-0">
+                <button onclick="exportToPDF()" class="btn btn-export-pdf mr-2 px-3 py-2">
+                    <i class="fas fa-file-pdf"></i> Exportă PDF
+                </button>
+                <button onclick="exportToExcel()" class="btn btn-export-excel px-3 py-2">
+                    <i class="fas fa-file-excel"></i> Exportă Excel
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive" id="printArea">
+            <div id="pdfHeader" style="display: none; text-align: center; margin-bottom: 20px; padding-top: 20px; color: #fff;">
+                <h2 style="color: #e94560;">Raport Oficial de Securitate Cibernetică</h2>
+                <p>Generat la data: <span id="currentDate" style="font-weight: bold;"></span></p>
+                <hr style="border-color: #e94560;">
+            </div>
+
+            <table class="table table-hover align-middle text-center" id="auditTable">
+                <thead>
+                <tr>
+                    <th>ID Alertă</th>
+                    <th>Data și Ora</th>
+                    <th>Severitate</th>
+                    <th>Tip Atac</th>
+                    <th>Endpoint Vizat</th>
+                    <th>IP Atacator</th>
+                    <th>Codul Malițios (Payload)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="log : ${logs}">
+                    <td th:text="'#' + ${log.id}">1</td>
+                    <td th:text="${#temporals.format(log.timestamp, 'dd-MM-yyyy HH:mm:ss')}">Data</td>
+                    <td>
+                        <span th:if="${log.severity == 'CRITICAL'}" class="badge badge-danger p-2">CRITIC</span>
+                        <span th:if="${log.severity == 'HIGH'}" class="badge badge-warning p-2">RIDICAT</span>
+                    </td>
+                    <td><strong th:text="${log.attackType}" style="color: #ff6b6b;">XSS</strong></td>
+                    <td th:text="${log.endpointVizat}">/shop</td>
+                    <td><span class="badge badge-secondary p-2" th:text="${log.ipAddress}">127.0.0.1</span></td>
+                    <td class="text-left">
+                        <div class="payload-box" th:text="${log.maliciousPayload}">Payload</div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${logs.isEmpty()}" class="text-center mt-5 mb-4" style="color: #4cd137;">
+                <i class="fas fa-check-circle fa-4x mb-3"></i>
+                <h5>Sistemul este curat. Niciun atac detectat.</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Setăm data curentă pentru antetul PDF-ului
+    document.getElementById('currentDate').innerText = new Date().toLocaleString('ro-RO');
+
+    // Funcția MAGICĂ pentru PDF
+    function exportToPDF() {
+        const element = document.getElementById('printArea');
+        const pdfHeader = document.getElementById('pdfHeader');
+
+        pdfHeader.style.display = 'block'; // Arătăm antetul pentru PDF
+
+        const opt = {
+            margin:       10,
+            filename:     'Raport_Securitate_Licenta.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, backgroundColor: '#0f3460' }, // Păstrăm culoarea fundalului cardului
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' }
+        };
+
+        html2pdf().set(opt).from(element).save().then(() => {
+            pdfHeader.style.display = 'none'; // Ascundem antetul la loc
+        });
+    }
+
+    // Funcția MAGICĂ pentru EXCEL
+    function exportToExcel() {
+        const table = document.getElementById('auditTable');
+        const wb = XLSX.utils.table_to_book(table, {sheet: "Loguri Securitate"});
+        XLSX.writeFile(wb, 'Audit_Securitate.xlsx');
+    }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

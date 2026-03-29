@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Interfata Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-header {
+            color: white;
+            padding: 40px 20px 30px 20px;
+            text-align: center;
+        }
+
+        .admin-header h2 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .admin-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .dashboard-container {
+            margin-bottom: 40px;
+            padding: 0 15px;
+            max-width: 100%;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            border-bottom: 3px solid white;
+            padding-bottom: 10px;
+        }
+
+        .admin-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            background: white;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-card .card-header {
+            border-bottom: 3px solid;
+            padding: 18px 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-card .card-icon {
+            font-size: 1.8rem;
+        }
+
+        .admin-card .card-body {
+            padding: 20px 15px;
+        }
+
+        .admin-card .card-text {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-group-custom .btn {
+            flex: 0 1 auto;
+            min-width: 150px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+        }
+
+        .btn-group-custom .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- CULORI SPECIFICE PENTRU FIECARE CARD --- */
+        .card-categories .card-header {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white; border-color: #667eea;
+        }
+        .card-products .card-header {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            color: white; border-color: #f5576c;
+        }
+        .card-stickers .card-header {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white; border-color: #4facfe;
+        }
+        .card-orders .card-header {
+            background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+            color: white; border-color: #fa709a; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .card-security .card-header {
+            background: linear-gradient(90deg, #ff0844 0%, #ffb199 100%);
+            color: white; border-color: #ff0844;
+        }
+
+        /* Culori butoane generice */
+        .btn-view { background: #667eea; color: white; }
+        .btn-view:hover { background: #5568d3; color: white; }
+        .btn-add { background: #4CAF50; color: white; }
+        .btn-add:hover { background: #45a049; color: white; }
+        .btn-add-pink { background: #f5576c; color: white; }
+        .btn-add-pink:hover { background: #e3475c; color: white; }
+
+        @media (max-width: 768px) {
+            .admin-header h2 { font-size: 1.8rem; }
+            .admin-header p { font-size: 0.9rem; }
+            .section-title { font-size: 1.3rem; }
+            .admin-card .card-header { font-size: 1rem; padding: 15px 12px; }
+            .btn-group-custom .btn { min-width: 100%; }
+        }
+
+        /* Efect de ridicare pentru mini-statistici */
+        .card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark">
+    <a class="navbar-brand" href="/admin">
+        <i class="fas fa-shield-alt"></i>Interfata Admin
+    </a>
+</nav>
+
+<div class="container dashboard-container">
+    <div class="admin-header">
+        <h2>Bine ai venit, Administrator!</h2>
+        <p>Gestionează categoriile, produsele, stickerele, comenzile și securitatea din magazin!</p>
+    </div>
+
+    <div th:if="${param.settingsSaved}" class="alert alert-success text-center"><i class="fas fa-check-circle"></i> Setările magazinului au fost actualizate cu succes!</div>
+
+    <div class="row mb-5 mt-2">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow border-0 h-100" style="border-radius: 12px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; transition: transform 0.3s ease;">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-wallet fa-2x mb-3" style="opacity: 0.8;"></i>
+                    <h3 class="font-weight-bold mb-0" th:text="${totalRevenue} + ' RON'">0 RON</h3>
+                    <p class="mb-0 mt-1" style="font-size: 0.95rem; opacity: 0.9;">Vânzări Totale</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow border-0 h-100" style="border-radius: 12px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; transition: transform 0.3s ease;">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-shopping-bag fa-2x mb-3" style="opacity: 0.8;"></i>
+                    <h3 class="font-weight-bold mb-0" th:text="${totalOrders}">0</h3>
+                    <p class="mb-0 mt-1" style="font-size: 0.95rem; opacity: 0.9;">Comenzi Finalizate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow border-0 h-100" style="border-radius: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; transition: transform 0.3s ease;">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-users fa-2x mb-3" style="opacity: 0.8;"></i>
+                    <h3 class="font-weight-bold mb-0" th:text="${totalUsers}">0</h3>
+                    <p class="mb-0 mt-1" style="font-size: 0.95rem; opacity: 0.9;">Clienți Înregistrați</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card shadow border-0 h-100" style="border-radius: 12px; background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); color: white; transition: transform 0.3s ease;">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-shield-virus fa-2x mb-3" style="opacity: 0.8;"></i>
+                    <h3 class="font-weight-bold mb-0" th:text="${totalAlerts}">0</h3>
+                    <p class="mb-0 mt-1" style="font-size: 0.95rem; opacity: 0.9;">Atacuri Blocate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-8 mb-4">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-header bg-white" style="border-bottom: 2px solid #f4f4f4; padding: 20px;">
+                    <h5 class="mb-0 font-weight-bold" style="color: #34495e;"><i class="fas fa-chart-line" style="color: #667eea;"></i> Evoluție Vânzări (Ultimele 7 zile)</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0" style="border-radius: 12px;">
+                <div class="card-header bg-white" style="border-bottom: 2px solid #f4f4f4; padding: 20px;">
+                    <h5 class="mb-0 font-weight-bold" style="color: #34495e;"><i class="fas fa-chart-pie" style="color: #ff0844;"></i> Distribuție Atacuri</h5>
+                </div>
+                <div class="card-body d-flex justify-content-center">
+                    <canvas id="securityChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-layer-group"></i> Gestionare Categorii</h3>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card admin-card card-categories">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-list"></i></span>
+                    <span>Toate Categoriile</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Vizualizează, editează și șterge categoriile de produse din magazin.</p>
+                    <div class="btn-group-custom">
+                        <a href="/admin/categories" class="btn btn-view"><i class="fas fa-eye"></i> Vezi Categorii</a>
+                        <a href="/admin/categories/add" class="btn btn-add"><i class="fas fa-plus"></i> Adaugă</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-box"></i> Gestionare Produse</h3>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card admin-card card-products">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-shopping-bag"></i></span>
+                    <span>Toate Produsele</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Vizualizează, editează și șterge produsele din catalogul magazinului.</p>
+                    <div class="btn-group-custom">
+                        <a href="/admin/products" class="btn btn-view"><i class="fas fa-eye"></i> Vezi Produse</a>
+                        <a href="/admin/products/add" class="btn btn-add-pink"><i class="fas fa-plus"></i> Adaugă</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-star"></i> Gestionare Stickere</h3>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card admin-card card-stickers">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-image"></i></span>
+                    <span>Toate Stickerele</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Vizualizează, șterge și rulează importul automat pentru elementele de design (stickere).</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/stickers}" class="btn text-white" style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-eye"></i> Vezi Stickere
+                        </a>
+                        <a th:href="@{/admin/import-stickere}" class="btn btn-success">
+                            <i class="fas fa-sync"></i> Rulează Import
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-shopping-cart"></i> Gestionare Comenzi</h3>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card admin-card card-orders">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-truck"></i></span>
+                    <span>Toate Comenzile</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Vizualizează comenzile plasate de clienți, adresele de livrare și design-urile personalizate generate.</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/orders}" class="btn text-white" style="background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-list-alt"></i> Vezi Comenzi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-tags"></i> Marketing & Promoții</h3>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card admin-card" style="border-left: 5px solid #f6d365 !important;">
+                <div class="card-header" style="background: linear-gradient(90deg, #f6d365 0%, #fda085 100%); color: white;">
+                    <span class="card-icon"><i class="fas fa-ticket-alt"></i></span>
+                    <span style="text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">Coduri de Reducere</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Generează și gestionează voucherele promoționale pe care clienții le pot folosi la finalizarea comenzii.</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/vouchers}" class="btn text-dark font-weight-bold" style="background: #f6d365;">
+                            <i class="fas fa-tags"></i> Gestionează Vouchere
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-shield-virus"></i> Cybersecurity Hub</h3>
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card admin-card card-security">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-user-secret"></i></span>
+                    <span>Jurnal de Securitate (Audit)</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Monitorizează atacurile blocate (XSS, SQLi), adresele IP suspecte și nivelul de amenințare asupra magazinului.</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/security-logs}" class="btn text-white" style="background: #dc3545;">
+                            <i class="fas fa-bug"></i> Vezi Alerte Blocate
+                        </a>
+                        <a th:href="@{/admin/blacklist}" class="btn text-white mt-2" style="background: #333;">
+                            <i class="fas fa-ban"></i> IP Blacklist
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title mt-4"><i class="fas fa-cogs"></i> Setări Platformă & AI</h3>
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card admin-card" style="border-left: 5px solid #6c5ce7 !important;">
+                <div class="card-header" style="background: linear-gradient(90deg, #6c5ce7 0%, #a29bfe 100%); color: white;">
+                    <span class="card-icon"><i class="fas fa-robot"></i></span>
+                    <span>Configurare Magazin & Inteligență Artificială</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Modifică taxa de personalizare a produselor și actualizează token-ul de securitate pentru generarea imaginilor cu AI.</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/settings}" class="btn text-white" style="background: #6c5ce7;">
+                            <i class="fas fa-sliders-h"></i> Deschide Setările
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="section-title"><i class="fas fa-users"></i> Gestionare Utilizatori</h3>
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card admin-card">
+                <div class="card-header" style="background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); color: white; border-bottom: 3px solid #11998e;">
+                    <span class="card-icon"><i class="fas fa-users-cog"></i></span>
+                    <span>Toți Utilizatorii</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Vizualizează clienții înregistrați, gestionează conturile și elimină utilizatorii suspecți.</p>
+                    <div class="btn-group-custom">
+                        <a th:href="@{/admin/users}" class="btn text-white" style="background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);">
+                            <i class="fas fa-users"></i> Vezi Utilizatori
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.2);">
+        <a href="/logout" class="btn btn-light btn-lg" style="border-radius: 20px; font-weight: bold; color: #764ba2;">
+            <i class="fas fa-sign-out-alt"></i> Deconectare
+        </a>
+        <a href="/" class="btn btn-outline-light btn-lg ml-2" style="border-radius: 20px; font-weight: bold;">
+            <i class="fas fa-store"></i> Înapoi la Magazin
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // 1. GRAFICUL DE VÂNZĂRI - 100% DINAMIC
+    // Preluăm datele calculate în Java direct în Javascript prin Thymeleaf
+    const dynamicLabels = /*[[${daysLabels}]]*/ ['Luni', 'Marti'];
+    const dynamicData = /*[[${salesData}]]*/ [0, 0];
+
+    const ctxSales = document.getElementById('salesChart').getContext('2d');
+    let gradientSales = ctxSales.createLinearGradient(0, 0, 0, 400);
+    gradientSales.addColorStop(0, 'rgba(102, 126, 234, 0.8)');
+    gradientSales.addColorStop(1, 'rgba(118, 75, 162, 0.8)');
+
+    const salesChart = new Chart(ctxSales, {
+        type: 'bar',
+        data: {
+            labels: dynamicLabels, // Etichetele dinamice (ex: 22/03, 23/03)
+            datasets: [{
+                label: 'Încasări (RON)',
+                data: dynamicData,     // Banii reali din baza de date
+                backgroundColor: gradientSales,
+                borderRadius: 6,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [5, 5], color: '#e9ecef' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 2. GRAFICUL DE SECURITATE (Rămâne neschimbat momentan)
+    const ctxSecurity = document.getElementById('securityChart').getContext('2d');
+    const securityChart = new Chart(ctxSecurity, {
+        type: 'doughnut',
+        data: {
+            labels: ['SQL Injection', 'XSS Attacks', 'DDoS Attempts', 'Altele'],
+            datasets: [{
+                data: [45, 30, 15, 10],
+                backgroundColor: ['#ff0844', '#ffb199', '#f5576c', '#34495e'],
+                borderWidth: 2, borderColor: '#ffffff', hoverOffset: 5
+            }]
+        },
+        options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+    });
+
+    /*]]>*/
+</script>
+</body>
+</html>

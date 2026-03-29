@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Coșul Meu - Magazin Secure</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .table thead th {
+            border: none;
+            font-weight: bold;
+            padding: 18px;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .table tbody td {
+            padding: 15px 18px;
+            vertical-align: middle;
+        }
+
+        .product-image {
+            max-height: 80px;
+            max-width: 80px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 12px;
+            padding: 60px 30px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h4 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+        }
+
+        .empty-state a {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .empty-state a:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+        }
+
+        .summary-card h5 {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #f5576c;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-checkout {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-checkout:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-continue {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-continue:hover {
+            background: #7f8c8d;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="fas fa-shield-alt"></i> SecureCommerce
+        </a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link active" th:href="@{/cart}">
+                <i class="fas fa-shopping-cart"></i> Coșul Meu
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Titlu -->
+    <h2 class="page-title">
+        <i class="fas fa-shopping-bag"></i> Coșul tău de cumpărături
+    </h2>
+
+    <div class="row">
+        <!-- Tabel Coș -->
+        <div class="col-md-8 mb-4">
+            <!-- Coș cu produse -->
+            <div th:if="${not cart.isEmpty()}" class="table-container">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-image"></i> Imagine</th>
+                            <th><i class="fas fa-cube"></i> Produs</th>
+                            <th><i class="fas fa-tag"></i> Preț</th>
+                            <th><i class="fas fa-cogs"></i> Acțiune</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item, iStat : ${cart}">
+                            <td>
+                                <img th:src="@{${'/productImages/' + item.imageName}}"
+                                     class="product-image" th:alt="${item.name}">
+                            </td>
+                            <td th:text="${item.name}">Produs</td>
+                            <td th:text="${item.price + ' RON'}">0</td>
+                            <td>
+                                <a th:href="@{/cart/removeItem/{index}(index=${iStat.index})}" class="btn btn-delete"
+                                   onclick="return confirm('Ești sigur că vrei să ștergi acest produs?')">
+                                    <i class="fas fa-trash"></i> Șterge
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Coș gol -->
+            <div th:if="${cart.isEmpty()}" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h4>Coșul tău este gol</h4>
+                <p>Adaugă produse și personalizează-le după cum îți place</p>
+                <a th:href="@{/shop}">
+                    <i class="fas fa-shopping-cart"></i> Mergi la Magazin
+                </a>
+            </div>
+        </div>
+
+        <!-- Sumar Comandă -->
+        <div class="col-md-4">
+            <div class="summary-card" th:if="${not cart.isEmpty()}">
+                <h5>
+                    <i class="fas fa-receipt"></i> Sumar Comandă
+                </h5>
+                <div class="summary-item">
+                    <span>Produse în coș:</span>
+                    <strong th:text="${cart.size()}">0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Subtotal:</span>
+                    <strong th:text="${total + ' RON'}">0 RON</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Livrare:</span>
+                    <span class="text-success"><strong>Gratis</strong></span>
+                </div>
+                <div class="summary-total">
+                    <span>Total de plată:</span>
+                    <strong th:text="${total + ' RON'}">0 RON</strong>
+                </div>
+                <a th:href="@{/checkout}" class="btn btn-checkout">
+                    <i class="fas fa-credit-card"></i> Plasează Comanda 🚀
+                </a>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a th:href="@{/shop}" class="btn btn-continue">
+                        <i class="fas fa-arrow-left"></i> Continuă cumpărăturile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Utilizatori - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+        .navbar { background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .navbar-brand { font-weight: bold; color: white !important; }
+        .page-container { margin-top: 40px; margin-bottom: 40px; }
+        .card-table { background: white; border-radius: 15px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; }
+        .card-header { background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); color: white; padding: 20px; font-weight: bold; font-size: 1.4rem; border-bottom: none; display: flex; align-items: center; justify-content: space-between; }
+        .table thead th { border-top: none; border-bottom: 2px solid #eee; color: #666; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; padding: 15px; }
+        .table tbody td { vertical-align: middle; padding: 15px; border-color: #f5f5f5; }
+        .table tbody tr:hover { background-color: #f8fcfb; }
+        .role-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .role-admin { background-color: #ffeaa7; color: #d63031; }
+        .role-user { background-color: #e0f7fa; color: #00acc1; }
+        .btn-delete { background-color: #ff7675; color: white; border-radius: 8px; border: none; transition: 0.3s; }
+        .btn-delete:hover { background-color: #d63031; color: white; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" th:href="@{/admin}"><i class="fas fa-shield-alt"></i> Admin Panel</a>
+        <a class="btn btn-outline-light" th:href="@{/admin}" style="border-radius: 20px;"><i class="fas fa-arrow-left"></i> Înapoi</a>
+    </div>
+</nav>
+
+<div class="container page-container">
+    <div class="card-table">
+        <div class="card-header">
+            <div><i class="fas fa-users-cog"></i> Gestionare Utilizatori Înregistrați</div>
+            <span class="badge badge-light" style="color: #11998e; font-size: 1rem;" th:text="${users.size()} + ' Conturi'">0 Conturi</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 text-center">
+                    <thead style="background-color: #fdfdfd;">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nume Complet</th>
+                        <th>Adresă Email</th>
+                        <th>Nivel Acces (Rol)</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td class="font-weight-bold" th:text="'#' + ${user.id}">1</td>
+
+                        <td>
+                            <span th:if="${user.lastName != null and user.firstName != null}" th:text="${user.lastName + ' ' + user.firstName}">Popescu Ion</span>
+                            <span th:if="${user.lastName == null or user.firstName == null}" class="text-muted font-italic">Nespecificat</span>
+                        </td>
+
+                        <td><i class="fas fa-envelope text-muted mr-2"></i><span th:text="${user.email}">email@test.com</span></td>
+                        <td>
+                                <span th:each="role : ${user.roles}">
+                                    <span th:if="${role.name == 'ROLE_ADMIN'}" class="role-badge role-admin"><i class="fas fa-crown"></i> Administrator</span>
+                                    <span th:if="${role.name == 'ROLE_USER'}" class="role-badge role-user"><i class="fas fa-user"></i> Client</span>
+                                </span>
+                        </td>
+
+                        <td>
+                                <span th:if="${user.email == #authentication.name}" class="text-muted small font-weight-bold">
+                                    <i class="fas fa-shield-alt"></i> Contul Tău (Protejat)
+                                </span>
+
+                            <div th:if="${user.email != #authentication.name}" class="d-flex justify-content-center align-items-center">
+
+                                <a th:if="${!user.roles.![name].contains('ROLE_ADMIN')}"
+                                   th:href="@{/admin/users/promote/{id}(id=${user.id})}"
+                                   class="btn btn-warning btn-sm mr-2"
+                                   style="border-radius: 8px; font-weight: bold; color: #333;"
+                                   onclick="return confirm('Ești sigur că vrei să îi dai acestui client drepturi depline de Administrator?');">
+                                    <i class="fas fa-arrow-up"></i> Promovează
+                                </a>
+
+                                <a th:href="@{/admin/users/delete/{id}(id=${user.id})}"
+                                   class="btn btn-delete btn-sm"
+                                   onclick="return confirm('Ești sigur că vrei să ștergi acest cont definitiv?');">
+                                    <i class="fas fa-trash-alt"></i> Șterge Cont
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${users.isEmpty()}" class="text-center p-5">
+                    <i class="fas fa-users-slash fa-4x mb-3 text-muted" style="opacity: 0.3;"></i>
+                    <h5 class="text-muted">Nu există niciun utilizator înregistrat momentan.</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

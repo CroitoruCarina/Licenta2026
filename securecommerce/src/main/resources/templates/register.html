@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Înregistrare - Magazin Secure</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
+        .register-container { background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); max-width: 500px; width: 100%; overflow: hidden; }
+        .register-header { background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%); color: white; padding: 40px 20px; text-align: center; }
+        .register-header h2 { font-weight: bold; margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.8rem; }
+        .register-header p { margin-top: 8px; opacity: 0.9; font-size: 0.95rem; }
+        .register-body { padding: 40px; }
+        .form-group label { font-weight: 600; color: #333; margin-bottom: 8px; }
+        .form-control { border-radius: 6px; border: 1px solid #ddd; padding: 12px 15px; font-size: 0.95rem; transition: all 0.3s ease; }
+        .form-control:focus { border-color: #f5576c; box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.1); }
+        .btn-register { background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%); color: white; border: none; padding: 12px; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; width: 100%; }
+        .btn-register:hover { color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4); }
+        .register-footer { text-align: center; padding-top: 20px; border-top: 1px solid #e0e0e0; margin-top: 20px; }
+        .register-footer a { color: #f5576c; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+        .register-footer a:hover { color: #e3475c; text-decoration: underline; }
+        .password-hint { font-size: 0.85rem; color: #999; margin-top: 4px; }
+    </style>
+</head>
+<body>
+<div class="register-container">
+    <div class="register-header">
+        <h2><i class="fas fa-user-plus"></i> Creează Cont</h2>
+        <p>Înregistrare Ușoară și Sigură</p>
+    </div>
+
+    <div class="register-body">
+        <form th:action="@{/register}" th:object="${user}" method="post">
+
+            <div class="row">
+                <div class="col-md-6 form-group">
+                    <label for="lastName"><i class="fas fa-id-card"></i> Nume</label>
+                    <input type="text" id="lastName" class="form-control" required th:field="*{lastName}" placeholder="Ex: Popescu">
+                </div>
+                <div class="col-md-6 form-group">
+                    <label for="firstName"><i class="fas fa-user"></i> Prenume</label>
+                    <input type="text" id="firstName" class="form-control" required th:field="*{firstName}" placeholder="Ex: Ion">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" name="email" id="email" class="form-control" required th:field="*{email}" placeholder="Introdu adresa de email">
+                <div class="password-hint"><i class="fas fa-info-circle"></i> Acest email va fi folosit pentru login</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Parolă</label>
+                <input type="password" name="password" id="password" class="form-control" required th:field="*{password}" placeholder="Alege o parolă sigură">
+                <div class="password-hint"><i class="fas fa-lock"></i> Parolă criptată cu BCrypt pentru protecție maximă</div>
+            </div>
+
+            <button type="submit" class="btn btn-register btn-lg mt-3">
+                <i class="fas fa-check-circle"></i> Înregistrare
+            </button>
+        </form>
+
+        <div class="register-footer">
+            <p class="mb-0">Ai deja cont? <a th:href="@{/login}"><i class="fas fa-sign-in-alt"></i> Loghează-te aici</a></p>
+            <div class="mt-2"><a th:href="@{/}" class="text-muted" style="font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Înapoi la magazin</a></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
