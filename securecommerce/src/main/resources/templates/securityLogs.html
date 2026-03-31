@@ -5,25 +5,26 @@
     <title>Security Logs - Magazin Secure</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
-        body { background: #1a1a2e; color: #fff; min-height: 100vh; }
-        .navbar { background: #16213e; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
-        .navbar-brand { font-weight: bold; letter-spacing: 1px; color: #e94560 !important; }
-        .card { background: #0f3460; border-radius: 15px; border: 1px solid #e94560; box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2); }
-        .table { color: #fff; }
-        .table thead th { background-color: #e94560; color: white; border: none; }
-        .table-hover tbody tr:hover { background-color: rgba(233, 69, 96, 0.1); color: white; }
-        .payload-box { background: #1a1a2e; border: 1px solid #dc3545; border-radius: 5px; padding: 5px; font-family: monospace; color: #ff6b6b; word-break: break-all; }
+        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); color: #000; min-height: 100vh; font-family: 'Montserrat', sans-serif; }
+        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        .navbar-brand { font-weight: 600; letter-spacing: 1px; color: white !important; text-transform: uppercase; }
+        .card { background: white; border-radius: 0; border: 1px solid #e5e5e5; box-shadow: none; }
+        .table { color: #000; }
+        .table thead th { background-color: white; color: #000; border: none; border-bottom: 1px solid #e5e5e5; text-transform: uppercase; letter-spacing: 1px; font-weight: 400; font-size: 0.75rem; }
+        .table-hover tbody tr:hover { background-color: #fafafa; color: #000; }
+        .payload-box { background: white; border: 1px solid #e5e5e5; border-radius: 0; padding: 5px; font-family: monospace; color: #000; word-break: break-all; font-size: 0.8rem; }
 
-        /* Stiluri noi pentru butoanele de export integrate în tema ta */
-        .btn-export-pdf { background-color: #ff4757; color: white; border: none; font-weight: bold; border-radius: 8px; transition: 0.3s; }
-        .btn-export-pdf:hover { background-color: #ff6b81; color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255, 71, 87, 0.4); }
-        .btn-export-excel { background-color: #2ed573; color: white; border: none; font-weight: bold; border-radius: 8px; transition: 0.3s; }
-        .btn-export-excel:hover { background-color: #7bed9f; color: white; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(46, 213, 115, 0.4); }
+        .btn-export-pdf { background-color: #000; color: white; border: none; font-weight: 400; border-radius: 0; transition: 0.2s; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        .btn-export-pdf:hover { background-color: #333; color: white; }
+        .btn-export-excel { background-color: #000; color: white; border: none; font-weight: 400; border-radius: 0; transition: 0.2s; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        .btn-export-excel:hover { background-color: #333; color: white; }
+        .badge { background: #000; color: white; text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 400; }
     </style>
 </head>
 <body>

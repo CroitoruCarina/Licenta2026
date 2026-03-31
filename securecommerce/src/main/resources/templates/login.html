@@ -5,25 +5,26 @@
     <title>Login - Securitate</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-        .login-container { background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); max-width: 450px; width: 100%; overflow: hidden; }
-        .login-header { background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
-        .login-header h2 { font-weight: bold; margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.8rem; }
-        .login-header p { margin-top: 8px; opacity: 0.9; font-size: 0.95rem; }
+        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; }
+        .login-container { background: white; border-radius: 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); max-width: 450px; width: 100%; overflow: hidden; border: 1px solid #e5e5e5; }
+        .login-header { background: #000; color: white; padding: 40px 20px; text-align: center; }
+        .login-header h2 { font-weight: 400; margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 1px; }
+        .login-header p { margin-top: 8px; opacity: 0.9; font-size: 0.85rem; letter-spacing: 0.5px; }
         .login-body { padding: 40px; }
-        .form-group label { font-weight: 600; color: #333; margin-bottom: 8px; }
-        .form-control { border-radius: 6px; border: 1px solid #ddd; padding: 12px 15px; font-size: 0.95rem; transition: all 0.3s ease; }
-        .form-control:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
-        .btn-login { background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 12px; font-weight: 600; border-radius: 6px; transition: all 0.3s ease; width: 100%; }
-        .btn-login:hover { color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
-        .alert { border-radius: 8px; border-left: 4px solid; margin-bottom: 20px; }
-        .alert-danger { border-left-color: #e74c3c; }
-        .alert-success { border-left-color: #4CAF50; }
-        .login-footer { text-align: center; padding-top: 20px; border-top: 1px solid #e0e0e0; margin-top: 20px; }
-        .login-footer a { color: #667eea; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
-        .login-footer a:hover { color: #764ba2; text-decoration: underline; }
-        .form-group input::placeholder { color: #bbb; }
+        .form-group label { font-weight: 400; color: #000; margin-bottom: 8px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        .form-control { border-radius: 0; border: 1px solid #e5e5e5; padding: 10px 12px; font-size: 0.9rem; transition: all 0.2s ease; font-weight: 300; }
+        .form-control:focus { border-color: #000; box-shadow: none; }
+        .btn-login { background: #000; color: white; border: none; padding: 10px; font-weight: 400; border-radius: 0; transition: all 0.2s ease; width: 100%; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+        .btn-login:hover { background: #333; color: white; }
+        .alert { border-radius: 0; border: 1px solid #e5e5e5; margin-bottom: 20px; font-weight: 300; }
+        .alert-danger { background: #fff5f5; border-color: #e5e5e5; color: #000; }
+        .alert-success { background: #f5fff5; border-color: #e5e5e5; color: #000; }
+        .login-footer { text-align: center; padding-top: 20px; border-top: 1px solid #e5e5e5; margin-top: 20px; }
+        .login-footer a { color: #000; text-decoration: none; font-weight: 600; transition: all 0.2s ease; }
+        .login-footer a:hover { color: #333; text-decoration: underline; }
+        .form-group input::placeholder { color: #999; }
     </style>
 </head>
 <body>

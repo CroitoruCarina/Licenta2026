@@ -5,99 +5,97 @@
     <title>Studio Design - Magazin Secure</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Oswald:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
     <style>
-        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
-        .navbar { background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); }
-        .navbar-brand { font-weight: bold; font-size: 1.4rem; letter-spacing: 0.5px; }
-        .navbar-nav .nav-link { font-weight: 500; margin-left: 15px; transition: all 0.3s ease; }
-        .cart-link { background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%); padding: 8px 16px; border-radius: 20px; display: inline-block; }
+        /* Fundalul tău original */
+        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; font-family: 'Montserrat', sans-serif; }
 
-        .container { margin-top: 30px; margin-bottom: 40px; }
+        /* Bara de Navigație (Originală) */
+        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .navbar-nav .nav-link { font-weight: 400; margin-left: 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .cart-link { background: transparent; border: 1px solid #D9D786; color: #D9D786 !important; padding: 6px 15px; border-radius: 0; display: inline-block; }
 
-        /* Previzualizare (Stânga) */
-        .preview-card { background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25); overflow: hidden; position: sticky; top: 20px;}
-        .preview-card .card-header { background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color: white; padding: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
-        .preview-card .card-body { padding: 15px; display: flex; justify-content: center; background: #f8f9fa; }
+        .container { margin-top: 40px; margin-bottom: 50px; }
 
-        /* NOU: Reparat CSS-ul pentru Fabric.js ca sa nu se mai turteasca imaginea si sa mearga click-urile */
-        .canvas-container { margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-radius: 8px; overflow: hidden; border: 2px solid #eee; background: white; }
+        /* Stil Zara: Previzualizare Design */
+        .preview-card { background: white; border-radius: 0; box-shadow: none; position: sticky; top: 20px; border: 1px solid #e5e5e5; }
+        .preview-card .card-header { background: white; color: #000; padding: 15px 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; gap: 8px; }
+        .preview-card .card-body { padding: 0; display: flex; justify-content: center; background: #fafafa; }
+        .canvas-container { margin: 0 auto; box-shadow: none; border-radius: 0; border: none; }
 
-        /* Info Produs (Sus Dreapta) */
-        .product-header { margin-bottom: 25px; }
-        .product-title { color: white; font-size: 2.5rem; font-weight: 800; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); margin-bottom: 5px; text-transform: uppercase;}
-        .product-price { color: #f6d365; font-size: 1.8rem; font-weight: bold; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
-        .price-badge { background: rgba(0,0,0,0.2); padding: 5px 15px; border-radius: 20px; display: inline-block; }
-        .btn-favorite { background: white; color: #e94560; border: none; border-radius: 50%; width: 45px; height: 45px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-        .btn-favorite:hover { transform: scale(1.1); background: #e94560; color: white; }
+        /* Stil Zara: Info Produs */
+        .product-header { margin-bottom: 30px; }
+        .product-title { color: #000; font-size: 1.8rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .product-price { color: #000; font-size: 1.2rem; font-weight: 400; letter-spacing: 1px; }
+        .price-badge { background: transparent; padding: 0; border-radius: 0; border-bottom: 1px solid #e5e5e5; display: block; padding-bottom: 15px; margin-bottom: 25px; }
 
-        /* Panoul de Instrumente (Dreapta) */
-        .design-studio-panel { background: white; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); overflow: hidden; }
-        .tool-section { padding: 25px; border-bottom: 1px solid #f0f0f0; }
+        .btn-favorite { background: transparent; color: #000; border: none; box-shadow: none; font-size: 1.3rem; padding: 0; transition: transform 0.3s ease; }
+        .btn-favorite:hover { transform: scale(1.1); color: #000; }
+
+        .desc-box { background: transparent; padding: 0; margin-top: 20px; }
+        .desc-box p { color: #333; font-size: 0.9rem; line-height: 1.6; font-weight: 300; }
+
+        /* Stil Zara: Panoul de Instrumente */
+        .design-studio-panel { background: white; border-radius: 0; box-shadow: none; border: 1px solid #e5e5e5; }
+        .tool-section { padding: 25px; border-bottom: 1px solid #e5e5e5; }
         .tool-section:last-child { border-bottom: none; }
-        .section-title { font-weight: bold; color: #2c3e50; margin-bottom: 20px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+        .section-title { font-weight: 400; color: #000; margin-bottom: 20px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; }
 
-        /* Butoane Unelte */
-        .btn-tool { border-radius: 10px; font-weight: 600; padding: 12px; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid; }
-        .btn-tool-text { color: #667eea; border-color: #667eea; background: transparent; }
-        .btn-tool-text:hover { background: #667eea; color: white; transform: translateY(-2px); }
-        .btn-tool-upload { color: #17a2b8; border-color: #17a2b8; background: transparent; }
-        .btn-tool-upload:hover { background: #17a2b8; color: white; transform: translateY(-2px); }
-        .btn-tool-delete { color: #e74c3c; border-color: #e74c3c; background: transparent; }
-        .btn-tool-delete:hover { background: #e74c3c; color: white; transform: translateY(-2px); }
+        /* Stil Zara: Butoane Unelte Alb-Negru */
+        .btn-tool { border-radius: 0; font-weight: 400; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; padding: 12px; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #000; background: white; color: #000; }
+        .btn-tool:hover { background: #000; color: white; }
 
-        /* Toolbar Formatare Text */
-        .text-format-toolbar { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; margin-top: 15px; display: none; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Stil Zara: Toolbar Text */
+        .text-format-toolbar { background: white; border: 1px solid #e5e5e5; border-radius: 0; padding: 15px; margin-top: 15px; display: none; }
+        .form-control, .btn-outline-dark { border-radius: 0; border-color: #000; }
+        .form-control:focus { box-shadow: none; border-color: #000; }
 
-        /* Selector Culoare Rotund */
-        .color-picker { width: 42px; height: 42px; padding: 0; border: none; background: transparent; cursor: pointer; overflow: hidden; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .color-picker::-webkit-color-swatch-wrapper { padding: 0; border-radius: 50%; }
-        .color-picker::-webkit-color-swatch { border: 2px solid #fff; border-radius: 50%; }
-        .color-picker::-moz-color-swatch { border: 2px solid #fff; border-radius: 50%; }
+        /* Stil Zara: Color Picker Simplu */
+        .color-picker { width: 35px; height: 35px; padding: 0; border: 1px solid #000; background: transparent; cursor: pointer; border-radius: 0; }
+        .color-picker::-webkit-color-swatch-wrapper { padding: 0; border-radius: 0; }
+        .color-picker::-webkit-color-swatch { border: none; border-radius: 0; }
 
-        /* Stickere */
-        .emoji-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
-        .emoji-btn { background: white; border: 2px solid #eee; border-radius: 12px; padding: 12px; font-size: 24px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .emoji-btn:hover { border-color: #f6d365; transform: scale(1.1); box-shadow: 0 8px 15px rgba(246, 211, 101, 0.3); }
+        /* Stil Zara: Stickere */
+        .emoji-btn { background: white; border: 1px solid #eee; border-radius: 0; padding: 10px; cursor: pointer; transition: border-color 0.2s; }
+        .emoji-btn:hover { border-color: #000; }
 
-        /* AI Section */
-        .ai-box { background: #f8f9fa; border: 2px dashed #d1d8e0; border-radius: 15px; padding: 20px; transition: all 0.3s ease; }
-        .ai-box:focus-within { border-color: #667eea; background: white; box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1); }
-        .ai-input-group { display: flex; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .ai-input-group input { border: none; padding: 15px; outline: none; flex: 1; }
-        .ai-input-group button { background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 0 25px; font-weight: bold; transition: opacity 0.3s ease; }
-        .ai-input-group button:hover { opacity: 0.9; }
-        .ai-input-group button:disabled { background: #ccc; cursor: not-allowed; }
-        #aiLoading { background: rgba(102, 126, 234, 0.1); color: #667eea; padding: 12px; border-radius: 10px; font-weight: bold; display: flex; align-items: center; gap: 10px; margin-top: 15px; justify-content: center;}
+        .nav-pills .nav-link { border-radius: 0 !important; color: #555 !important; font-weight: 300; padding: 8px 15px; border-left: 2px solid transparent; }
+        .nav-pills .nav-link.active { background: transparent !important; color: #000 !important; border-left: 2px solid #000; font-weight: 600; }
 
-        /* Checkout Section */
-        .checkout-section { background: linear-gradient(to right, #f8f9fa, #ffffff); padding: 25px; text-align: center; }
-        .price-breakdown { font-size: 0.95rem; color: #555; margin-bottom: 15px; }
-        .price-breakdown p { margin-bottom: 5px; }
-        .final-price-display { font-size: 1.8rem; font-weight: 800; color: #2c3e50; margin-bottom: 20px; }
-        #finalPrice.updated { color: #e94560; transition: color 0.5s ease; }
+        /* Stil Zara: AI Box */
+        .ai-box { background: white; border: 1px solid #e5e5e5; border-radius: 0; padding: 20px; }
+        .ai-input-group { display: flex; border: 1px solid #000; border-radius: 0; }
+        .ai-input-group input { border: none; padding: 12px 15px; outline: none; flex: 1; font-size: 0.9rem; font-weight: 300; }
+        .ai-input-group button { background: #000; color: white; border: none; padding: 0 25px; font-weight: 400; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; transition: background 0.2s; }
+        .ai-input-group button:hover { background: #333; }
+        #aiLoading { background: #f8f9fa; color: #000; padding: 10px; border: 1px solid #e5e5e5; font-size: 0.85rem; font-weight: 400; margin-top: 15px; text-align: center; }
 
-        .btn-add-cart { background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%); color: white; border: none; padding: 18px; font-weight: bold; border-radius: 15px; width: 100%; transition: all 0.3s ease; font-size: 1.2rem; box-shadow: 0 8px 20px rgba(245, 87, 108, 0.3); text-transform: uppercase; letter-spacing: 1px;}
-        .btn-add-cart:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(245, 87, 108, 0.4); color: white;}
+        /* Stil Zara: Checkout & Sizes */
+        .checkout-section { background: white; padding: 25px; text-align: left; }
+        .price-breakdown { font-size: 0.9rem; color: #555; margin-bottom: 20px; font-weight: 300; }
+        .final-price-display { font-size: 1.5rem; font-weight: 400; color: #000; margin-bottom: 25px; border-top: 1px solid #e5e5e5; padding-top: 15px; }
 
-        /* Selector Mărimi */
-        .size-options { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .size-options { display: flex; gap: 10px; justify-content: flex-start; margin-bottom: 25px; }
         .size-radio { display: none; }
-        .size-label { border: 2px solid #ddd; border-radius: 8px; padding: 8px 15px; font-weight: bold; cursor: pointer; transition: 0.3s; min-width: 50px; text-align: center; color: #555; background: white;}
-        .size-radio:checked + .size-label { border-color: #f5576c; background: #f5576c; color: white; box-shadow: 0 4px 10px rgba(245, 87, 108, 0.3);}
-        .size-radio:disabled + .size-label { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; background: #f8f9fa; border-color: #eee; }
+        .size-label { border: 1px solid #e5e5e5; border-radius: 0; padding: 10px 15px; font-weight: 400; font-size: 0.9rem; cursor: pointer; min-width: 45px; text-align: center; color: #000; background: white; transition: all 0.2s; }
+        .size-radio:checked + .size-label { border-color: #000; background: #000; color: white; }
+        .size-radio:disabled + .size-label { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
 
-        .out-of-stock-alert { background: #fee2e2; border: 2px solid #ef4444; border-radius: 12px; padding: 20px; color: #b91c1c; font-weight: bold; text-align: center; }
+        .btn-add-cart { background: #000; color: white; border: none; padding: 15px; font-weight: 400; border-radius: 0; width: 100%; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; transition: background 0.3s ease; }
+        .btn-add-cart:hover { background: #333; color: white; }
+
+        .badge-dark-custom { background: #000; color: white; font-weight: 400; letter-spacing: 1px; border-radius: 0; }
+        .badge-light-custom { background: white; color: #000; border: 1px solid #e5e5e5; font-weight: 400; letter-spacing: 1px; border-radius: 0; }
     </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/}"><i class="fas fa-fingerprint" style="color: #f093fb;"></i> SecureCommerce</a>
+        <a class="navbar-brand text-white" th:href="@{/}"><i class="fas fa-fingerprint" style="color: #fff;"></i> SecureCommerce</a>
         <div class="navbar-nav ml-auto">
-            <a class="nav-link cart-link text-white" th:href="@{/cart}">
+            <a class="nav-link cart-link" th:href="@{/cart}">
                 <i class="fas fa-shopping-bag"></i> Coșul Meu (<span th:text="${cartCount}">0</span>)
             </a>
             <a class="nav-link text-light ml-3" th:href="@{/admin}"><i class="fas fa-cogs"></i> Admin</a>
@@ -119,15 +117,14 @@
         </div>
 
         <div class="col-lg-6">
-
             <div class="product-header">
-                <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                        <span th:if="${product.newProduct}" class="badge badge-success px-2 py-1 mr-2" style="font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fas fa-star text-warning"></i> PRODUS NOU</span>
-                        <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge badge-light px-2 py-1 text-muted" style="font-size: 0.9rem; border: 1px solid #ddd;"><i class="fas fa-barcode"></i> SKU: <span th:text="${product.sku}"></span></span>
+                        <span th:if="${product.newProduct}" class="badge badge-dark-custom px-2 py-1 mr-2"><i class="fas fa-star" style="font-size: 0.7rem;"></i> NOU</span>
+                        <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge badge-light-custom px-2 py-1 text-muted">SKU: <span th:text="${product.sku}"></span></span>
                     </div>
                     <button class="btn-favorite" title="Adaugă la Favorite">
-                        <i class="far fa-heart fa-lg"></i>
+                        <i class="far fa-heart"></i>
                     </button>
                 </div>
 
@@ -135,82 +132,74 @@
 
                 <div class="price-badge">
                     <div class="product-price" th:text="|${product.price} RON|">Preț</div>
-                    <span style="color: #eee; font-size: 0.9rem;"><i class="fas fa-magic"></i> Personalizare disponibilă</span>
                 </div>
 
-                <div class="mt-3 p-3" style="background: rgba(255,255,255,0.1); border-radius: 10px; border-left: 4px solid #f6d365;">
-                    <p class="mb-0 text-white" style="font-size: 0.95rem; line-height: 1.5;" th:text="${product.description}">
-                        Descriere produs...
-                    </p>
+                <div class="desc-box">
+                    <p th:text="${product.description}">Descriere produs...</p>
                 </div>
             </div>
 
             <div class="design-studio-panel">
 
                 <div class="tool-section">
-                    <h5 class="section-title"><i class="fas fa-toolbox text-secondary"></i> Unelte de Bază</h5>
+                    <h5 class="section-title"><i class="fas fa-toolbox"></i> Unelte de Bază</h5>
                     <div class="row">
                         <div class="col-4">
-                            <button onclick="addText()" class="btn btn-tool btn-tool-text w-100">
-                                <i class="fas fa-font"></i> Text
-                            </button>
+                            <button onclick="addText()" class="btn btn-tool w-100">Text</button>
                         </div>
                         <div class="col-4">
                             <input type="file" id="localImageUpload" accept="image/png, image/jpeg, image/jpg" style="display: none;">
-                            <button class="btn btn-tool btn-tool-upload w-100" onclick="document.getElementById('localImageUpload').click();">
-                                <i class="fas fa-upload"></i> Poză
-                            </button>
+                            <button class="btn btn-tool w-100" onclick="document.getElementById('localImageUpload').click();">Poză</button>
                         </div>
                         <div class="col-4">
-                            <button onclick="deleteSelectedObject()" class="btn btn-tool btn-tool-delete w-100">
-                                <i class="fas fa-trash-alt"></i> Șterge
-                            </button>
+                            <button onclick="deleteSelectedObject()" class="btn btn-tool w-100">Șterge</button>
                         </div>
                     </div>
 
                     <div id="textFormattingToolbar" class="text-format-toolbar">
-                        <label class="small font-weight-bold text-muted mb-2">Editează Textul Selectat:</label>
+                        <label class="small font-weight-bold text-muted mb-2 text-uppercase" style="letter-spacing: 1px;">Editează Textul:</label>
                         <div class="d-flex align-items-center gap-2" style="gap: 12px;">
-                            <select id="fontFamilySelector" class="form-control" onchange="changeTextFont(this.value)" style="flex: 1; font-weight: bold; height: 42px;">
+                            <select id="fontFamilySelector" class="form-control" onchange="changeTextFont(this.value)" style="flex: 1; height: 35px; font-weight: 300;">
                                 <option value="Arial" style="font-family: Arial;">Clasic (Arial)</option>
                                 <option value="Montserrat" style="font-family: 'Montserrat', sans-serif;">Modern (Montserrat)</option>
                                 <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Sport (Oswald)</option>
                                 <option value="Pacifico" style="font-family: 'Pacifico', cursive;">Handwriting (Pacifico)</option>
                             </select>
                             <input type="color" id="textColorSelector" class="color-picker" onchange="changeTextColor(this.value)" value="#000000" title="Alege Culoarea">
-                            <div class="btn-group shadow-sm" role="group">
-                                <button id="boldToggleBtn" type="button" class="btn btn-outline-dark" style="height: 42px; width: 45px;" onclick="toggleTextBold()" title="Îngroșat (Bold)"><i class="fas fa-bold"></i></button>
-                                <button id="italicToggleBtn" type="button" class="btn btn-outline-dark" style="height: 42px; width: 45px;" onclick="toggleTextItalic()" title="Înclinat (Italic)"><i class="fas fa-italic"></i></button>
-                                <button id="underlineToggleBtn" type="button" class="btn btn-outline-dark" style="height: 42px; width: 45px;" onclick="toggleTextUnderline()" title="Subliniat (Underline)"><i class="fas fa-underline"></i></button>
+                            <div class="btn-group" role="group">
+                                <button id="boldToggleBtn" type="button" class="btn btn-outline-dark" style="height: 35px; width: 40px; border-radius: 0;" onclick="toggleTextBold()"><i class="fas fa-bold"></i></button>
+                                <button id="italicToggleBtn" type="button" class="btn btn-outline-dark" style="height: 35px; width: 40px; border-radius: 0;" onclick="toggleTextItalic()"><i class="fas fa-italic"></i></button>
+                                <button id="underlineToggleBtn" type="button" class="btn btn-outline-dark" style="height: 35px; width: 40px; border-radius: 0;" onclick="toggleTextUnderline()"><i class="fas fa-underline"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="tool-section">
-                    <h5 class="section-title"><i class="fas fa-smile text-warning"></i> Stickere Rapide</h5>
-                    <div class="emoji-buttons">
-                        <button class="emoji-btn" onclick="addEmoji('❤️')" title="Inimă">❤️</button>
-                        <button class="emoji-btn" onclick="addEmoji('⭐')" title="Stea">⭐</button>
-                        <button class="emoji-btn" onclick="addEmoji('🔥')" title="Foc">🔥</button>
-                        <button class="emoji-btn" onclick="addEmoji('🦋')" title="Fluture">🦋</button>
-                    </div>
-                </div>
-
                 <div class="tool-section" th:if="${!stickersByCategory.isEmpty()}">
-                    <h5 class="section-title"><i class="fas fa-images text-info"></i> Colecție Premium</h5>
-                    <ul class="nav nav-pills mb-3" id="sticker-tabs" role="tablist" style="overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; gap: 5px;">
-                        <li class="nav-item" th:each="entry, stat : ${stickersByCategory}">
-                            <a class="nav-link" th:classappend="${stat.first} ? 'active' : ''" th:id="'tab-' + ${stat.index}" data-toggle="pill" th:href="'#pane-' + ${stat.index}" role="tab" th:text="${entry.key}" style="white-space: nowrap; padding: 8px 15px; border-radius: 20px; font-weight: 500; background: #f8f9fa; color: #333; border: 1px solid #eee;">Categorie</a>
-                        </li>
-                    </ul>
-                    <div class="tab-content" id="sticker-tabs-content">
-                        <div th:each="entry, stat : ${stickersByCategory}" class="tab-pane fade" th:classappend="${stat.first} ? 'show active' : ''" th:id="'pane-' + ${stat.index}" role="tabpanel">
-                            <div style="display: flex; overflow-x: auto; gap: 10px; padding: 10px 0;">
-                                <div th:each="sticker : ${entry.value}">
-                                    <button type="button" class="emoji-btn" th:data-image="${sticker.imageName}" th:data-name="${sticker.name}" onclick="addStickerToCanvas(this.getAttribute('data-image'), this.getAttribute('data-name'))" th:title="${sticker.name}">
-                                        <img th:src="@{${'/productImages/' + sticker.imageName}}" style="width: 45px; height: 45px; object-fit: contain;">
-                                    </button>
+                    <h5 class="section-title">Stickere</h5>
+                    <div style="border: 1px solid #e5e5e5; background: #ffffff;">
+                        <div class="row m-0">
+                            <div class="col-4 p-0" style="border-right: 1px solid #e5e5e5;">
+                                <ul class="nav nav-pills flex-column" id="sticker-tabs" role="tablist" style="margin: 0;">
+                                    <li class="nav-item" th:each="entry, stat : ${stickersByCategory}" style="width: 100%;">
+                                        <a class="nav-link" th:classappend="${stat.first} ? 'active' : ''"
+                                           th:id="'tab-' + ${stat.index}" data-toggle="pill" th:href="'#pane-' + ${stat.index}"
+                                           role="tab" th:text="${entry.key}">
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-8 p-0">
+                                <div class="tab-content" id="sticker-tabs-content" style="height: 100%;">
+                                    <div th:each="entry, stat : ${stickersByCategory}" class="tab-pane fade" th:classappend="${stat.first} ? 'show active' : ''" th:id="'pane-' + ${stat.index}" role="tabpanel" style="height: 100%;">
+                                        <div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 15px; max-height: 450px; overflow-y: auto; align-content: flex-start;">
+                                            <div th:each="sticker : ${entry.value}">
+                                                <button type="button" class="emoji-btn" th:data-image="${sticker.imageName}" th:data-name="${sticker.name}" onclick="addStickerToCanvas(this.getAttribute('data-image'), this.getAttribute('data-name'))" th:title="${sticker.name}">
+                                                    <img th:src="@{${'/productImages/' + sticker.imageName}}" style="width: 40px; height: 40px; object-fit: contain;">
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -218,25 +207,25 @@
                 </div>
 
                 <div class="tool-section">
-                    <h5 class="section-title"><i class="fas fa-wand-magic-sparkles" style="color: #764ba2;"></i> Magie AI</h5>
+                    <h5 class="section-title"><i class="fas fa-wand-magic-sparkles"></i> Magie AI</h5>
                     <div class="ai-box">
-                        <p class="small text-muted mb-2 font-weight-bold"><i class="fas fa-lightbulb text-warning"></i> Scrie o idee, iar AI-ul îți va genera stickerul!</p>
+                        <p class="small text-muted mb-3 font-weight-light">Scrie o idee, iar AI-ul îți va genera designul.</p>
                         <div class="ai-input-group">
-                            <input type="text" id="aiPrompt" placeholder="Ex: o pisică astronaut pe lună...">
-                            <button type="button" onclick="generateAI()" id="aiButton"><i class="fas fa-magic"></i> Creează</button>
+                            <input type="text" id="aiPrompt" placeholder="Ex: o pisică astronaut...">
+                            <button type="button" onclick="generateAI()" id="aiButton">Creează</button>
                         </div>
-                        <div id="aiLoading" style="display: none;"><i class="fas fa-spinner fa-spin fa-lg"></i> AI-ul desenează... (Așteaptă ~10 sec)</div>
+                        <div id="aiLoading" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Generare în curs...</div>
                     </div>
                 </div>
 
                 <div class="checkout-section">
                     <div class="price-breakdown">
-                        <p><i class="fas fa-tshirt text-muted"></i> Produs Bază: <strong><span th:text="${product.price}">0</span> RON</strong></p>
-                        <p id="feeDisplay" style="display: none; color: #e94560;"><i class="fas fa-palette"></i> Taxă Personalizare: <strong>+<span th:text="${personalizationFee}">50</span> RON</strong></p>
+                        <p>Produs Bază: <span th:text="${product.price}">0</span> RON</p>
+                        <p id="feeDisplay" style="display: none; color: #000;">Taxă Personalizare: +<span th:text="${personalizationFee}">50</span> RON</p>
                     </div>
 
                     <div class="final-price-display">
-                        Total: <span id="finalPrice" th:text="${product.price}">0</span> RON
+                        TOTAL: <span id="finalPrice" th:text="${product.price}">0</span> RON
                     </div>
 
                     <form id="addToCartForm" th:action="@{/addToCart/{id}(id=${product.id})}" method="post">
@@ -244,34 +233,32 @@
                         <input type="hidden" name="personalizationPrice" id="personalizationPrice" value="0">
 
                         <div th:if="${!product.outOfStock}">
-                            <p class="text-left font-weight-bold text-muted small mb-2"><i class="fas fa-ruler-combined"></i> Alege Mărimea:</p>
-
+                            <p class="text-left text-muted small mb-2 text-uppercase" style="letter-spacing: 1px;">Alege Mărimea:</p>
                             <div class="size-options">
                                 <input type="radio" name="size" id="sizeXS" value="XS" class="size-radio" th:disabled="${product.stockXS <= 0}">
-                                <label for="sizeXS" class="size-label" th:title="${product.stockXS <= 0 ? 'Stoc Epuizat' : 'În Stoc'}">XS</label>
+                                <label for="sizeXS" class="size-label">XS</label>
 
                                 <input type="radio" name="size" id="sizeS" value="S" class="size-radio" th:disabled="${product.stockS <= 0}">
-                                <label for="sizeS" class="size-label" th:title="${product.stockS <= 0 ? 'Stoc Epuizat' : 'În Stoc'}">S</label>
+                                <label for="sizeS" class="size-label">S</label>
 
                                 <input type="radio" name="size" id="sizeM" value="M" class="size-radio" th:disabled="${product.stockM <= 0}">
-                                <label for="sizeM" class="size-label" th:title="${product.stockM <= 0 ? 'Stoc Epuizat' : 'În Stoc'}">M</label>
+                                <label for="sizeM" class="size-label">M</label>
 
                                 <input type="radio" name="size" id="sizeL" value="L" class="size-radio" th:disabled="${product.stockL <= 0}">
-                                <label for="sizeL" class="size-label" th:title="${product.stockL <= 0 ? 'Stoc Epuizat' : 'În Stoc'}">L</label>
+                                <label for="sizeL" class="size-label">L</label>
 
                                 <input type="radio" name="size" id="sizeXL" value="XL" class="size-radio" th:disabled="${product.stockXL <= 0}">
-                                <label for="sizeXL" class="size-label" th:title="${product.stockXL <= 0 ? 'Stoc Epuizat' : 'În Stoc'}">XL</label>
+                                <label for="sizeXL" class="size-label">XL</label>
                             </div>
 
                             <button type="button" onclick="saveDesignAndSubmit()" class="btn btn-add-cart">
-                                <i class="fas fa-cart-arrow-down"></i> Finalizează & Adaugă în Coș
+                                Adaugă în Coș
                             </button>
                         </div>
 
-                        <div th:if="${product.outOfStock}" class="out-of-stock-alert">
-                            <i class="fas fa-exclamation-triangle fa-2x mb-2"></i><br>
-                            STOC EPUIZAT<br>
-                            <span style="font-size: 0.9rem; font-weight: normal;">Acest produs va reveni în curând pe site.</span>
+                        <div th:if="${product.outOfStock}" class="p-3 text-center border border-dark">
+                            <strong>STOC EPUIZAT</strong><br>
+                            <span class="small">Produsul va reveni în curând.</span>
                         </div>
                     </form>
                 </div>
@@ -290,9 +277,7 @@
         if (!isCustomized) {
             isCustomized = true;
             var totalPrice = basePrice + personalizationFee;
-            var priceSpan = document.getElementById('finalPrice');
-            priceSpan.innerText = totalPrice;
-            priceSpan.classList.add('updated');
+            document.getElementById('finalPrice').innerText = totalPrice;
             document.getElementById('feeDisplay').style.display = 'block';
             document.getElementById('personalizationPrice').value = personalizationFee;
         }
@@ -305,12 +290,9 @@
     fabric.Image.fromURL(imageUrl, function(img) {
         var scale = Math.min(canvas.width / img.width, canvas.height / img.height);
         img.set({
-            scaleX: scale * 1.0,
-            scaleY: scale * 1.0,
-            originX: 'center',
-            originY: 'center',
-            left: canvas.width / 2,
-            top: canvas.height / 2
+            scaleX: scale * 1.0, scaleY: scale * 1.0,
+            originX: 'center', originY: 'center',
+            left: canvas.width / 2, top: canvas.height / 2
         });
         canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
     });
@@ -320,7 +302,7 @@
             originX: 'center', originY: 'center',
             left: canvas.width / 2, top: canvas.height / 2,
             fontFamily: 'Montserrat', fill: '#000000', fontSize: 35,
-            transparentCorners: false, cornerColor: '#667eea', isCustomText: true
+            transparentCorners: false, cornerColor: '#000', cornerStrokeColor: '#000', borderColor: '#000', isCustomText: true
         });
         canvas.add(text);
         canvas.setActiveObject(text);
@@ -332,51 +314,18 @@
         if (activeObject) { canvas.remove(activeObject); }
     }
 
-    function addEmoji(emojiCaractere) {
-        var emojiObj = new fabric.IText(emojiCaractere, {
-            originX: 'center', originY: 'center',
-            left: canvas.width / 2, top: canvas.height / 2,
-            fontSize: 60, transparentCorners: false, cornerColor: '#667eea', editable: false
-        });
-        canvas.add(emojiObj);
-        canvas.setActiveObject(emojiObj);
-        updatePrice();
-    }
-
     function checkSelection() {
         var activeObj = canvas.getActiveObject();
         var toolbar = document.getElementById('textFormattingToolbar');
 
         if (activeObj && activeObj.type === 'i-text' && activeObj.isCustomText) {
             toolbar.style.display = 'block';
-
             document.getElementById('fontFamilySelector').value = activeObj.fontFamily || 'Montserrat';
             document.getElementById('textColorSelector').value = activeObj.fill || '#000000';
 
-            if (activeObj.fontWeight === 'bold') {
-                document.getElementById('boldToggleBtn').classList.add('btn-dark');
-                document.getElementById('boldToggleBtn').classList.remove('btn-outline-dark');
-            } else {
-                document.getElementById('boldToggleBtn').classList.remove('btn-dark');
-                document.getElementById('boldToggleBtn').classList.add('btn-outline-dark');
-            }
-
-            if (activeObj.fontStyle === 'italic') {
-                document.getElementById('italicToggleBtn').classList.add('btn-dark');
-                document.getElementById('italicToggleBtn').classList.remove('btn-outline-dark');
-            } else {
-                document.getElementById('italicToggleBtn').classList.remove('btn-dark');
-                document.getElementById('italicToggleBtn').classList.add('btn-outline-dark');
-            }
-
-            if (activeObj.underline) {
-                document.getElementById('underlineToggleBtn').classList.add('btn-dark');
-                document.getElementById('underlineToggleBtn').classList.remove('btn-outline-dark');
-            } else {
-                document.getElementById('underlineToggleBtn').classList.remove('btn-dark');
-                document.getElementById('underlineToggleBtn').classList.add('btn-outline-dark');
-            }
-
+            document.getElementById('boldToggleBtn').className = activeObj.fontWeight === 'bold' ? 'btn btn-dark' : 'btn btn-outline-dark';
+            document.getElementById('italicToggleBtn').className = activeObj.fontStyle === 'italic' ? 'btn btn-dark' : 'btn btn-outline-dark';
+            document.getElementById('underlineToggleBtn').className = activeObj.underline ? 'btn btn-dark' : 'btn btn-outline-dark';
         } else {
             toolbar.style.display = 'none';
         }
@@ -384,69 +333,22 @@
 
     canvas.on('selection:created', checkSelection);
     canvas.on('selection:updated', checkSelection);
-    canvas.on('selection:cleared', function() {
-        document.getElementById('textFormattingToolbar').style.display = 'none';
-    });
+    canvas.on('selection:cleared', function() { document.getElementById('textFormattingToolbar').style.display = 'none'; });
 
-    function changeTextFont(fontName) {
-        var activeObj = canvas.getActiveObject();
-        if (activeObj && activeObj.isCustomText) {
-            activeObj.set({ fontFamily: fontName });
-            canvas.renderAll();
-        }
-    }
-
-    function changeTextColor(colorHex) {
-        var activeObj = canvas.getActiveObject();
-        if (activeObj && activeObj.isCustomText) {
-            activeObj.set({ fill: colorHex });
-            canvas.renderAll();
-        }
-    }
-
-    function toggleTextBold() {
-        var activeObj = canvas.getActiveObject();
-        if (activeObj && activeObj.isCustomText) {
-            var isBold = activeObj.fontWeight === 'bold';
-            activeObj.set({ fontWeight: isBold ? 'normal' : 'bold' });
-            canvas.renderAll();
-            checkSelection();
-        }
-    }
-
-    function toggleTextItalic() {
-        var activeObj = canvas.getActiveObject();
-        if (activeObj && activeObj.isCustomText) {
-            var isItalic = activeObj.fontStyle === 'italic';
-            activeObj.set({ fontStyle: isItalic ? 'normal' : 'italic' });
-            canvas.renderAll();
-            checkSelection();
-        }
-    }
-
-    function toggleTextUnderline() {
-        var activeObj = canvas.getActiveObject();
-        if (activeObj && activeObj.isCustomText) {
-            activeObj.set({ underline: !activeObj.underline });
-            canvas.renderAll();
-            checkSelection();
-        }
-    }
+    function changeTextFont(fontName) { var activeObj = canvas.getActiveObject(); if (activeObj && activeObj.isCustomText) { activeObj.set({ fontFamily: fontName }); canvas.renderAll(); } }
+    function changeTextColor(colorHex) { var activeObj = canvas.getActiveObject(); if (activeObj && activeObj.isCustomText) { activeObj.set({ fill: colorHex }); canvas.renderAll(); } }
+    function toggleTextBold() { var activeObj = canvas.getActiveObject(); if (activeObj && activeObj.isCustomText) { activeObj.set({ fontWeight: activeObj.fontWeight === 'bold' ? 'normal' : 'bold' }); canvas.renderAll(); checkSelection(); } }
+    function toggleTextItalic() { var activeObj = canvas.getActiveObject(); if (activeObj && activeObj.isCustomText) { activeObj.set({ fontStyle: activeObj.fontStyle === 'italic' ? 'normal' : 'italic' }); canvas.renderAll(); checkSelection(); } }
+    function toggleTextUnderline() { var activeObj = canvas.getActiveObject(); if (activeObj && activeObj.isCustomText) { activeObj.set({ underline: !activeObj.underline }); canvas.renderAll(); checkSelection(); } }
 
     document.getElementById('localImageUpload').addEventListener('change', function(e) {
         var file = e.target.files[0];
         if (!file) return;
-
         var reader = new FileReader();
         reader.onload = function(f) {
-            var data = f.target.result;
-            fabric.Image.fromURL(data, function(img) {
+            fabric.Image.fromURL(f.target.result, function(img) {
                 if(img.width > 200) { img.scaleToWidth(200); }
-                img.set({
-                    originX: 'center', originY: 'center',
-                    left: canvas.width / 2, top: canvas.height / 2,
-                    transparentCorners: false, cornerColor: '#667eea'
-                });
+                img.set({ originX: 'center', originY: 'center', left: canvas.width / 2, top: canvas.height / 2, transparentCorners: false, cornerColor: '#000', borderColor: '#000' });
                 canvas.add(img);
                 canvas.setActiveObject(img);
                 updatePrice();
@@ -457,18 +359,11 @@
     });
 
     function addStickerToCanvas(imageName, stickerName) {
-        var imageUrl = '/productImages/' + imageName;
-        fabric.Image.fromURL(imageUrl, function(img) {
+        fabric.Image.fromURL('/productImages/' + imageName, function(img) {
             img.scaleToWidth(150);
-            img.set({
-                originX: 'center', originY: 'center',
-                left: canvas.width / 2, top: canvas.height / 2,
-                transparentCorners: false, cornerColor: '#667eea'
-            });
-
+            img.set({ originX: 'center', originY: 'center', left: canvas.width / 2, top: canvas.height / 2, transparentCorners: false, cornerColor: '#000', borderColor: '#000' });
             img.filters.push(new fabric.Image.filters.RemoveColor({ color: '#FFFFFF', distance: 0.1 }));
             img.applyFilters();
-
             canvas.add(img);
             canvas.setActiveObject(img);
             updatePrice();
@@ -480,23 +375,17 @@
         if(!prompt) { alert("Te rog scrie ce vrei să deseneze AI-ul!"); return; }
 
         document.getElementById('aiButton').disabled = true;
-        document.getElementById('aiLoading').style.display = 'flex';
+        document.getElementById('aiLoading').style.display = 'block';
 
         fetch('/api/ai/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt: prompt })
-        })
-        .then(response => response.json())
-        .then(data => {
+        }).then(response => response.json()).then(data => {
             if(data.imageUrl) {
                 fabric.Image.fromURL(data.imageUrl, function(img) {
                     img.scaleToWidth(200);
-                    img.set({
-                        originX: 'center', originY: 'center',
-                        left: canvas.width / 2, top: canvas.height / 2,
-                        transparentCorners: false, cornerColor: '#667eea'
-                    });
+                    img.set({ originX: 'center', originY: 'center', left: canvas.width / 2, top: canvas.height / 2, transparentCorners: false, cornerColor: '#000', borderColor: '#000' });
                     img.filters.push(new fabric.Image.filters.RemoveColor({ color: '#FFFFFF', distance: 0.1 }));
                     img.applyFilters();
                     canvas.add(img);
@@ -506,27 +395,21 @@
             }
             document.getElementById('aiButton').disabled = false;
             document.getElementById('aiLoading').style.display = 'none';
-        })
-        .catch(error => {
-            alert("A apărut o eroare la generarea AI. Verifică setările API-ului din Admin.");
+        }).catch(error => {
+            alert("Eroare la generarea AI.");
             document.getElementById('aiButton').disabled = false;
             document.getElementById('aiLoading').style.display = 'none';
         });
     }
 
     function saveDesignAndSubmit() {
-        var sizeSelected = document.querySelector('input[name="size"]:checked');
-        if (!sizeSelected) {
-            alert("Te rugăm să alegi o mărime (XS, S, M, L sau XL) înainte de a adăuga produsul în coș!");
+        if (!document.querySelector('input[name="size"]:checked')) {
+            alert("Te rugăm să alegi o mărime!");
             return;
         }
-
         canvas.discardActiveObject();
         canvas.renderAll();
-
-        var dataURL = canvas.toDataURL({ format: 'png', quality: 1.0 });
-
-        document.getElementById('customImageBase64').value = dataURL;
+        document.getElementById('customImageBase64').value = canvas.toDataURL({ format: 'png', quality: 1.0 });
         document.getElementById('addToCartForm').submit();
     }
 </script>
