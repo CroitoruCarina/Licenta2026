@@ -3,6 +3,7 @@ package com.licenta.securecommerce.controller;
 import com.licenta.securecommerce.model.Order;
 import com.licenta.securecommerce.model.Product;
 import com.licenta.securecommerce.model.StoreSettings;
+import com.licenta.securecommerce.repository.ReviewRepository;
 import com.licenta.securecommerce.repository.StoreSettingsRepository;
 import com.licenta.securecommerce.service.CategoryService;
 import com.licenta.securecommerce.service.OrderService;
@@ -41,7 +42,9 @@ public class ShopController {
     @Autowired
     OrderService orderService;
 
-    // --- NOU: Aducem repository-ul pentru setări ---
+    @Autowired
+    private ReviewRepository reviewRepository;
+
     @Autowired
     StoreSettingsRepository storeSettingsRepository;
 
@@ -69,22 +72,58 @@ public class ShopController {
         Map<String, List<Product>> stickersByCategory = stickers.stream()
                 .collect(Collectors.groupingBy(p -> p.getCategory().getName()));
 
-        // --- NOU: Citim taxa de personalizare din Baza de Date ---
         StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
         double taxaPersonalizare = settings.getPersonalizationFee();
 
         double finalPrice = product.getPrice();
         if (!stickers.isEmpty()) {
-            finalPrice += taxaPersonalizare; // Aplicăm taxa dinamică
+            finalPrice += taxaPersonalizare;
+        }
+
+        List<com.licenta.securecommerce.model.Review> reviews = reviewRepository.findByProductId(id);
+        double averageRating = 0.0;
+
+        if (reviews != null && !reviews.isEmpty()) {
+            double sum = 0;
+            for (com.licenta.securecommerce.model.Review r : reviews) {
+                sum += r.getRating();
+            }
+            averageRating = sum / reviews.size();
+            averageRating = Math.round(averageRating * 10.0) / 10.0;
         }
 
         model.addAttribute("product", product);
         model.addAttribute("finalPrice", finalPrice);
         model.addAttribute("stickersByCategory", stickersByCategory);
-        model.addAttribute("personalizationFee", taxaPersonalizare); // Trimitem taxa către HTML
+        model.addAttribute("personalizationFee", taxaPersonalizare);
         model.addAttribute("cartCount", GlobalData.cart.size());
+        model.addAttribute("favoritesCount", GlobalData.favorites.size());
+        model.addAttribute("reviews", reviews);
+        model.addAttribute("averageRating", averageRating);
+
+        boolean isFavorite = GlobalData.favorites.stream().anyMatch(p -> p.getId().equals(id));
+        model.addAttribute("isFavorite", isFavorite);
 
         return "viewProduct";
+    }
+
+    @PostMapping("/shop/viewproduct/{id}/review")
+    public String addReview(@PathVariable Long id,
+                            @RequestParam String authorName,
+                            @RequestParam int rating,
+                            @RequestParam String comment) {
+
+        Product product = productService.getProductById(id).orElseThrow();
+
+        com.licenta.securecommerce.model.Review review = new com.licenta.securecommerce.model.Review();
+        review.setAuthorName(authorName);
+        review.setRating(rating);
+        review.setComment(comment);
+        review.setProduct(product);
+
+        reviewRepository.save(review);
+
+        return "redirect:/shop/viewproduct/" + id;
     }
 
     @PostMapping("/addToCart/{id}")
@@ -131,6 +170,21 @@ public class ShopController {
     public String cartItemRemove(@PathVariable int index) {
         GlobalData.cart.remove(index);
         return "redirect:/cart";
+    }
+
+    // --- RUTA PENTRU AFIȘAREA PAGINII DE FAVORITE ---
+    @GetMapping("/favorites")
+    public String getFavorites(Model model) {
+        model.addAttribute("cartCount", GlobalData.cart.size());
+        model.addAttribute("favorites", GlobalData.favorites);
+        return "favorites";
+    }
+
+    // --- RUTA PENTRU ȘTERGEREA UNUI PRODUS DE LA FAVORITE ---
+    @GetMapping("/favorites/remove/{id}")
+    public String removeFavoriteItem(@PathVariable Long id) {
+        GlobalData.favorites.removeIf(p -> p.getId().equals(id));
+        return "redirect:/favorites";
     }
 
     @GetMapping("/checkout")
@@ -188,6 +242,22 @@ public class ShopController {
         return "redirect:/shop?orderSuccess=true";
     }
 
+    // --- FORMULAR CLASIC PENTRU FAVORITE ---
+    @PostMapping("/favorites/toggle/{id}")
+    public String toggleFavorite(@PathVariable Long id) {
+        Product product = productService.getProductById(id).orElseThrow();
+
+        boolean exists = GlobalData.favorites.stream().anyMatch(p -> p.getId().equals(id));
+
+        if (exists) {
+            GlobalData.favorites.removeIf(p -> p.getId().equals(id));
+        } else {
+            GlobalData.favorites.add(product);
+        }
+
+        return "redirect:/shop/viewproduct/" + id;
+    }
+
     @PostMapping("/api/ai/generate")
     @ResponseBody
     public ResponseEntity<Map<String, String>> generateAiDesignExternal(@RequestBody Map<String, String> payload) {
@@ -195,7 +265,6 @@ public class ShopController {
         String enhancedPrompt = "digital art, vector graphics, " + prompt + ", clean white background, high quality, masterpiece";
 
         try {
-            // --- NOU: Citim Token-ul API din Baza de Date ---
             StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
             String hfToken = settings.getHfApiToken();
 
@@ -206,7 +275,7 @@ public class ShopController {
             conn.setRequestMethod("POST");
             conn.setConnectTimeout(25000);
             conn.setReadTimeout(90000);
-            conn.setRequestProperty("Authorization", "Bearer " + hfToken); // Folosim token-ul dinamic
+            conn.setRequestProperty("Authorization", "Bearer " + hfToken);
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setDoOutput(true);
 

@@ -11,7 +11,7 @@
         /* Fundalul tău original */
         body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; font-family: 'Montserrat', sans-serif; }
 
-        /* Bara de Navigație (Originală) */
+        /* Bara de Navigație */
         .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
         .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
         .navbar-nav .nav-link { font-weight: 400; margin-left: 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
@@ -19,9 +19,9 @@
 
         .container { margin-top: 40px; margin-bottom: 50px; }
 
-        /* Stil Zara: Previzualizare Design */
-        .preview-card { background: white; border-radius: 0; box-shadow: none; position: sticky; top: 20px; border: 1px solid #e5e5e5; }
-        .preview-card .card-header { background: white; color: #000; padding: 15px 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; gap: 8px; }
+        /* Stil Zara: Previzualizare Design (BARA NEAGRĂ) */
+        .preview-card { background: white; border-radius: 0; box-shadow: none; position: sticky; top: 20px; border: 1px solid #000; }
+        .preview-card .card-header { background: #000; color: #fff; padding: 15px 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; border-bottom: none; display: flex; align-items: center; gap: 8px; }
         .preview-card .card-body { padding: 0; display: flex; justify-content: center; background: #fafafa; }
         .canvas-container { margin: 0 auto; box-shadow: none; border-radius: 0; border: none; }
 
@@ -29,7 +29,7 @@
         .product-header { margin-bottom: 30px; }
         .product-title { color: #000; font-size: 1.8rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
         .product-price { color: #000; font-size: 1.2rem; font-weight: 400; letter-spacing: 1px; }
-        .price-badge { background: transparent; padding: 0; border-radius: 0; border-bottom: 1px solid #e5e5e5; display: block; padding-bottom: 15px; margin-bottom: 25px; }
+        .price-badge { background: transparent; padding: 0; border-radius: 0; border-bottom: 1px solid #e5e5e5; display: block; padding-bottom: 15px; margin-bottom: 15px; }
 
         .btn-favorite { background: transparent; color: #000; border: none; box-shadow: none; font-size: 1.3rem; padding: 0; transition: transform 0.3s ease; }
         .btn-favorite:hover { transform: scale(1.1); color: #000; }
@@ -43,28 +43,25 @@
         .tool-section:last-child { border-bottom: none; }
         .section-title { font-weight: 400; color: #000; margin-bottom: 20px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; }
 
-        /* Stil Zara: Butoane Unelte Alb-Negru */
+        /* Butoane Unelte */
         .btn-tool { border-radius: 0; font-weight: 400; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; padding: 12px; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #000; background: white; color: #000; }
         .btn-tool:hover { background: #000; color: white; }
 
-        /* Stil Zara: Toolbar Text */
+        /* Toolbar Text */
         .text-format-toolbar { background: white; border: 1px solid #e5e5e5; border-radius: 0; padding: 15px; margin-top: 15px; display: none; }
         .form-control, .btn-outline-dark { border-radius: 0; border-color: #000; }
         .form-control:focus { box-shadow: none; border-color: #000; }
-
-        /* Stil Zara: Color Picker Simplu */
         .color-picker { width: 35px; height: 35px; padding: 0; border: 1px solid #000; background: transparent; cursor: pointer; border-radius: 0; }
         .color-picker::-webkit-color-swatch-wrapper { padding: 0; border-radius: 0; }
         .color-picker::-webkit-color-swatch { border: none; border-radius: 0; }
 
-        /* Stil Zara: Stickere */
+        /* Stickere */
         .emoji-btn { background: white; border: 1px solid #eee; border-radius: 0; padding: 10px; cursor: pointer; transition: border-color 0.2s; }
         .emoji-btn:hover { border-color: #000; }
-
         .nav-pills .nav-link { border-radius: 0 !important; color: #555 !important; font-weight: 300; padding: 8px 15px; border-left: 2px solid transparent; }
         .nav-pills .nav-link.active { background: transparent !important; color: #000 !important; border-left: 2px solid #000; font-weight: 600; }
 
-        /* Stil Zara: AI Box */
+        /* AI Box */
         .ai-box { background: white; border: 1px solid #e5e5e5; border-radius: 0; padding: 20px; }
         .ai-input-group { display: flex; border: 1px solid #000; border-radius: 0; }
         .ai-input-group input { border: none; padding: 12px 15px; outline: none; flex: 1; font-size: 0.9rem; font-weight: 300; }
@@ -72,9 +69,9 @@
         .ai-input-group button:hover { background: #333; }
         #aiLoading { background: #f8f9fa; color: #000; padding: 10px; border: 1px solid #e5e5e5; font-size: 0.85rem; font-weight: 400; margin-top: 15px; text-align: center; }
 
-        /* Stil Zara: Checkout & Sizes */
+        /* Checkout & Sizes */
         .checkout-section { background: white; padding: 25px; text-align: left; }
-        .price-breakdown { font-size: 0.9rem; color: #555; margin-bottom: 20px; font-weight: 300; }
+        .price-breakdown { font-size: 0.9rem; color: #555; margin-bottom: 20px; font-weight: 300; border-top: 1px solid #e5e5e5; padding-top: 20px; }
         .final-price-display { font-size: 1.5rem; font-weight: 400; color: #000; margin-bottom: 25px; border-top: 1px solid #e5e5e5; padding-top: 15px; }
 
         .size-options { display: flex; gap: 10px; justify-content: flex-start; margin-bottom: 25px; }
@@ -88,13 +85,43 @@
 
         .badge-dark-custom { background: #000; color: white; font-weight: 400; letter-spacing: 1px; border-radius: 0; }
         .badge-light-custom { background: white; color: #000; border: 1px solid #e5e5e5; font-weight: 400; letter-spacing: 1px; border-radius: 0; }
+
+        /* Stil Recenzii, Acordeon, Badges & Recomandate */
+        .product-reviews { display: flex; align-items: center; gap: 5px; margin-bottom: 20px; cursor: pointer; transition: opacity 0.3s; }
+        .product-reviews:hover { opacity: 0.7; }
+        .product-reviews i { font-size: 0.8rem; color: #000; }
+
+        /* Layout Recenzii în Acordeon */
+        .review-item { border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 15px; }
+        .review-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .trust-badges { border-top: 1px solid #e5e5e5; padding-top: 20px; margin-top: 25px; }
+        .badge-item i { color: #000; margin-bottom: 8px; opacity: 0.8; }
+        .badge-item p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #555; }
+
+        .accordion-zara { margin-bottom: 30px; border-top: 1px solid #e5e5e5; }
+        .accordion-zara .card { border: none; border-bottom: 1px solid #e5e5e5; border-radius: 0; background: transparent; }
+        .accordion-zara .card-header { background: transparent; padding: 0; border: none; }
+        .accordion-zara .btn-link { color: #000; font-weight: 400; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .accordion-zara .btn-link:hover, .accordion-zara .btn-link:focus { text-decoration: none; color: #000; }
+        .accordion-zara .card-body { padding: 0 0 20px 0; font-size: 0.85rem; color: #555; line-height: 1.6; font-weight: 300; }
+
+        .recommended-section { border-top: 1px solid #e5e5e5; padding-top: 50px; margin-top: 50px; }
+        .recommended-title { font-size: 1.2rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; text-align: center; margin-bottom: 40px; color: #000; }
+        .product-card-mini { text-align: center; cursor: pointer; transition: opacity 0.3s; }
+        .product-card-mini:hover { opacity: 0.7; }
+        .product-card-mini .img-placeholder { background: #fafafa; height: 250px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; border: 1px solid #f0f0f0; }
     </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
         <a class="navbar-brand text-white" th:href="@{/}"><i class="fas fa-fingerprint" style="color: #fff;"></i> SecureCommerce</a>
-        <div class="navbar-nav ml-auto">
+        <div class="navbar-nav ml-auto d-flex align-items-center">
+            <a class="nav-link mr-3 text-white" th:href="@{/favorites}" style="font-weight: 500; letter-spacing: 1px;">
+                <i class="fas fa-heart text-danger"></i> Favorite (<span th:text="${favoritesCount}">0</span>)
+            </a>
+
             <a class="nav-link cart-link" th:href="@{/cart}">
                 <i class="fas fa-shopping-bag"></i> Coșul Meu (<span th:text="${cartCount}">0</span>)
             </a>
@@ -108,7 +135,7 @@
         <div class="col-lg-6 mb-4">
             <div class="preview-card">
                 <div class="card-header">
-                    <i class="fas fa-eye"></i> Previzualizare Design
+                    <i class="fas fa-eye" style="color: #fff;"></i> Previzualizare Design
                 </div>
                 <div class="card-body">
                     <canvas id="tshirt-canvas" width="500" height="500"></canvas>
@@ -123,15 +150,35 @@
                         <span th:if="${product.newProduct}" class="badge badge-dark-custom px-2 py-1 mr-2"><i class="fas fa-star" style="font-size: 0.7rem;"></i> NOU</span>
                         <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge badge-light-custom px-2 py-1 text-muted">SKU: <span th:text="${product.sku}"></span></span>
                     </div>
-                    <button class="btn-favorite" title="Adaugă la Favorite">
-                        <i class="far fa-heart"></i>
-                    </button>
+
+                    <form th:action="@{/favorites/toggle/{id}(id=${product.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn-favorite" title="Adaugă/Șterge de la Favorite">
+                            <i th:class="${isFavorite ? 'fas fa-heart' : 'far fa-heart'}"></i>
+                        </button>
+                    </form>
+
                 </div>
 
                 <h1 class="product-title" th:text="${product.name}">Nume Produs</h1>
 
                 <div class="price-badge">
                     <div class="product-price" th:text="|${product.price} RON|">Preț</div>
+                </div>
+
+                <div class="product-reviews" onclick="$('#collapseThree').collapse('show'); document.getElementById('productAccordion').scrollIntoView({behavior: 'smooth', block: 'center'});" title="Vezi recenziile">
+
+                    <span th:if="${reviews != null && !reviews.isEmpty()}">
+                        <i th:each="i : ${#numbers.sequence(1, 5)}"
+                           th:class="${i <= averageRating} ? 'fas fa-star' : (${i - 0.5 <= averageRating} ? 'fas fa-star-half-alt' : 'far fa-star')"></i>
+                    </span>
+
+                    <span th:if="${reviews == null || reviews.isEmpty()}">
+                        <i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    </span>
+
+                    <span class="text-muted small ml-2" style="letter-spacing: 1px; font-weight: 300;"
+                          th:text="${reviews != null && !reviews.isEmpty() ? averageRating + ' (' + reviews.size() + ' RECENZII)' : '0.0 (0 RECENZII)'}">
+                    </span>
                 </div>
 
                 <div class="desc-box">
@@ -176,7 +223,7 @@
                 </div>
 
                 <div class="tool-section" th:if="${!stickersByCategory.isEmpty()}">
-                    <h5 class="section-title">Stickere</h5>
+                    <h5 class="section-title"><i class="fas fa-images"></i> Colecție Premium</h5>
                     <div style="border: 1px solid #e5e5e5; background: #ffffff;">
                         <div class="row m-0">
                             <div class="col-4 p-0" style="border-right: 1px solid #e5e5e5;">
@@ -219,6 +266,72 @@
                 </div>
 
                 <div class="checkout-section">
+
+                    <div class="accordion-zara" id="productAccordion">
+                        <div class="card">
+                            <div class="card-header" id="headingOne">
+                                <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseOne">
+                                    Compoziție & Îngrijire <i class="fas fa-chevron-down small"></i>
+                                </button>
+                            </div>
+                            <div id="collapseOne" class="collapse" data-parent="#productAccordion">
+                                <div class="card-body">
+                                    Realizat cu mândrie pentru platforma SecureCommerce. 100% bumbac organic superior. Se spală la mașină la max. 30ºC. Nu utilizați înălbitor. Călcați la max. 110ºC.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingTwo">
+                                <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
+                                    Livrare & Retur <i class="fas fa-chevron-down small"></i>
+                                </button>
+                            </div>
+                            <div id="collapseTwo" class="collapse" data-parent="#productAccordion">
+                                <div class="card-body">
+                                    Livrare standard în 2-4 zile lucrătoare. Tranzacțiile sunt monitorizate conform standardelor noastre de securitate cibernetică. Retur gratuit în termen de 14 zile de la primirea comenzii.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header" id="headingThree">
+                                <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
+                                    Recenzii Clienți <span th:text="${reviews != null ? '(' + reviews.size() + ')' : '(0)'}">(128)</span> <i class="fas fa-chevron-down small"></i>
+                                </button>
+                            </div>
+                            <div id="collapseThree" class="collapse" data-parent="#productAccordion">
+                                <div class="card-body pt-3">
+
+                                    <div class="mb-4 text-center">
+                                        <button type="button" class="btn btn-outline-dark btn-sm rounded-0 text-uppercase" data-toggle="modal" data-target="#reviewModal" style="letter-spacing: 1px;">
+                                            Scrie o recenzie
+                                        </button>
+                                    </div>
+
+                                    <div th:if="${reviews == null || reviews.isEmpty()}" class="text-center text-muted small pb-3">
+                                        Nu există recenzii pentru acest produs. Fii primul care își spune părerea!
+                                    </div>
+
+                                    <div th:each="review : ${reviews}" class="review-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong style="color: #000; font-weight: 600;" th:text="${review.authorName}">Nume Client</strong>
+                                            <span class="text-muted small" th:text="${#temporals.format(review.createdAt, 'dd-MM-yyyy')}">Data</span>
+                                        </div>
+
+                                        <div style="color: #000; font-size: 0.75rem; margin-bottom: 5px;">
+                                            <i th:each="i : ${#numbers.sequence(1, review.rating)}" class="fas fa-star"></i>
+                                            <i th:if="${review.rating < 5}" th:each="i : ${#numbers.sequence(review.rating + 1, 5)}" class="far fa-star"></i>
+                                        </div>
+
+                                        <p class="mb-0" th:text="${review.comment}">Comentariul lăsat de client...</p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="price-breakdown">
                         <p>Produs Bază: <span th:text="${product.price}">0</span> RON</p>
                         <p id="feeDisplay" style="display: none; color: #000;">Taxă Personalizare: +<span th:text="${personalizationFee}">50</span> RON</p>
@@ -261,9 +374,92 @@
                             <span class="small">Produsul va reveni în curând.</span>
                         </div>
                     </form>
-                </div>
 
+                    <div class="trust-badges d-flex justify-content-between text-center">
+                        <div class="badge-item">
+                            <i class="fas fa-lock fa-lg"></i>
+                            <p class="mb-0">Plată<br>Securizată</p>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt fa-lg"></i>
+                            <p class="mb-0">Protecție<br>Anti-Fraudă</p>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-undo fa-lg"></i>
+                            <p class="mb-0">Retur în<br>14 Zile</p>
+                        </div>
+                    </div>
+
+                </div>
             </div>
+        </div>
+
+        <div class="col-12 recommended-section">
+            <h4 class="recommended-title">Completează comanda</h4>
+            <div class="row">
+                <div class="col-md-3 col-6 product-card-mini">
+                    <div class="img-placeholder"><i class="fas fa-mug-hot fa-3x" style="color: #e5e5e5;"></i></div>
+                    <p class="mb-1 font-weight-bold small text-uppercase" style="letter-spacing: 1px;">Cană Minimalistă</p>
+                    <p class="text-muted small">29.9 RON</p>
+                </div>
+                <div class="col-md-3 col-6 product-card-mini">
+                    <div class="img-placeholder"><i class="fas fa-mobile-alt fa-3x" style="color: #e5e5e5;"></i></div>
+                    <p class="mb-1 font-weight-bold small text-uppercase" style="letter-spacing: 1px;">Husă Telefon</p>
+                    <p class="text-muted small">45.0 RON</p>
+                </div>
+                <div class="col-md-3 col-6 product-card-mini">
+                    <div class="img-placeholder"><i class="fas fa-image fa-3x" style="color: #e5e5e5;"></i></div>
+                    <p class="mb-1 font-weight-bold small text-uppercase" style="letter-spacing: 1px;">Tablou Canvas</p>
+                    <p class="text-muted small">89.9 RON</p>
+                </div>
+                <div class="col-md-3 col-6 product-card-mini">
+                    <div class="img-placeholder"><i class="fas fa-shopping-bag fa-3x" style="color: #e5e5e5;"></i></div>
+                    <p class="mb-1 font-weight-bold small text-uppercase" style="letter-spacing: 1px;">Tote Bag</p>
+                    <p class="text-muted small">35.0 RON</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="reviewModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 0; border: 1px solid #000;">
+            <div class="modal-header" style="border-bottom: 1px solid #e5e5e5; background: #fafafa;">
+                <h5 class="modal-title font-weight-light text-uppercase" style="letter-spacing: 1px; font-size: 1rem;">Lasă o recenzie</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form th:action="@{/shop/viewproduct/{id}/review(id=${product.id})}" method="post">
+                <div class="modal-body p-4">
+                    <div class="form-group">
+                        <label class="small text-uppercase text-muted font-weight-bold" style="letter-spacing: 1px;">Numele tău</label>
+                        <input type="text" name="authorName" class="form-control rounded-0 border-dark" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small text-uppercase text-muted font-weight-bold" style="letter-spacing: 1px;">Notă (1-5)</label>
+                        <select name="rating" class="form-control rounded-0 border-dark" required>
+                            <option value="5">5 Stele - Excelent</option>
+                            <option value="4">4 Stele - Foarte Bun</option>
+                            <option value="3">3 Stele - Bun</option>
+                            <option value="2">2 Stele - Slab</option>
+                            <option value="1">1 Stea - Foarte Slab</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="small text-uppercase text-muted font-weight-bold" style="letter-spacing: 1px;">Părerea ta</label>
+                        <textarea name="comment" class="form-control rounded-0 border-dark" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: none; background: #fafafa;">
+                    <button type="submit" class="btn btn-dark rounded-0 w-100 text-uppercase" style="letter-spacing: 1px;">Trimite Recenzia</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
