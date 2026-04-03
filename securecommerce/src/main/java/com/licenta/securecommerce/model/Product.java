@@ -24,6 +24,10 @@ public class Product {
     private String description;
 
     private String imageName;
+    // --- NOU: POZE EXTRA PENTRU GALERIE ---
+    private String imageName2;
+    private String imageName3;
+    private String imageName4;
     private String tags;
 
     // ==========================================

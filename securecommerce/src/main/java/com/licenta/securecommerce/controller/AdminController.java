@@ -182,43 +182,68 @@ public class AdminController {
     @PostMapping("/admin/products/add")
     public String productAddPost(@ModelAttribute("product") Product product,
                                  @RequestParam("productImage") MultipartFile file,
-                                 @RequestParam("imgName") String imgName) throws IOException {
+                                 @RequestParam("imgName") String imgName,
+                                 @RequestParam(value = "productImage2", required = false) MultipartFile file2,
+                                 @RequestParam(value = "imgName2", defaultValue = "") String imgName2,
+                                 @RequestParam(value = "productImage3", required = false) MultipartFile file3,
+                                 @RequestParam(value = "imgName3", defaultValue = "") String imgName3,
+                                 @RequestParam(value = "productImage4", required = false) MultipartFile file4,
+                                 @RequestParam(value = "imgName4", defaultValue = "") String imgName4) throws IOException {
 
-        // --- SOLUȚIA AICI: Căutăm categoria completă în baza de date ---
+        // Setăm categoria corectă
         if (product.getCategory() != null && product.getCategory().getId() != 0) {
-
-            // Căutăm categoria folosind o metodă care știm sigur că există în Service-ul tău
             Category categorieReala = categoryService.getAllCategory().stream()
                     .filter(c -> c.getId() == product.getCategory().getId())
                     .findFirst()
                     .orElse(null);
-
             if (categorieReala != null) {
                 product.setCategory(categorieReala);
             }
         }
 
-        String imageUUID;
+        // Salvare Poza 1 (Principală)
         if (!file.isEmpty()) {
-            imageUUID = file.getOriginalFilename();
-            Path fileNameAndPath = Paths.get(uploadDir, imageUUID);
-            Files.write(fileNameAndPath, file.getBytes());
+            String imageUUID = file.getOriginalFilename();
+            Files.write(Paths.get(uploadDir, imageUUID), file.getBytes());
+            product.setImageName(imageUUID);
         } else {
-            imageUUID = imgName;
+            product.setImageName(imgName);
         }
 
-        product.setImageName(imageUUID);
+        // Salvare Poza 2
+        if (file2 != null && !file2.isEmpty()) {
+            String imageUUID2 = file2.getOriginalFilename();
+            Files.write(Paths.get(uploadDir, imageUUID2), file2.getBytes());
+            product.setImageName2(imageUUID2);
+        } else {
+            product.setImageName2(imgName2.isEmpty() ? null : imgName2);
+        }
+
+        // Salvare Poza 3
+        if (file3 != null && !file3.isEmpty()) {
+            String imageUUID3 = file3.getOriginalFilename();
+            Files.write(Paths.get(uploadDir, imageUUID3), file3.getBytes());
+            product.setImageName3(imageUUID3);
+        } else {
+            product.setImageName3(imgName3.isEmpty() ? null : imgName3);
+        }
+
+        // Salvare Poza 4
+        if (file4 != null && !file4.isEmpty()) {
+            String imageUUID4 = file4.getOriginalFilename();
+            Files.write(Paths.get(uploadDir, imageUUID4), file4.getBytes());
+            product.setImageName4(imageUUID4);
+        } else {
+            product.setImageName4(imgName4.isEmpty() ? null : imgName4);
+        }
+
         productService.addProduct(product);
 
-        // După adăugare, vrem să știm unde să ne întoarcem
         boolean isSticker = product.getCategory() != null &&
                 !product.getCategory().getName().equalsIgnoreCase("Tricouri") &&
                 !product.getCategory().getName().equalsIgnoreCase("Căni");
 
-        if (isSticker) {
-            return "redirect:/admin/stickers";
-        }
-        return "redirect:/admin/products";
+        return isSticker ? "redirect:/admin/stickers" : "redirect:/admin/products";
     }
 
     // --- ȘTERGERE INTELIGENTĂ ---

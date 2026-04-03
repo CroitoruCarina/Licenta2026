@@ -128,16 +128,41 @@
                         </label>
                     </div>
                 </div>
-                <h5 class="form-section-title"><i class="fas fa-image"></i> Imagine și Descriere</h5>
-                <div class="form-group">
-                    <label for="productImage"><i class="fas fa-upload"></i> Imagine Produs</label>
-                    <input type="file" name="productImage" id="productImage" accept="image/jpeg, image/png, image/jpg" class="form-control-file">
-                    <small class="form-text text-muted">Formate acceptate: JPG, PNG (Max: 10MB)</small>
-                    <input type="hidden" name="imgName" th:value="${product.imageName}">
+
+                <h5 class="form-section-title"><i class="fas fa-image"></i> Imagini Produs (Multi-Unghi)</h5>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label><i class="fas fa-image"></i> Imagine Principală (Față)</label>
+                        <input type="file" class="form-control" name="productImage" accept="image/jpeg, image/png, image/jpg">
+                        <input type="hidden" name="imgName" th:value="${product.imageName}">
+                        <small class="text-muted d-block mt-1" th:if="${product.imageName != null}" th:text="'Poza curentă: ' + ${product.imageName}"></small>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Unghi 2 (Ex: Spate)</label>
+                        <input type="file" class="form-control" name="productImage2" accept="image/jpeg, image/png, image/jpg">
+                        <input type="hidden" name="imgName2" th:value="${product.imageName2}">
+                        <small class="text-muted d-block mt-1" th:if="${product.imageName2 != null}" th:text="'Curent: ' + ${product.imageName2}"></small>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Unghi 3 (Ex: Detaliu)</label>
+                        <input type="file" class="form-control" name="productImage3" accept="image/jpeg, image/png, image/jpg">
+                        <input type="hidden" name="imgName3" th:value="${product.imageName3}">
+                        <small class="text-muted d-block mt-1" th:if="${product.imageName3 != null}" th:text="'Curent: ' + ${product.imageName3}"></small>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Unghi 4 (Opțional)</label>
+                        <input type="file" class="form-control" name="productImage4" accept="image/jpeg, image/png, image/jpg">
+                        <input type="hidden" name="imgName4" th:value="${product.imageName4}">
+                        <small class="text-muted d-block mt-1" th:if="${product.imageName4 != null}" th:text="'Curent: ' + ${product.imageName4}"></small>
+                    </div>
                 </div>
 
+                <h5 class="form-section-title"><i class="fas fa-align-left"></i> Descriere și AI</h5>
                 <div class="form-group">
-                    <label for="description"><i class="fas fa-align-left"></i> Descriere Produs</label>
+                    <label for="description">Descriere Produs</label>
                     <textarea class="form-control" th:field="*{description}" id="description" rows="4" placeholder="Detalii despre material, mărime, culori disponibile, etc."></textarea>
                 </div>
 
@@ -145,12 +170,6 @@
                     <label for="tags"><i class="fas fa-tags"></i> Cuvinte Cheie / Tag-uri (Pentru AI)</label>
                     <input type="text" class="form-control" th:field="*{tags}" id="tags" placeholder="Ex: floare, soare, rosu">
                     <small class="form-text text-muted">Introduceți cuvintele cheie pentru asamblarea automată de către AI.</small>
-                </div>
-
-                <div class="form-group">
-                    <label for="imageName"><i class="fas fa-file-image"></i> Nume Fișier Imagine (opțional)</label>
-                    <input type="text" class="form-control" th:field="*{imageName}" id="imageName" placeholder="Ex: poza1.jpg">
-                    <small class="form-text text-muted">Completează automat la upload, sau introdu manual</small>
                 </div>
 
                 <div class="btn-group-actions">

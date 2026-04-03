@@ -13,9 +13,32 @@
 
         /* Bara de Navigație */
         .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .navbar-brand { font-weight: 400; font-size: 1.5rem; letter-spacing: 1.5px; text-transform: uppercase; }
         .navbar-nav .nav-link { font-weight: 400; margin-left: 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
         .cart-link { background: transparent; border: 1px solid #D9D786; color: #D9D786 !important; padding: 6px 15px; border-radius: 0; display: inline-block; }
+        /* Butoane Navigare Custom (Așezate uniform) */
+        .nav-custom-btn {
+            background: transparent;
+            border: 1px solid #D9D786;
+            color: #D9D786 !important;
+            padding: 6px 15px;
+            border-radius: 0;
+            display: inline-block;
+            margin-left: 10px; /* Le dăm puțin spațiu între ele */
+            transition: all 0.3s ease;
+
+        }
+
+        /* Forțăm iconițele să preia aceeași culoare aurie */
+        .nav-custom-btn i {
+            color: inherit !important;
+        }
+
+        /* Efect Premium la trecerea cu mouse-ul */
+        .nav-custom-btn:hover {
+            background: #D9D786;
+            color: #000 !important;
+        }
 
         .container { margin-top: 40px; margin-bottom: 50px; }
 
@@ -116,16 +139,21 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand text-white" th:href="@{/}"><i class="fas fa-fingerprint" style="color: #fff;"></i> SecureCommerce</a>
+        <a class="navbar-brand text-white" th:href="@{/}"> SecureCommerce</a>
         <div class="navbar-nav ml-auto d-flex align-items-center">
-            <a class="nav-link mr-3 text-white" th:href="@{/favorites}" style="font-weight: 500; letter-spacing: 1px;">
-                <i class="fas fa-heart text-danger"></i> Favorite (<span th:text="${favoritesCount}">0</span>)
+
+            <a class="nav-link nav-custom-btn" th:href="@{/favorites}">
+                Favorite (<span th:text="${favoritesCount}">0</span>)
             </a>
 
-            <a class="nav-link cart-link" th:href="@{/cart}">
-                <i class="fas fa-shopping-bag"></i> Coșul Meu (<span th:text="${cartCount}">0</span>)
+            <a class="nav-link nav-custom-btn" th:href="@{/cart}">
+                Coșul Meu (<span th:text="${cartCount}">0</span>)
             </a>
-            <a class="nav-link text-light ml-3" th:href="@{/admin}"><i class="fas fa-cogs"></i> Admin</a>
+
+            <a class="nav-link nav-custom-btn" th:href="@{/admin}">
+                Admin
+            </a>
+
         </div>
     </div>
 </nav>
@@ -135,20 +163,37 @@
         <div class="col-lg-6 mb-4">
             <div class="preview-card">
                 <div class="card-header">
-                    <i class="fas fa-eye" style="color: #fff;"></i> Previzualizare Design
+                    Previzualizare Design
                 </div>
+
                 <div class="card-body">
                     <canvas id="tshirt-canvas" width="500" height="500"></canvas>
+                </div>
+
+                <div class="card-footer bg-white text-center" style="border-top: 1px solid #e5e5e5; padding: 15px;">
+                    <div class="d-flex justify-content-center" style="gap: 15px;">
+                        <img th:if="${product.imageName != null}" th:src="@{${'/productImages/' + product.imageName}}"
+                             th:data-image="${product.imageName}" onclick="schimbaFundalCanvas(this.getAttribute('data-image'))"
+                             class="img-thumbnail" style="width: 70px; height: 70px; object-fit: contain; cursor: pointer; border-color: #000;">
+                        <img th:if="${product.imageName2 != null}" th:src="@{${'/productImages/' + product.imageName2}}"
+                             th:data-image="${product.imageName2}" onclick="schimbaFundalCanvas(this.getAttribute('data-image'))"
+                             class="img-thumbnail" style="width: 70px; height: 70px; object-fit: contain; cursor: pointer;">
+                        <img th:if="${product.imageName3 != null}" th:src="@{${'/productImages/' + product.imageName3}}"
+                             th:data-image="${product.imageName3}" onclick="schimbaFundalCanvas(this.getAttribute('data-image'))"
+                             class="img-thumbnail" style="width: 70px; height: 70px; object-fit: contain; cursor: pointer;">
+                        <img th:if="${product.imageName4 != null}" th:src="@{${'/productImages/' + product.imageName4}}"
+                             th:data-image="${product.imageName4}" onclick="schimbaFundalCanvas(this.getAttribute('data-image'))"
+                             class="img-thumbnail" style="width: 70px; height: 70px; object-fit: contain; cursor: pointer;">
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="col-lg-6">
             <div class="product-header">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <div>
-                        <span th:if="${product.newProduct}" class="badge badge-dark-custom px-2 py-1 mr-2"><i class="fas fa-star" style="font-size: 0.7rem;"></i> NOU</span>
-                        <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge badge-light-custom px-2 py-1 text-muted">SKU: <span th:text="${product.sku}"></span></span>
+                <div class="d-flex justify-content-between align-items-start mb-3">                    <div>
+                        <span th:if="${product.newProduct}" class="badge badge-dark-custom px-2 py-1 mr-2">NOU</span>
+                        <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge badge-light-custom px-2 py-1 text-muted"><span th:text="${product.sku}"></span></span>
                     </div>
 
                     <form th:action="@{/favorites/toggle/{id}(id=${product.id})}" method="post" style="margin:0;">
@@ -189,7 +234,7 @@
             <div class="design-studio-panel">
 
                 <div class="tool-section">
-                    <h5 class="section-title"><i class="fas fa-toolbox"></i> Unelte de Bază</h5>
+                    <h5 class="section-title">Unelte de Bază</h5>
                     <div class="row">
                         <div class="col-4">
                             <button onclick="addText()" class="btn btn-tool w-100">Text</button>
@@ -223,7 +268,7 @@
                 </div>
 
                 <div class="tool-section" th:if="${!stickersByCategory.isEmpty()}">
-                    <h5 class="section-title"><i class="fas fa-images"></i> Colecție Premium</h5>
+                    <h5 class="section-title">Colecție Premium</h5>
                     <div style="border: 1px solid #e5e5e5; background: #ffffff;">
                         <div class="row m-0">
                             <div class="col-4 p-0" style="border-right: 1px solid #e5e5e5;">
@@ -254,14 +299,14 @@
                 </div>
 
                 <div class="tool-section">
-                    <h5 class="section-title"><i class="fas fa-wand-magic-sparkles"></i> Magie AI</h5>
+                    <h5 class="section-title">PERSONALIZARE AI</h5>
                     <div class="ai-box">
                         <p class="small text-muted mb-3 font-weight-light">Scrie o idee, iar AI-ul îți va genera designul.</p>
                         <div class="ai-input-group">
                             <input type="text" id="aiPrompt" placeholder="Ex: o pisică astronaut...">
                             <button type="button" onclick="generateAI()" id="aiButton">Creează</button>
                         </div>
-                        <div id="aiLoading" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Generare în curs...</div>
+                        <div id="aiLoading" style="display: none;">Generare în curs...</div>
                     </div>
                 </div>
 
@@ -271,7 +316,7 @@
                         <div class="card">
                             <div class="card-header" id="headingOne">
                                 <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseOne">
-                                    Compoziție & Îngrijire <i class="fas fa-chevron-down small"></i>
+                                    Compoziție & Îngrijire
                                 </button>
                             </div>
                             <div id="collapseOne" class="collapse" data-parent="#productAccordion">
@@ -284,7 +329,7 @@
                         <div class="card">
                             <div class="card-header" id="headingTwo">
                                 <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseTwo">
-                                    Livrare & Retur <i class="fas fa-chevron-down small"></i>
+                                    Livrare & Retur
                                 </button>
                             </div>
                             <div id="collapseTwo" class="collapse" data-parent="#productAccordion">
@@ -297,7 +342,7 @@
                         <div class="card">
                             <div class="card-header" id="headingThree">
                                 <button class="btn btn-link w-100" type="button" data-toggle="collapse" data-target="#collapseThree">
-                                    Recenzii Clienți <span th:text="${reviews != null ? '(' + reviews.size() + ')' : '(0)'}">(128)</span> <i class="fas fa-chevron-down small"></i>
+                                    Recenzii Clienți <span th:text="${reviews != null ? '(' + reviews.size() + ')' : '(0)'}">(128)</span>
                                 </button>
                             </div>
                             <div id="collapseThree" class="collapse" data-parent="#productAccordion">
@@ -377,15 +422,12 @@
 
                     <div class="trust-badges d-flex justify-content-between text-center">
                         <div class="badge-item">
-                            <i class="fas fa-lock fa-lg"></i>
                             <p class="mb-0">Plată<br>Securizată</p>
                         </div>
                         <div class="badge-item">
-                            <i class="fas fa-shield-alt fa-lg"></i>
                             <p class="mb-0">Protecție<br>Anti-Fraudă</p>
                         </div>
                         <div class="badge-item">
-                            <i class="fas fa-undo fa-lg"></i>
                             <p class="mb-0">Retur în<br>14 Zile</p>
                         </div>
                     </div>
@@ -483,15 +525,35 @@
     var imageName = /*[[${product.imageName}]]*/ 'default.jpg';
     var imageUrl = '/productImages/' + imageName;
 
+    // --- MAGIC ZOOM: Mărește acest număr (ex: 1.3, 1.4, 1.5) ca să faci tricoul mai mare în pătrat ---
+    var zoomFactor = 1.8;
+
+    // Încărcarea pozei principale (Față)
     fabric.Image.fromURL(imageUrl, function(img) {
         var scale = Math.min(canvas.width / img.width, canvas.height / img.height);
         img.set({
-            scaleX: scale * 1.0, scaleY: scale * 1.0,
+            scaleX: scale * zoomFactor,
+            scaleY: scale * zoomFactor,
             originX: 'center', originY: 'center',
             left: canvas.width / 2, top: canvas.height / 2
         });
         canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
     });
+
+    // Funcția care schimbă unghiurile din galerie
+    function schimbaFundalCanvas(numePozaNoua) {
+        var nouaUrl = '/productImages/' + numePozaNoua;
+        fabric.Image.fromURL(nouaUrl, function(img) {
+            var scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+            img.set({
+                scaleX: scale * zoomFactor,
+                scaleY: scale * zoomFactor,
+                originX: 'center', originY: 'center',
+                left: canvas.width / 2, top: canvas.height / 2
+            });
+            canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
+        });
+    }
 
     function addText() {
         var text = new fabric.IText('Scrie aici...', {

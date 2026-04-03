@@ -67,6 +67,35 @@
         .empty-shop h3 { color: #000; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; }
         .empty-shop p { color: #666; font-weight: 300; }
         .footer { background: #1a1a1a; color: #fff; padding: 30px 0; text-align: center; margin-top: auto; font-weight: 300; letter-spacing: 0.5px; }
+
+        /* ==========================================
+           MAGIE ZOOM PENTRU POZELE DIN SHOP
+           ========================================== */
+
+        /* 1. Facem cutia pozei albă curată ca să dispară dungile gri */
+        .card-img-top,
+        .card .img-container,
+        .product-image {
+            background-color: #ffffff !important;
+            overflow: hidden !important; /* Ascunde colțurile dacă poza iese din cutie la zoom */
+            border-bottom: 1px solid #f0f0f0; /* O linie fină jos pentru eleganță */
+        }
+
+        /* 2. Mărim tricoul din interior fără să dăm stretch */
+        .card-img-top img,
+        .product-image img,
+        img.card-img-top {
+            object-fit: contain !important; /* Păstrează proporțiile originale (fără stretch) */
+            background-color: transparent !important;
+            transform: scale(1.3); /* ZOOM: Mărește tricoul (pune 1.4 sau 1.5 dacă îl vrei și mai mare) */
+            transition: transform 0.4s ease; /* Animație fină */
+        }
+
+        /* 3. Efect Premium: Când treci cu mouse-ul peste produs, tricoul mai vine puțin în față */
+        .card:hover img.card-img-top,
+        .card:hover .product-image img {
+            transform: scale(1.4); /* Extra zoom la hover */
+        }
     </style>
 </head>
 <body>

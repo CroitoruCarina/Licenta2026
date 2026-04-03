@@ -2,8 +2,11 @@ package com.licenta.securecommerce.service;
 
 import com.licenta.securecommerce.model.Product;
 import com.licenta.securecommerce.repository.ProductRepository;
+import com.licenta.securecommerce.repository.ReviewRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -11,6 +14,9 @@ import java.util.Optional;
 public class ProductService {
     @Autowired
     ProductRepository productRepository;
+
+    @Autowired
+    ReviewRepository reviewRepository;
 
     // Aduce toate produsele din baza de date
     public List<Product> getAllProduct() {
@@ -23,7 +29,12 @@ public class ProductService {
     }
 
     // Șterge un produs după ID
+    @Transactional
     public void removeProductById(long id) {
+        // 1. Mai întâi ștergem recenziile copil (ca să nu rămână orfane și să dea eroare baza de date)
+        reviewRepository.deleteByProductId(id);
+
+        // 2. Apoi ștergem produsul părinte
         productRepository.deleteById(id);
     }
 
