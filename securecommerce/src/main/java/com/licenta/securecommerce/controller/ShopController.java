@@ -58,7 +58,8 @@ public class ShopController {
 
     @GetMapping("/shop/category/{id}")
     public String shopByCategory(Model model, @PathVariable int id) {
-        model.addAttribute("categories", categoryService.getAllCategory());
+        // REPARAT: Folosim metoda care exclude stickerele pentru a menține meniul curat!
+        model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         model.addAttribute("products", productService.getAllProductsByCategoryId(id));
         model.addAttribute("cartCount", GlobalData.cart.size());
         return "shop";
@@ -126,6 +127,7 @@ public class ShopController {
         return "redirect:/shop/viewproduct/" + id;
     }
 
+    // --- REPARAT: SALVARE DESIGN CLIENT ÎN produsFinal/ ---
     @PostMapping("/addToCart/{id}")
     public String addToCart(@PathVariable long id,
                             @RequestParam(value = "customImageBase64", required = false) String customImageBase64,
@@ -144,12 +146,22 @@ public class ShopController {
         cartItem.setDescription(originalProduct.getDescription());
 
         if (customImageBase64 != null && !customImageBase64.isEmpty()) {
+            // Asigură-te că folderul 'produsFinal' există
+            Path produsFinalPath = Paths.get(AdminController.uploadDir, "produsFinal");
+            if (!Files.exists(produsFinalPath)) {
+                Files.createDirectories(produsFinalPath);
+            }
+
             String base64Image = customImageBase64.split(",")[1];
             byte[] imageBytes = Base64.getDecoder().decode(base64Image);
             String newImageName = UUID.randomUUID().toString() + ".png";
-            Path path = Paths.get(AdminController.uploadDir, newImageName);
+
+            // Salvăm imaginea în folderul produsFinal
+            Path path = Paths.get(AdminController.uploadDir, "produsFinal", newImageName);
             Files.write(path, imageBytes);
-            cartItem.setImageName(newImageName);
+
+            // Salvăm în obiectul din coș calea completă
+            cartItem.setImageName("produsFinal/" + newImageName);
         } else {
             cartItem.setImageName(originalProduct.getImageName());
         }
@@ -172,7 +184,6 @@ public class ShopController {
         return "redirect:/cart";
     }
 
-    // --- RUTA PENTRU AFIȘAREA PAGINII DE FAVORITE ---
     @GetMapping("/favorites")
     public String getFavorites(Model model) {
         model.addAttribute("cartCount", GlobalData.cart.size());
@@ -180,7 +191,6 @@ public class ShopController {
         return "favorites";
     }
 
-    // --- RUTA PENTRU ȘTERGEREA UNUI PRODUS DE LA FAVORITE ---
     @GetMapping("/favorites/remove/{id}")
     public String removeFavoriteItem(@PathVariable Long id) {
         GlobalData.favorites.removeIf(p -> p.getId().equals(id));
@@ -242,7 +252,6 @@ public class ShopController {
         return "redirect:/shop?orderSuccess=true";
     }
 
-    // --- FORMULAR CLASIC PENTRU FAVORITE ---
     @PostMapping("/favorites/toggle/{id}")
     public String toggleFavorite(@PathVariable Long id) {
         Product product = productService.getProductById(id).orElseThrow();

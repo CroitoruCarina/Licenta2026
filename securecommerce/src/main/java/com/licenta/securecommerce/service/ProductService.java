@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,56 +19,56 @@ public class ProductService {
     @Autowired
     ReviewRepository reviewRepository;
 
-    // Aduce toate produsele din baza de date
+    // Aceeași listă universală
+    private final List<String> STICKER_CATEGORIES = Arrays.asList(
+            "stickere", "animale", "citate", "culori", "flori", "fluturi",
+            "frunze", "inimi", "mandala", "modele"
+    );
+
     public List<Product> getAllProduct() {
         return productRepository.findAll();
     }
 
-    // Salvează un produs nou sau actualizează unul existent
     public void addProduct(Product product) {
         productRepository.save(product);
     }
 
-    // Șterge un produs după ID
     @Transactional
     public void removeProductById(long id) {
-        // 1. Mai întâi ștergem recenziile copil (ca să nu rămână orfane și să dea eroare baza de date)
         reviewRepository.deleteByProductId(id);
-
-        // 2. Apoi ștergem produsul părinte
         productRepository.deleteById(id);
     }
 
-    // Găsește un singur produs (util pentru editare)
+    @Transactional
+    public void deleteAllStickers() {
+        List<Product> stickere = getAllStickers();
+        for (Product sticker : stickere) {
+            removeProductById(sticker.getId());
+        }
+    }
+
     public Optional<Product> getProductById(long id) {
         return productRepository.findById(id);
     }
 
-    // Filtrează produsele după categorie
     public List<Product> getAllProductsByCategoryId(int id) {
         return productRepository.findAllByCategory_Id(id);
     }
 
-    // Modifică getAllStickers să returneze tot ce NU e Tricou sau Cană
     public List<Product> getAllStickers() {
-        List<Product> allProducts = productRepository.findAll();
-        return allProducts.stream()
-                .filter(p -> p.getCategory() != null &&
-                        !p.getCategory().getName().equalsIgnoreCase("Tricouri") &&
-                        !p.getCategory().getName().equalsIgnoreCase("Căni"))
+        return productRepository.findAll().stream()
+                .filter(p -> p.getCategory() != null && STICKER_CATEGORIES.stream()
+                        .anyMatch(stickerCat -> stickerCat.equalsIgnoreCase(p.getCategory().getName().trim())))
                 .toList();
     }
 
-    // Modifică getAllProductExcludingStickers să arate doar obiectele de bază în shop
     public List<Product> getAllProductExcludingStickers() {
         return productRepository.findAll().stream()
-                .filter(p -> p.getCategory() != null &&
-                        (p.getCategory().getName().equalsIgnoreCase("Tricouri") ||
-                                p.getCategory().getName().equalsIgnoreCase("Căni")))
+                .filter(p -> p.getCategory() != null && STICKER_CATEGORIES.stream()
+                        .noneMatch(stickerCat -> stickerCat.equalsIgnoreCase(p.getCategory().getName().trim())))
                 .toList();
     }
 
-    // --- METODĂ NOUĂ PENTRU AI ---
     public List<Product> findProductsByTag(String keyword) {
         return productRepository.findByTagsContainingIgnoreCase(keyword);
     }

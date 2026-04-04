@@ -81,13 +81,14 @@
         <h2><i class="fas fa-box"></i> Gestionare Produse</h2>
     </div>
 
-    <!-- Butoane de Acțiune -->
     <div class="btn-group-top">
-        <a th:href="@{/admin}" class="btn btn-back btn-lg">
-            <i class="fas fa-arrow-left"></i> Înapoi
-        </a>
-        <a th:href="@{/admin/products/add}" class="btn btn-add-new btn-lg">
-            <i class="fas fa-plus"></i> Adaugă Produs Nou
+        <a th:href="@{/admin}" class="btn-zara-outline">Înapoi</a>
+        <a th:href="@{/admin/products/add}" class="btn-zara">Adaugă Produs Nou</a>
+
+        <a th:href="@{/admin/stickers/delete-all}" class="btn-zara"
+           style="background: #dc3545; border-color: #dc3545;"
+           onclick="return confirm('ATENȚIE! Ești sigur că vrei să ștergi TOATE stickerele din baza de date?')">
+            Șterge Toate Stickerele
         </a>
     </div>
 

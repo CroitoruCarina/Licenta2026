@@ -14,7 +14,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Optional;
 
@@ -33,6 +32,25 @@ public class AdminController {
     @Autowired
     OrderService orderService;
 
+    @Autowired
+    com.licenta.securecommerce.service.SecurityLogService securityLogService;
+
+    @Autowired
+    com.licenta.securecommerce.repository.UserRepository userRepository;
+
+    @Autowired
+    com.licenta.securecommerce.repository.RoleRepository roleRepository;
+
+    @Autowired
+    com.licenta.securecommerce.repository.StoreSettingsRepository storeSettingsRepository;
+
+    @Autowired
+    com.licenta.securecommerce.repository.BlackListedIPRepository blacklistedIPRepository;
+
+    @Autowired
+    com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
+
+
     @GetMapping("/admin")
     public String adminHome(Model model) {
         // Statisticile generale
@@ -46,7 +64,7 @@ public class AdminController {
         model.addAttribute("totalRevenue", totalRevenue);
 
         // =========================================================
-        // NOU: LOGICA PENTRU GRAFICUL DINAMIC DE VÂNZĂRI (Ultimele 7 zile)
+        // LOGICA PENTRU GRAFICUL DINAMIC DE VÂNZĂRI (Ultimele 7 zile)
         // =========================================================
         java.util.List<Double> salesData = new java.util.ArrayList<>();
         java.util.List<String> daysLabels = new java.util.ArrayList<>();
@@ -56,19 +74,17 @@ public class AdminController {
 
         for (int i = 6; i >= 0; i--) {
             java.time.LocalDate dataCurenta = azi.minusDays(i);
-            daysLabels.add(dataCurenta.format(formatter)); // Generează etichete de tipul "28/03"
+            daysLabels.add(dataCurenta.format(formatter));
 
             double incasariZi = 0;
             for (com.licenta.securecommerce.model.Order comanda : comenzi) {
-                // Adunăm sumele doar dacă comanda este plasată în ziua curentă din loop
                 if (comanda.getOrderDate() != null && comanda.getOrderDate().toLocalDate().equals(dataCurenta)) {
                     incasariZi += comanda.getTotalAmount();
                 }
             }
-            salesData.add(incasariZi); // Adăugăm suma calculată pentru ziua respectivă
+            salesData.add(incasariZi);
         }
 
-        // Trimitem listele către HTML
         model.addAttribute("salesData", salesData);
         model.addAttribute("daysLabels", daysLabels);
 
@@ -78,17 +94,15 @@ public class AdminController {
     // --- METODA MAGICĂ DE IMPORT AUTOMAT ---
     @GetMapping("/admin/import-stickere")
     public String importStickereDinFoldere() {
-        File rootDir = new File(uploadDir);
+        // Căutăm DOAR în folderul 'stickere'
+        File rootDir = new File(uploadDir + "/stickere");
         File[] directoryListing = rootDir.listFiles();
 
         if (directoryListing != null) {
             for (File subFolder : directoryListing) {
-                // Verificăm dacă este folder (ex: Animale, Flori, Inimi)
                 if (subFolder.isDirectory()) {
                     String categoryName = subFolder.getName();
 
-                    // 1. Căutăm categoria în baza de date sau o creăm dacă nu există
-                    // Folosim stream pentru a găsi categoria după nume în lista de categorii existente
                     Category category = categoryService.getAllCategory().stream()
                             .filter(c -> c.getName().equalsIgnoreCase(categoryName))
                             .findFirst()
@@ -99,19 +113,19 @@ public class AdminController {
                                 return newCat;
                             });
 
-                    // 2. Scanăm pozele din interiorul folderului
                     File[] images = subFolder.listFiles();
                     if (images != null) {
                         for (File imageFile : images) {
                             if (imageFile.isFile() && (imageFile.getName().endsWith(".png") || imageFile.getName().endsWith(".jpg"))) {
 
-                                // Verificăm dacă produsul există deja (după numele imaginii) ca să nu-l dublăm
+                                // Calea relativă așa cum va fi salvată în BD
+                                String relativePath = "stickere/" + categoryName + "/" + imageFile.getName();
+
                                 boolean exists = productService.getAllProduct().stream()
-                                        .anyMatch(p -> p.getImageName().equals(categoryName + "/" + imageFile.getName()));
+                                        .anyMatch(p -> p.getImageName() != null && p.getImageName().equals(relativePath));
 
                                 if (!exists) {
                                     Product product = new Product();
-                                    // Exemplu nume: "Sticker Flori - 123"
                                     String simpleName = imageFile.getName().substring(0, imageFile.getName().lastIndexOf('.'));
                                     product.setName("Sticker " + categoryName + " " + simpleName);
                                     product.setCategory(category);
@@ -119,8 +133,8 @@ public class AdminController {
                                     product.setWeight(0.1);
                                     product.setDescription("Template creativ pentru personalizare din categoria " + categoryName);
 
-                                    // SALVĂM CALEA RELATIVĂ: "Flori/poza.png"
-                                    product.setImageName(categoryName + "/" + imageFile.getName());
+                                    // Salvăm calea corectă în BD
+                                    product.setImageName(relativePath);
 
                                     productService.addProduct(product);
                                 }
@@ -136,7 +150,8 @@ public class AdminController {
     // --- SECȚIUNEA CATEGORII ---
     @GetMapping("/admin/categories")
     public String getCat(Model model) {
-        model.addAttribute("categories", categoryService.getAllCategory());
+        // Aducem categoriile FĂRĂ stickere
+        model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         return "categories";
     }
 
@@ -155,7 +170,6 @@ public class AdminController {
     // --- SECȚIUNEA PRODUSE FIZICE ---
     @GetMapping("/admin/products")
     public String products(Model model) {
-        // Aducem DOAR produsele fizice (excludem stickerele)
         model.addAttribute("products", productService.getAllProductExcludingStickers());
         return "products";
     }
@@ -163,19 +177,26 @@ public class AdminController {
     // --- SECȚIUNEA STICKERE ---
     @GetMapping("/admin/stickers")
     public String stickers(Model model) {
-        // Aducem DOAR stickerele
         model.addAttribute("products", productService.getAllStickers());
         return "stickers";
     }
 
-    // --- ADAUGĂ PRODUS (Folosit și pentru produse și pentru stickere) ---
+    // --- RUTA PENTRU BUTONUL ROȘU DE ȘTERGERE ---
+    @GetMapping("/admin/stickers/delete-all")
+    public String deleteAllStickers() {
+        productService.deleteAllStickers();
+        return "redirect:/admin/stickers"; // Ne întoarcem pe pagină după ce am șters tot
+    }
+
+    // --- ADAUGĂ PRODUS ---
     @GetMapping("/admin/products/add")
     public String productAddGet(Model model) {
         Product product = new Product();
         product.setCategory(new Category());
 
         model.addAttribute("product", product);
-        model.addAttribute("categories", categoryService.getAllCategory());
+        // Filtrăm și dropdown-ul de categorii ca să nu putem adăuga un produs fizic în categoria de Stickere
+        model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         return "productsAdd";
     }
 
@@ -190,7 +211,6 @@ public class AdminController {
                                  @RequestParam(value = "productImage4", required = false) MultipartFile file4,
                                  @RequestParam(value = "imgName4", defaultValue = "") String imgName4) throws IOException {
 
-        // Setăm categoria corectă
         if (product.getCategory() != null && product.getCategory().getId() != 0) {
             Category categorieReala = categoryService.getAllCategory().stream()
                     .filter(c -> c.getId() == product.getCategory().getId())
@@ -201,11 +221,19 @@ public class AdminController {
             }
         }
 
-        // Salvare Poza 1 (Principală)
+        // Asigură-te că folderul 'produse' există fizic pe server
+        java.nio.file.Path produsePath = Paths.get(uploadDir, "produse");
+        if (!Files.exists(produsePath)) {
+            Files.createDirectories(produsePath);
+        }
+
+        // Salvare Poza 1
         if (!file.isEmpty()) {
             String imageUUID = file.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, imageUUID), file.getBytes());
-            product.setImageName(imageUUID);
+            // Salvează fizic în 'produse'
+            Files.write(Paths.get(uploadDir, "produse", imageUUID), file.getBytes());
+            // Scrie calea corectă în BD
+            product.setImageName("produse/" + imageUUID);
         } else {
             product.setImageName(imgName);
         }
@@ -213,8 +241,8 @@ public class AdminController {
         // Salvare Poza 2
         if (file2 != null && !file2.isEmpty()) {
             String imageUUID2 = file2.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, imageUUID2), file2.getBytes());
-            product.setImageName2(imageUUID2);
+            Files.write(Paths.get(uploadDir, "produse", imageUUID2), file2.getBytes());
+            product.setImageName2("produse/" + imageUUID2);
         } else {
             product.setImageName2(imgName2.isEmpty() ? null : imgName2);
         }
@@ -222,8 +250,8 @@ public class AdminController {
         // Salvare Poza 3
         if (file3 != null && !file3.isEmpty()) {
             String imageUUID3 = file3.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, imageUUID3), file3.getBytes());
-            product.setImageName3(imageUUID3);
+            Files.write(Paths.get(uploadDir, "produse", imageUUID3), file3.getBytes());
+            product.setImageName3("produse/" + imageUUID3);
         } else {
             product.setImageName3(imgName3.isEmpty() ? null : imgName3);
         }
@@ -231,17 +259,17 @@ public class AdminController {
         // Salvare Poza 4
         if (file4 != null && !file4.isEmpty()) {
             String imageUUID4 = file4.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, imageUUID4), file4.getBytes());
-            product.setImageName4(imageUUID4);
+            Files.write(Paths.get(uploadDir, "produse", imageUUID4), file4.getBytes());
+            product.setImageName4("produse/" + imageUUID4);
         } else {
             product.setImageName4(imgName4.isEmpty() ? null : imgName4);
         }
 
         productService.addProduct(product);
 
+        // Verificăm dacă e sticker ca să știm unde redirecționăm
         boolean isSticker = product.getCategory() != null &&
-                !product.getCategory().getName().equalsIgnoreCase("Tricouri") &&
-                !product.getCategory().getName().equalsIgnoreCase("Căni");
+                product.getCategory().getName().equalsIgnoreCase("Stickere");
 
         return isSticker ? "redirect:/admin/stickers" : "redirect:/admin/products";
     }
@@ -253,14 +281,12 @@ public class AdminController {
 
         if(productOpt.isPresent()) {
             Product p = productOpt.get();
-            // Verificăm dacă produsul pe care îl ștergem este un sticker
+            // Corectare logică Blacklist
             boolean isSticker = p.getCategory() != null &&
-                    !p.getCategory().getName().equalsIgnoreCase("Tricouri") &&
-                    !p.getCategory().getName().equalsIgnoreCase("Căni");
+                    p.getCategory().getName().equalsIgnoreCase("Stickere");
 
             productService.removeProductById(id);
 
-            // Dacă am șters un sticker, ne întoarcem pe pagina de stickere. Altfel, pe cea de produse.
             if(isSticker) {
                 return "redirect:/admin/stickers";
             }
@@ -274,7 +300,8 @@ public class AdminController {
         Optional<Product> productOpt = productService.getProductById(id);
         if(productOpt.isPresent()) {
             model.addAttribute("product", productOpt.get());
-            model.addAttribute("categories", categoryService.getAllCategory());
+            // Ascundem stickerele din dropdown și la editare
+            model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
             return "productsAdd";
         }
         return "redirect:/admin/products";
@@ -287,104 +314,68 @@ public class AdminController {
         return "orders";
     }
 
-    @Autowired
-    com.licenta.securecommerce.service.SecurityLogService securityLogService;
-
     // --- SECȚIUNEA JURNAL SECURITATE ---
     @GetMapping("/admin/security-logs")
     public String securityLogs(Model model) {
         model.addAttribute("logs", securityLogService.getAllLogs());
-        return "securityLogs"; // HTML-ul pe care îl creăm la pasul 4
+        return "securityLogs";
     }
-
-    // Adaugă acest Autowired sus, lângă celelalte (dacă nu îl ai deja)
-    @Autowired
-    com.licenta.securecommerce.repository.UserRepository userRepository;
 
     // ==========================================
     // SECTIUNEA GESTIONARE UTILIZATORI
     // ==========================================
-
     @GetMapping("/admin/users")
     public String getUsers(Model model) {
-        // Trimitem lista cu toți clienții către pagina HTML
         model.addAttribute("users", userRepository.findAll());
         return "users";
     }
 
     @GetMapping("/admin/users/delete/{id}")
     public String deleteUser(@PathVariable int id) {
-        // Ștergem utilizatorul pe baza ID-ului
         userRepository.deleteById(id);
         return "redirect:/admin/users";
     }
 
-    @Autowired
-    com.licenta.securecommerce.repository.RoleRepository roleRepository;
-
-    // ... (restul codului tau) ...
-
     @GetMapping("/admin/users/promote/{id}")
     public String promoteUser(@PathVariable int id) {
-        // 1. Găsim utilizatorul după ID
         com.licenta.securecommerce.model.User user = userRepository.findById(id).orElse(null);
-
         if (user != null) {
-            // 2. Căutăm rolul de ADMIN în baza de date
             com.licenta.securecommerce.model.Role adminRole = roleRepository.findByName("ROLE_ADMIN").orElseGet(() -> {
                 com.licenta.securecommerce.model.Role r = new com.licenta.securecommerce.model.Role();
                 r.setName("ROLE_ADMIN");
                 return roleRepository.save(r);
             });
-
-            // 3. Îi ștergem rolul vechi și îi dăm rolul de Admin
             java.util.List<com.licenta.securecommerce.model.Role> noileRoluri = new java.util.ArrayList<>();
             noileRoluri.add(adminRole);
             user.setRoles(noileRoluri);
-
-            // 4. Salvăm modificarea
             userRepository.save(user);
         }
-        return "redirect:/admin/users"; // Ne întoarcem la tabel
+        return "redirect:/admin/users";
     }
-
-    // Adaugă acest Autowired sus, lângă celelalte
-    @Autowired
-    com.licenta.securecommerce.repository.StoreSettingsRepository storeSettingsRepository;
 
     // ==========================================
     // SECȚIUNEA SETĂRI & INTELIGENȚĂ ARTIFICIALĂ
     // ==========================================
-
     @GetMapping("/admin/settings")
     public String settings(Model model) {
-        // Căutăm setările (ID-ul este mereu 1). Dacă nu există, le creăm automat cu valorile default.
         com.licenta.securecommerce.model.StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(() -> {
             com.licenta.securecommerce.model.StoreSettings defaultSettings = new com.licenta.securecommerce.model.StoreSettings();
             return storeSettingsRepository.save(defaultSettings);
         });
-
         model.addAttribute("settings", settings);
-        return "settings"; // Trimite către pagina HTML nouă
+        return "settings";
     }
 
     @PostMapping("/admin/settings/update")
     public String updateSettings(@ModelAttribute("settings") com.licenta.securecommerce.model.StoreSettings updatedSettings) {
-        // Ne asigurăm că ID-ul rămâne mereu 1 ca să nu creăm rânduri noi din greșeală
         updatedSettings.setId(1);
         storeSettingsRepository.save(updatedSettings);
-
         return "redirect:/admin?settingsSaved=true";
     }
-
-    // Adaugă acest Autowired sus, lângă celelalte
-    @Autowired
-    com.licenta.securecommerce.repository.BlackListedIPRepository blacklistedIPRepository;
 
     // ==========================================
     // SECȚIUNEA BLACKLIST (BLOCARE IP-URI)
     // ==========================================
-
     @GetMapping("/admin/blacklist")
     public String viewBlacklist(Model model) {
         model.addAttribute("blacklistedIPs", blacklistedIPRepository.findAll());
@@ -394,7 +385,6 @@ public class AdminController {
     @PostMapping("/admin/blacklist/add")
     public String addIpToBlacklist(@RequestParam("ipAddress") String ipAddress,
                                    @RequestParam("reason") String reason) {
-        // Dacă IP-ul nu este deja blocat, îl adăugăm
         if (!blacklistedIPRepository.existsByIpAddress(ipAddress)) {
             com.licenta.securecommerce.model.BlackListedIP ban = new com.licenta.securecommerce.model.BlackListedIP();
             ban.setIpAddress(ipAddress);
@@ -410,14 +400,9 @@ public class AdminController {
         return "redirect:/admin/blacklist";
     }
 
-    // Adaugă acest Autowired sus, lângă celelalte
-    @Autowired
-    com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
-
     // ==========================================
     // SECȚIUNEA VOUCHERE (CODURI REDUCERE)
     // ==========================================
-
     @GetMapping("/admin/vouchers")
     public String viewVouchers(Model model) {
         model.addAttribute("vouchers", voucherRepository.findAll());
@@ -427,10 +412,9 @@ public class AdminController {
     @PostMapping("/admin/vouchers/add")
     public String addVoucher(@RequestParam("code") String code,
                              @RequestParam("discountPercentage") int discountPercentage) {
-        // Verificăm să nu existe deja un voucher cu exact același cod
         if (voucherRepository.findByCode(code.toUpperCase()).isEmpty()) {
             com.licenta.securecommerce.model.Voucher v = new com.licenta.securecommerce.model.Voucher();
-            v.setCode(code.toUpperCase().trim()); // Forțăm litere mari și tăiem spațiile
+            v.setCode(code.toUpperCase().trim());
             v.setDiscountPercentage(discountPercentage);
             voucherRepository.save(v);
         }
@@ -441,5 +425,19 @@ public class AdminController {
     public String deleteVoucher(@PathVariable Long id) {
         voucherRepository.deleteById(id);
         return "redirect:/admin/vouchers";
+    }
+
+    // ==========================================
+    // SECȚIUNEA HACKING SIMULATOR (PENTRU LICENȚĂ)
+    // ==========================================
+    @GetMapping("/admin/simulator")
+    public String hackerSimulator() {
+        return "simulator";
+    }
+
+    @PostMapping("/admin/simulator/attack")
+    public String processAttack(@RequestParam("payload") String payload, Model model) {
+        model.addAttribute("message", "Payload inofensiv: '" + payload + "'. A trecut de securitate.");
+        return "simulator";
     }
 }

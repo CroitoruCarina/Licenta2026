@@ -61,7 +61,7 @@
 
 <nav class="navbar navbar-dark">
     <a class="navbar-brand" href="/admin">
-        <i class="fas fa-shield-alt"></i> Secure Admin
+        Secure Admin
     </a>
 </nav>
 
@@ -72,14 +72,13 @@
     </div>
 
     <div th:if="${param.settingsSaved}" class="alert alert-success text-center mb-4">
-        <i class="fas fa-check"></i> Setările magazinului au fost actualizate.
+        Setările magazinului au fost actualizate.
     </div>
 
     <div class="row mb-5">
         <div class="col-md-3 col-sm-6 mb-3">
             <div class="card h-100">
                 <div class="card-body stat-card">
-                    <i class="fas fa-wallet"></i>
                     <h3 th:text="${totalRevenue} + ' RON'">0 RON</h3>
                     <p>Încasări Totale</p>
                 </div>
@@ -88,7 +87,6 @@
         <div class="col-md-3 col-sm-6 mb-3">
             <div class="card h-100">
                 <div class="card-body stat-card">
-                    <i class="fas fa-shopping-bag"></i>
                     <h3 th:text="${totalOrders}">0</h3>
                     <p>Comenzi Finalizate</p>
                 </div>
@@ -97,7 +95,6 @@
         <div class="col-md-3 col-sm-6 mb-3">
             <div class="card h-100">
                 <div class="card-body stat-card">
-                    <i class="fas fa-users"></i>
                     <h3 th:text="${totalUsers}">0</h3>
                     <p>Clienți Înregistrați</p>
                 </div>
@@ -106,7 +103,6 @@
         <div class="col-md-3 col-sm-6 mb-3">
             <div class="card h-100">
                 <div class="card-body stat-card">
-                    <i class="fas fa-shield-virus"></i>
                     <h3 th:text="${totalAlerts}">0</h3>
                     <p>Atacuri Blocate</p>
                 </div>
@@ -118,7 +114,7 @@
         <div class="col-md-8 mb-4">
             <div class="card h-100">
                 <div class="card-header">
-                    <i class="fas fa-chart-bar"></i> Evoluție Vânzări (7 Zile)
+                   Evoluție Vânzări (7 Zile)
                 </div>
                 <div class="card-body">
                     <canvas id="salesChart" height="100"></canvas>
@@ -128,7 +124,7 @@
         <div class="col-md-4 mb-4">
             <div class="card h-100">
                 <div class="card-header">
-                    <i class="fas fa-radar"></i> Distribuție Amenințări
+                    Distribuție Amenințări
                 </div>
                 <div class="card-body d-flex justify-content-center">
                     <canvas id="securityChart" height="200"></canvas>
@@ -142,7 +138,7 @@
     <div class="row mb-4">
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-layer-group"></i> Categorii</div>
+                <div class="card-header">Categorii</div>
                 <div class="card-body">
                     <p class="card-text">Organizează structura magazinului și departamentele principale.</p>
                     <div class="btn-group-custom">
@@ -154,7 +150,7 @@
         </div>
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-tshirt"></i> Produse</div>
+                <div class="card-header">Produse</div>
                 <div class="card-body">
                     <p class="card-text">Gestionează inventarul, prețurile și detaliile articolelor.</p>
                     <div class="btn-group-custom">
@@ -166,7 +162,7 @@
         </div>
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-sticky-note"></i> Stickere</div>
+                <div class="card-header">Stickere</div>
                 <div class="card-body">
                     <p class="card-text">Controlează elementele grafice pentru personalizare.</p>
                     <div class="btn-group-custom">
@@ -183,7 +179,7 @@
     <div class="row mb-4">
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-box"></i> Comenzi</div>
+                <div class="card-header">Comenzi</div>
                 <div class="card-body">
                     <p class="card-text">Procesează tranzacțiile și pregătește design-urile pentru print.</p>
                     <div class="btn-group-custom">
@@ -194,7 +190,7 @@
         </div>
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-users"></i> Utilizatori</div>
+                <div class="card-header">Utilizatori</div>
                 <div class="card-body">
                     <p class="card-text">Vizualizează baza de date a clienților și conturile active.</p>
                     <div class="btn-group-custom">
@@ -205,7 +201,7 @@
         </div>
         <div class="col-md-4 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-ticket-alt"></i> Vouchere</div>
+                <div class="card-header">Vouchere</div>
                 <div class="card-body">
                     <p class="card-text">Setează campanii promoționale și coduri de reducere.</p>
                     <div class="btn-group-custom">
@@ -221,7 +217,7 @@
     <div class="row mb-5">
         <div class="col-md-6 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-shield-alt"></i> Audit Securitate</div>
+                <div class="card-header">Audit Securitate</div>
                 <div class="card-body">
                     <p class="card-text">Monitorizează atacurile cibernetice respinse și gestionează lista adreselor IP blocate permanent din cauza comportamentului malițios.</p>
                     <div class="btn-group-custom">
@@ -234,7 +230,7 @@
         </div>
         <div class="col-md-6 mb-3">
             <div class="card h-100">
-                <div class="card-header"><i class="fas fa-microchip"></i> Configurare Motor AI</div>
+                <div class="card-header">Configurare Motor AI</div>
                 <div class="card-body">
                     <p class="card-text">Ajustează taxele de personalizare și configurează cheile API secrete necesare pentru generarea imaginilor prin modelul FLUX.</p>
                     <div class="btn-group-custom">
@@ -247,7 +243,7 @@
 
     <div style="text-align: center; padding: 40px 0; border-top: 1px solid #e5e5e5; margin-top: 20px;">
         <a href="/" class="btn btn-zara-outline" style="margin-right: 10px;">
-            <i class="fas fa-store"></i> Ieșire în Magazin
+            Ieșire în Magazin
         </a>
         <a href="/logout" class="btn btn-zara">
             <i class="fas fa-sign-out-alt"></i> Deconectare
