@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable()) // CSRF = Cross-Site Request Forgery - oprit pentru mediul de dezvoltare
                 .authorizeHttpRequests(auth -> auth
                         // rute publice fara logare, toata lumea poate accesa
-                        .requestMatchers("/", "/shop/**", "/login", "/error", "/register", "/productImages/**", "/static/**", "/css/**", "/js/**", "/addToCart/**", "/cart/**", "/checkout", "/payNow", "/api/ai/**").permitAll()
+                        .requestMatchers("/", "/shop/**", "/login", "/error", "/register", "/productImages/**", "/static/**", "/css/**", "/js/**", "/addToCart/**", "/cart/**", "/checkout", "/payNow", "/api/ai/**", "/alertWaf").permitAll()
                         // rute doar pentru admin
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         // orice alta ruta necesita logare

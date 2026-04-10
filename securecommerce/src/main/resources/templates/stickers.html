@@ -2,145 +2,116 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Gestionare Stickere</title>
+    <title>Gestionare Stickere - Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; font-family: 'Montserrat', sans-serif; }
+        /* BAZA MINIMALISTĂ ZARA */
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
 
-        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        /* NAVBAR SIMPLIFICAT */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
 
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        /* HEADER PAGINĂ */
+        .page-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin: 0; color: #000; }
 
-        .page-header { color: #000; padding: 30px 0 20px 0; margin-bottom: 30px; }
+        /* BUTOANE ZARA STYLE */
+        .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-        .page-header h2 { font-size: 1.8rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .btn-danger-outline { background: #fff; color: #d9534f; border: 1px solid #d9534f; padding: 10px 20px; font-weight: 400; border-radius: 0; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+        .btn-danger-outline:hover { background: #d9534f; color: #fff; text-decoration: none; }
 
-        .btn-group-top { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        /* TABEL LUXURY STYLE */
+        .table-container { margin-top: 40px; border-top: 1px solid #000; padding-top: 20px; }
+        .table { color: #000; margin-bottom: 0; }
+        .table thead th { background-color: transparent; color: #000; border: none; border-bottom: 1px solid #e5e5e5; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.7rem; padding: 15px 10px; vertical-align: middle; }
+        .table tbody td { padding: 20px 10px; vertical-align: middle; border-bottom: 1px solid #f0f0f0; font-weight: 300; font-size: 0.85rem; }
+        .table-hover tbody tr:hover { background-color: #fafafa; }
 
-        .btn-group-top .btn { font-weight: 400; border-radius: 0; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+        .product-image { width: 60px; height: 60px; object-fit: contain; border-radius: 0; border: 1px solid #f0f0f0; background: #fff; }
 
-        .btn-group-top .btn:hover { transform: none; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        /* BUTOANE ACȚIUNI TABEL */
+        .action-buttons { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+        .btn-action { background: transparent; color: #000; border: 1px solid #e5e5e5; padding: 6px 12px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; text-decoration: none; }
+        .btn-action:hover { border-color: #000; background: #fafafa; color: #000; text-decoration: none; }
+        .btn-action.delete:hover { border-color: #d9534f; color: #d9534f; }
 
-        .btn-back { background: #000; color: white; border: none; }
-
-        .btn-back:hover { background: #333; color: white; }
-
-        .btn-add-new { background: #000; color: white; border: none; }
-
-        .btn-add-new:hover { background: #333; color: white; }
-
-        .table-container { background: white; border-radius: 0; box-shadow: none; border: 1px solid #e5e5e5; overflow-x: auto; }
-
-        .table { margin-bottom: 0; }
-
-        .table thead { background: white; color: #000; border-bottom: 1px solid #e5e5e5; }
-
-        .table thead th { border: none; font-weight: 400; padding: 15px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
-
-        .table tbody tr { transition: background-color 0.2s ease; border-bottom: 1px solid #e5e5e5; }
-
-        .table tbody tr:hover { background-color: #fafafa; }
-
-        .table tbody td { padding: 12px 15px; vertical-align: middle; font-weight: 300; }
-
-        .product-image { max-height: 80px; max-width: 80px; object-fit: cover; border-radius: 0; border: 1px solid #e5e5e5; }
-
-        .btn-delete { background: #000; color: white; border: none; border-radius: 0; padding: 5px 10px; font-size: 0.7rem; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 0.5px; }
-
-        .btn-delete:hover { background: #333; color: white; text-decoration: none; }
-
-        .btn-edit { background: #000; color: white; border: none; border-radius: 0; padding: 5px 10px; font-size: 0.7rem; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 0.5px; }
-
-        .btn-edit:hover { background: #333; color: white; text-decoration: none; }
-
-        .empty-state { text-align: center; color: #333; padding: 40px; background: white; border: 1px solid #e5e5e5; }
-
-        .empty-state i { font-size: 3rem; margin-bottom: 10px; color: #ccc; }
-
-        .empty-state h4 { color: #000; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; }
-
-        .empty-state p { color: #666; font-weight: 300; }
-
-        .container { padding-bottom: 40px; }
-
-        .action-buttons { display: flex; gap: 5px; flex-wrap: wrap; }
+        /* EMPTY STATE */
+        .empty-state { text-align: center; padding: 60px 20px; border-bottom: 1px solid #f0f0f0; }
+        .empty-state i { font-size: 2rem; color: #e5e5e5; margin-bottom: 20px; }
+        .empty-state h5 { font-weight: 300; text-transform: uppercase; letter-spacing: 3px; font-size: 1rem; color: #666; margin-bottom: 10px; }
+        .empty-state p { font-size: 0.8rem; color: #999; font-weight: 300; margin: 0; }
     </style>
 </head>
 <body>
-<nav class="navbar navbar-dark">
-    <a class="navbar-brand" href="/admin">
-        <i class="fas fa-shield-alt"></i> Admin Panel - Magazin Secure
-    </a>
-</nav>
 
-<div class="container">
-    <!-- Header -->
-    <div class="page-header">
-        <h2><i class="fas fa-box"></i> Gestionare Produse</h2>
+<div class="navbar-minimal">
+    <div class="navbar-brand-minimal">
+        Catalog Magazin
+    </div>
+    <a th:href="@{/admin}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Panou Control</a>
+</div>
+
+<div class="container-fluid px-4 pb-5" style="max-width: 1300px; margin: 0 auto;">
+
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-4 flex-wrap gap-3">
+        <h1 class="page-title">Gestionare Stickere</h1>
+
+        <div class="header-actions">
+            <a th:href="@{/admin/stickers/delete-all}" class="btn-danger-outline"
+               onclick="return confirm('ATENȚIE! Ești sigur că vrei să ștergi toate stickerele din baza de date?')">
+                Șterge Toate Stickerele
+            </a>
+        </div>
     </div>
 
-    <div class="btn-group-top">
-        <a th:href="@{/admin}" class="btn-zara-outline">Înapoi</a>
-        <a th:href="@{/admin/products/add}" class="btn-zara">Adaugă Produs Nou</a>
-
-        <a th:href="@{/admin/stickers/delete-all}" class="btn-zara"
-           style="background: #dc3545; border-color: #dc3545;"
-           onclick="return confirm('ATENȚIE! Ești sigur că vrei să ștergi TOATE stickerele din baza de date?')">
-            Șterge Toate Stickerele
-        </a>
-    </div>
-
-    <!-- Tabel Produse -->
     <div class="table-container">
-        <table class="table table-hover" th:if="${products.size() > 0}">
-            <thead>
+        <div class="table-responsive" th:if="${products.size() > 0}">
+            <table class="table table-hover text-center">
+                <thead>
                 <tr>
-                    <th><i class="fas fa-hashtag"></i> ID</th>
-                    <th><i class="fas fa-image"></i> Imagine</th>
-                    <th><i class="fas fa-cube"></i> Nume Produs</th>
-                    <th><i class="fas fa-layer-group"></i> Categorie</th>
-                    <th><i class="fas fa-tag"></i> Preț</th>
-                    <th><i class="fas fa-weight"></i> Greutate</th>
-                    <th><i class="fas fa-cogs"></i> Acțiuni</th>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 100px;">Imagine</th>
+                    <th class="text-left">Nume Sticker</th>
+                    <th>Categorie</th>
+                    <th>Acțiuni</th>
                 </tr>
-            </thead>
-            <tbody>
+                </thead>
+                <tbody>
                 <tr th:each="product : ${products}">
-                    <td th:text="${product.id}">1</td>
+                    <td style="font-family: monospace; font-size: 0.8rem; color: #666;" th:text="'#' + ${product.id}">#1</td>
                     <td>
-                        <img th:src="@{${'/productImages/' + product.imageName}}"
-                             class="product-image" alt="fără poză">
+                        <img th:src="@{${'/productImages/' + product.imageName}}" class="product-image" alt="img">
                     </td>
-                    <td th:text="${product.name}">Nume Produs</td>
-                    <td th:text="${product.category.name}">Categorie</td>
-                    <td th:text="${product.price + ' RON'}">0</td>
-                    <td th:text="${product.weight + ' g'}">0</td>
+                    <td class="text-left" style="font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem;" th:text="${product.name}">Nume Produs</td>
+                    <td style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: #666;" th:text="${product.category.name}">Categorie</td>
                     <td>
                         <div class="action-buttons">
-                            <a th:href="@{/admin/product/update/{id}(id=${product.id})}" class="btn btn-edit">
-                                <i class="fas fa-edit"></i> Editează
-                            </a>
-                            <a th:href="@{/admin/product/delete/{id}(id=${product.id})}" class="btn btn-delete"
-                               onclick="return confirm('Ești sigur că vrei să ștergi acest produs?')">
-                                <i class="fas fa-trash"></i> Șterge
+                            <a th:href="@{/admin/product/delete/{id}(id=${product.id})}" class="btn-action delete"
+                               onclick="return confirm('Ești sigur că vrei să ștergi acest sticker?')">
+                                Șterge
                             </a>
                         </div>
                     </td>
                 </tr>
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
 
-        <!-- Mesaj gol -->
         <div th:if="${products.size() == 0}" class="empty-state">
-            <i class="fas fa-box-open"></i>
-            <h4>Nu sunt produse în bază de date</h4>
-            <p>Adaugă primul produs apăsând butonul de mai sus</p>
+            <i class="fas fa-shapes"></i>
+            <h5>Baza de date este goală</h5>
+            <p>Nu ai importat niciun sticker încă. Folosește butonul de import automat din Panoul de Control.</p>
         </div>
     </div>
 </div>
 
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

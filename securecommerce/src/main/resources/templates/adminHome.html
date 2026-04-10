@@ -2,68 +2,79 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Interfață Admin - SecureCommerce</title>
+    <title>Interfață Admin - GetCreative</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Baza Minimalistă */
-        body { background: #fafafa; min-height: 100vh; font-family: 'Montserrat', sans-serif; color: #000; }
+        /* BAZA MINIMALISTĂ ZARA */
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* Navbar Negru Solid */
-        .navbar { background: #000; padding: 15px 20px; box-shadow: none; border-bottom: 1px solid #222; }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; color: #fff !important; }
+        /* NAVBAR SIMPLIFICAT */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
 
-        /* Header */
-        .admin-header { padding: 50px 20px 40px 20px; text-align: center; }
-        .admin-header h2 { font-size: 2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; color: #000; }
-        .admin-header p { font-size: 0.9rem; font-weight: 300; letter-spacing: 1px; color: #666; text-transform: uppercase; }
+        .dashboard-container { padding: 0 20px; max-width: 1300px; margin: 0 auto; width: 100%; flex: 1; }
 
-        .dashboard-container { margin-bottom: 50px; padding: 0 15px; max-width: 1200px; margin: 0 auto; }
+        /* HEADER PAGINĂ */
+        .admin-header { padding: 60px 0 50px 0; text-align: center; }
+        .admin-header h2 { font-size: 2.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 15px; color: #000; }
+        .admin-header p { font-size: 0.85rem; font-weight: 300; letter-spacing: 2px; color: #666; text-transform: uppercase; }
 
-        /* Titluri Secțiuni */
-        .section-title { color: #000; font-size: 1.1rem; font-weight: 400; margin-top: 40px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid #000; padding-bottom: 10px; }
+        /* ALERTE */
+        .alert-success-zara { background: #fafafa; border: 1px solid #000; color: #000; padding: 15px; text-align: center; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 40px; }
 
-        /* Carduri Generale (Fără umbre, margini drepte) */
-        .card { border: 1px solid #e5e5e5; border-radius: 0; box-shadow: none !important; background: #fff; transition: border-color 0.3s ease; }
-        .card:hover { border-color: #000; }
+        /* STATISTICI TOP (Fără carduri, design curat) */
+        .stats-row { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 40px 0; margin-bottom: 60px; }
+        .stat-block { text-align: center; border-right: 1px solid #f0f0f0; }
+        .stat-block:last-child { border-right: none; }
+        .stat-block i { font-size: 1.5rem; margin-bottom: 15px; color: #000; }
+        .stat-block h3 { font-weight: 300; font-size: 2.5rem; margin-bottom: 10px; color: #000; }
+        .stat-block p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; margin: 0; font-weight: 600; }
 
-        .card-header { background: #fff !important; color: #000 !important; border-bottom: 1px solid #e5e5e5; padding: 15px 20px; font-weight: 400; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; }
-        .card-body { padding: 25px; }
+        /* TITLURI SECȚIUNI */
+        .section-title { color: #000; font-size: 1.2rem; font-weight: 300; margin-top: 60px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 4px; text-align: center; }
 
-        /* Carduri Statistici Top */
-        .stat-card { text-align: center; padding: 30px 15px; }
-        .stat-card i { font-size: 1.8rem; margin-bottom: 15px; color: #000; }
-        .stat-card h3 { font-weight: 400; font-size: 1.8rem; margin-bottom: 5px; color: #000; }
-        .stat-card p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #666; margin: 0; }
+        /* CARDURI GENERALE (Margini ascuțite, padding mare) */
+        .card-zara { border: 1px solid #e5e5e5; background: #fff; transition: border-color 0.3s ease; padding: 40px 30px; height: 100%; display: flex; flex-direction: column; }
+        .card-zara:hover { border-color: #000; }
+        .card-title-zara { font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: #000; }
+        .card-text-zara { color: #555; font-size: 0.85rem; line-height: 1.8; font-weight: 300; flex-grow: 1; margin-bottom: 30px; }
 
-        /* Texte descriptive */
-        .card-text { color: #555; margin-bottom: 25px; font-size: 0.85rem; line-height: 1.6; font-weight: 300; }
-
-        /* Butoane Zara Style */
-        .btn-group-custom { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-zara { background: #000; color: #fff; border: 1px solid #000; border-radius: 0; padding: 10px 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 400; transition: all 0.3s ease; }
+        /* BUTOANE ZARA STYLE */
+        .btn-group-custom { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-zara { background: #000; color: #fff; border: 1px solid #000; padding: 12px 25px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-align: center; flex: 1; text-decoration: none; }
         .btn-zara:hover { background: #fff; color: #000; text-decoration: none; }
 
-        .btn-zara-outline { background: #fff; color: #000; border: 1px solid #000; border-radius: 0; padding: 10px 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 400; transition: all 0.3s ease; }
+        .btn-zara-outline { background: #fff; color: #000; border: 1px solid #000; padding: 12px 25px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-align: center; flex: 1; text-decoration: none; }
         .btn-zara-outline:hover { background: #000; color: #fff; text-decoration: none; }
 
-        /* Alerte */
-        .alert-success { background: #fff; border: 1px solid #000; color: #000; border-radius: 0; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        /* GRAFICE */
+        .chart-container { border: 1px solid #e5e5e5; padding: 30px; }
+        .chart-header { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; color: #000; text-align: center; }
+
+        /* FOOTER ADMIN */
+        .admin-footer { text-align: center; padding: 50px 0; border-top: 1px solid #f0f0f0; margin-top: 60px; display: flex; justify-content: center; gap: 20px; }
+        .admin-footer .btn-zara, .admin-footer .btn-zara-outline { flex: none; width: 250px; }
 
         @media (max-width: 768px) {
-            .admin-header h2 { font-size: 1.5rem; }
-            .btn-group-custom .btn { width: 100%; text-align: center; }
+            .stat-block { border-right: none; border-bottom: 1px solid #f0f0f0; padding: 20px 0; }
+            .stat-block:last-child { border-bottom: none; }
+            .admin-footer { flex-direction: column; align-items: center; }
+            .admin-footer .btn-zara, .admin-footer .btn-zara-outline { width: 100%; }
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-dark">
-    <a class="navbar-brand" href="/admin">
-        Secure Admin
-    </a>
-</nav>
+<div class="navbar-minimal">
+    <div class="navbar-brand-minimal">
+        GetCreative Admin
+    </div>
+</div>
 
 <div class="dashboard-container">
     <div class="admin-header">
@@ -71,62 +82,40 @@
         <p>Prezentare generală a sistemului</p>
     </div>
 
-    <div th:if="${param.settingsSaved}" class="alert alert-success text-center mb-4">
-        Setările magazinului au fost actualizate.
+    <div th:if="${param.settingsSaved}" class="alert-success-zara">
+        <i class="fas fa-check mr-2"></i> Setările magazinului au fost actualizate
     </div>
 
-    <div class="row mb-5">
-        <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body stat-card">
-                    <h3 th:text="${totalRevenue} + ' RON'">0 RON</h3>
-                    <p>Încasări Totale</p>
-                </div>
-            </div>
+    <div class="row stats-row">
+        <div class="col-md-3 col-sm-6 stat-block">
+            <h3 th:text="${totalRevenue} + ' RON'">0 RON</h3>
+            <p>Încasări Totale</p>
         </div>
-        <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body stat-card">
-                    <h3 th:text="${totalOrders}">0</h3>
-                    <p>Comenzi Finalizate</p>
-                </div>
-            </div>
+        <div class="col-md-3 col-sm-6 stat-block">
+            <h3 th:text="${totalOrders}">0</h3>
+            <p>Comenzi Finalizate</p>
         </div>
-        <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body stat-card">
-                    <h3 th:text="${totalUsers}">0</h3>
-                    <p>Clienți Înregistrați</p>
-                </div>
-            </div>
+        <div class="col-md-3 col-sm-6 stat-block">
+            <h3 th:text="${totalUsers}">0</h3>
+            <p>Clienți Înregistrați</p>
         </div>
-        <div class="col-md-3 col-sm-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body stat-card">
-                    <h3 th:text="${totalAlerts}">0</h3>
-                    <p>Atacuri Blocate</p>
-                </div>
-            </div>
+        <div class="col-md-3 col-sm-6 stat-block">
+            <h3 th:text="${totalAlerts}">0</h3>
+            <p>Atacuri Blocate</p>
         </div>
     </div>
 
     <div class="row mb-5">
         <div class="col-md-8 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
-                   Evoluție Vânzări (7 Zile)
-                </div>
-                <div class="card-body">
-                    <canvas id="salesChart" height="100"></canvas>
-                </div>
+            <div class="chart-container h-100">
+                <div class="chart-header">Evoluție Vânzări (7 Zile)</div>
+                <canvas id="salesChart" height="100"></canvas>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-header">
-                    Distribuție Amenințări
-                </div>
-                <div class="card-body d-flex justify-content-center">
+            <div class="chart-container h-100">
+                <div class="chart-header">Distribuție Amenințări</div>
+                <div class="d-flex justify-content-center">
                     <canvas id="securityChart" height="200"></canvas>
                 </div>
             </div>
@@ -134,119 +123,100 @@
     </div>
 
     <h3 class="section-title">Catalog Produse</h3>
-
-    <div class="row mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Categorii</div>
-                <div class="card-body">
-                    <p class="card-text">Organizează structura magazinului și departamentele principale.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/categories" class="btn btn-zara-outline">Vezi Tot</a>
-                        <a href="/admin/categories/add" class="btn btn-zara">Adaugă</a>
-                    </div>
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Categorii</div>
+                <div class="card-text-zara">Organizează produsele în categorii principale pentru o navigare ușoară.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/categories" class="btn-zara-outline">Vezi Tot</a>
+                    <a href="/admin/categories/add" class="btn-zara">Adaugă</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Produse</div>
-                <div class="card-body">
-                    <p class="card-text">Gestionează inventarul, prețurile și detaliile articolelor.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/products" class="btn btn-zara-outline">Vezi Tot</a>
-                        <a href="/admin/products/add" class="btn btn-zara">Adaugă</a>
-                    </div>
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Produse</div>
+                <div class="card-text-zara">Gestionează inventarul, prețurile și detaliile articolelor disponibile în magazin.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/products" class="btn-zara-outline">Vezi Tot</a>
+                    <a href="/admin/products/add" class="btn-zara">Adaugă</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Stickere</div>
-                <div class="card-body">
-                    <p class="card-text">Controlează elementele grafice pentru personalizare.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/stickers" class="btn btn-zara-outline">Vezi Tot</a>
-                        <a href="/admin/import-stickere" class="btn btn-zara">Import Auto</a>
-                    </div>
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Stickere</div>
+                <div class="card-text-zara">Gestionează stickerele disponibile pentru personalizarea produselor.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/stickers" class="btn-zara-outline">Vezi Tot</a>
+                    <a href="/admin/import-stickere" class="btn-zara">Import Auto</a>
                 </div>
             </div>
         </div>
     </div>
 
     <h3 class="section-title">Operațiuni & Clienți</h3>
-
-    <div class="row mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Comenzi</div>
-                <div class="card-body">
-                    <p class="card-text">Procesează tranzacțiile și pregătește design-urile pentru print.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/orders" class="btn btn-zara">Gestionează</a>
-                    </div>
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Comenzi</div>
+                <div class="card-text-zara">Procesează tranzacțiile clienților și pregătește design-urile personalizate pentru print.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/orders" class="btn-zara">Gestionează</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Utilizatori</div>
-                <div class="card-body">
-                    <p class="card-text">Vizualizează baza de date a clienților și conturile active.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/users" class="btn btn-zara">Gestionează</a>
-                    </div>
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Utilizatori</div>
+                <div class="card-text-zara">Vizualizează baza de date a clienților, gestionează rolurile și conturile active.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/users" class="btn-zara">Gestionează</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Vouchere</div>
-                <div class="card-body">
-                    <p class="card-text">Setează campanii promoționale și coduri de reducere.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/vouchers" class="btn btn-zara">Gestionează</a>
-                    </div>
+        <div class="col-md-4 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Vouchere</div>
+                <div class="card-text-zara">Setează campanii promoționale și coduri de reducere pentru a stimula vânzările.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/vouchers" class="btn-zara">Gestionează</a>
                 </div>
             </div>
         </div>
     </div>
 
     <h3 class="section-title">Securitate & Sistem AI</h3>
-
-    <div class="row mb-5">
-        <div class="col-md-6 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Audit Securitate</div>
-                <div class="card-body">
-                    <p class="card-text">Monitorizează atacurile cibernetice respinse și gestionează lista adreselor IP blocate permanent din cauza comportamentului malițios.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/security-logs" class="btn btn-zara">Jurnal Alerte</a>
-                        <a href="/admin/blacklist" class="btn btn-zara-outline">IP Blacklist</a>
-                        <a href="/admin/simulator" class="btn btn-zara-outline">Lab Testare</a>
-                    </div>
+    <div class="row mb-2">
+        <div class="col-md-6 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Audit Securitate</div>
+                <div class="card-text-zara">Monitorizează atacurile cibernetice respinse, gestionează lista adreselor IP blocate permanent (Blacklist) și rulează teste de penetrare din laborator.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/security-logs" class="btn-zara">Jurnal Alerte</a>
+                    <a href="/admin/blacklist" class="btn-zara-outline">IP Blacklist</a>
+                    <a href="/admin/simulator" class="btn-zara-outline">Lab Testare</a>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 mb-3">
-            <div class="card h-100">
-                <div class="card-header">Configurare Motor AI</div>
-                <div class="card-body">
-                    <p class="card-text">Ajustează taxele de personalizare și configurează cheile API secrete necesare pentru generarea imaginilor prin modelul FLUX.</p>
-                    <div class="btn-group-custom">
-                        <a href="/admin/settings" class="btn btn-zara">Setări Platformă</a>
-                    </div>
+        <div class="col-md-6 mb-4">
+            <div class="card-zara">
+                <div class="card-title-zara">Setări</div>
+                <div class="card-text-zara">Ajustează și configurează setările de bază ale magazinului.</div>
+                <div class="btn-group-custom">
+                    <a href="/admin/settings" class="btn-zara">Setări Platformă</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div style="text-align: center; padding: 40px 0; border-top: 1px solid #e5e5e5; margin-top: 20px;">
-        <a href="/" class="btn btn-zara-outline" style="margin-right: 10px;">
+    <div class="admin-footer">
+        <a href="/" class="btn-zara-outline">
             Ieșire în Magazin
         </a>
-        <a href="/logout" class="btn btn-zara">
-            <i class="fas fa-sign-out-alt"></i> Deconectare
+        <a href="/logout" class="btn-zara">
+            Deconectare
         </a>
     </div>
 </div>
@@ -269,8 +239,8 @@
             datasets: [{
                 label: 'Încasări (RON)',
                 data: dynamicData,
-                backgroundColor: '#000000', // Negru solid Zara Style
-                borderRadius: 0, // Margini perfect drepte
+                backgroundColor: '#000000',
+                borderRadius: 0,
                 borderWidth: 0
             }]
         },
@@ -284,16 +254,20 @@
         }
     });
 
-    // 2. GRAFICUL DE SECURITATE (MONOCROM)
+    // 2. GRAFICUL DE SECURITATE (DINAMIC ȘI MONOCROM)
+    const dynamicSecurityLabels = /*[[${securityLabels}]]*/ ['Sistem Curat'];
+    const dynamicSecurityData = /*[[${securityData}]]*/ [1];
+
+    const zaraColors = ['#000000', '#222222', '#444444', '#666666', '#888888', '#aaaaaa', '#cccccc'];
+
     const ctxSecurity = document.getElementById('securityChart').getContext('2d');
     const securityChart = new Chart(ctxSecurity, {
         type: 'doughnut',
         data: {
-            labels: ['SQL Injection', 'XSS Attacks', 'DDoS Attempts', 'Altele'],
+            labels: dynamicSecurityLabels,
             datasets: [{
-                data: [45, 30, 15, 10],
-                // Paletă complet monocromă: Negru, Gri Închis, Gri Mediu, Gri Deschis
-                backgroundColor: ['#000000', '#444444', '#888888', '#cccccc'],
+                data: dynamicSecurityData,
+                backgroundColor: zaraColors.slice(0, dynamicSecurityLabels.length),
                 borderWidth: 2,
                 borderColor: '#ffffff',
                 hoverOffset: 5
@@ -301,8 +275,13 @@
         },
         options: {
             responsive: true,
-            cutout: '75%', // Inel subțire și elegant
-            plugins: { legend: { position: 'bottom', labels: { color: '#000', font: { family: 'Montserrat', size: 11 } } } }
+            cutout: '75%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#000', font: { family: 'Montserrat', size: 11 } }
+                }
+            }
         }
     });
 

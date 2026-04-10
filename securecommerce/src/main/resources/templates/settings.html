@@ -2,68 +2,142 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>Setări Magazin - Admin Panel</title>
+  <title>Setări Platformă - Admin Panel</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; color: #333; font-family: 'Montserrat', sans-serif; }
-    .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-    .navbar-brand { font-weight: 600; color: white !important; text-transform: uppercase; letter-spacing: 1px; }
-    .page-container { margin-top: 50px; margin-bottom: 50px; max-width: 700px; }
-    .settings-card { background: white; border-radius: 0; border: 1px solid #e5e5e5; box-shadow: none; overflow: hidden; }
-    .card-header { background: white; color: #000; padding: 20px; font-weight: 400; font-size: 1.2rem; text-align: center; border-bottom: 1px solid #e5e5e5; text-transform: uppercase; letter-spacing: 1px; }
-    .card-body { padding: 30px; }
-    .form-group label { font-weight: 400; color: #000; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
-    .form-control { border-radius: 0; padding: 10px 12px; border: 1px solid #e5e5e5; font-weight: 300; }
-    .form-control:focus { box-shadow: none; border-color: #000; }
-    .btn-save { background: #000; color: white; font-weight: 400; border-radius: 0; padding: 10px; width: 100%; border: none; transition: 0.2s; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
-    .btn-save:hover { background: #333; color: white; }
-    .info-box { background-color: white; border-left: 1px solid #e5e5e5; border: 1px solid #e5e5e5; padding: 12px; border-radius: 0; margin-bottom: 25px; font-size: 0.85rem; color: #666; font-weight: 300; }
-    small.form-text.text-muted { color: #999 !important; font-weight: 300; }
+    /* BAZA MINIMALISTĂ ZARA */
+    body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* NAVBAR SIMPLIFICAT */
+    .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+    .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+    .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+    .back-link:hover { color: #000; text-decoration: none; }
+
+    /* HEADER PAGINĂ */
+    .page-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin-top: 40px; margin-bottom: 40px; color: #000; text-align: center; }
+
+    /* FORMULAR MINIMALIST */
+    .form-wrapper { max-width: 900px; margin: 0 auto; width: 100%; padding: 0 20px 60px 20px; }
+
+    .info-box { border-left: 2px solid #000; padding: 15px 20px; background: #fafafa; margin-bottom: 40px; font-size: 0.8rem; font-weight: 300; line-height: 1.6; color: #333; }
+
+    .form-section-title { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: #000; margin-top: 50px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #000; }
+
+    .form-group { margin-bottom: 25px; }
+    .form-group label { font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: #000; margin-bottom: 10px; display: block; }
+
+    .form-control { border-radius: 0; border: 1px solid #d0d0d0; padding: 12px 15px; font-weight: 300; font-size: 0.9rem; color: #000; background: #fff; box-shadow: none; transition: 0.3s; }
+    .form-control:focus { border-color: #000; box-shadow: none; }
+
+    .text-muted { color: #999 !important; font-size: 0.7rem; font-weight: 300; letter-spacing: 1px; display: block; margin-top: 6px; line-height: 1.5; }
+
+    /* SWITCH PERSONALIZAT */
+    .custom-control-label { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #000; cursor: pointer; padding-top: 2px; }
+
+    /* BUTON SALVARE */
+    .btn-zara { background: #000; color: #fff; border: 1px solid #000; border-radius: 0; padding: 18px 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 400; transition: all 0.3s ease; width: 100%; margin-top: 40px; cursor: pointer; }
+    .btn-zara:hover { background: #fff; color: #000; }
   </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container-fluid px-4">
-    <a class="navbar-brand" th:href="@{/admin}"><i class="fas fa-shield-alt"></i> Admin Panel</a>
-    <a class="btn btn-outline-light" th:href="@{/admin}" style="border-radius: 20px;"><i class="fas fa-arrow-left"></i> Înapoi</a>
+<div class="navbar-minimal">
+  <div class="navbar-brand-minimal">
+    <i class="fas fa-layer-group"></i> Gestiune Magazin
   </div>
-</nav>
+  <a th:href="@{/admin}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Panou Control</a>
+</div>
 
-<div class="container page-container">
-  <div class="settings-card">
-    <div class="card-header">
-      <i class="fas fa-cogs"></i> Setări Platformă
-    </div>
-    <div class="card-body">
+<div class="form-wrapper">
+  <h2 class="page-title">Configurare Sistem Core</h2>
 
-      <div class="info-box">
-        <i class="fas fa-info-circle" style="color: #6c5ce7;"></i> <strong>Informație:</strong> Valorile modificate aici se aplică instantaneu pe tot magazinul. Nu este necesară repornirea serverului.
+  <div class="info-box">
+    <strong>Notă Sistem:</strong> Orice modificare efectuată pe această pagină se propagă instantaneu în mediul de producție, afectând securitatea, limitările AI și costurile magazinului.
+  </div>
+
+  <form th:action="@{/admin/settings/update}" th:object="${settings}" method="post">
+
+    <div class="form-section-title"><i class="fas fa-shield-alt mr-2"></i> 1. Securitate Cibernetică (WAF & IPS)</div>
+    <div class="row">
+      <div class="col-md-4 form-group">
+        <label>Limită Declanșare IPS</label>
+        <input type="number" class="form-control" th:field="*{ipsTriggerLimit}" required min="1">
+        <small class="text-muted">Încercări eșuate permise înainte de blocarea IP-ului (Brute Force).</small>
       </div>
-
-      <form th:action="@{/admin/settings/update}" th:object="${settings}" method="post">
-
-        <div class="form-group mb-4">
-          <label for="personalizationFee"><i class="fas fa-money-bill-wave" style="color: #2ecc71;"></i> Taxă de Personalizare (RON)</label>
-          <input type="number" step="0.01" class="form-control" id="personalizationFee" th:field="*{personalizationFee}" required>
-          <small class="form-text text-muted">Această sumă va fi adăugată la prețul de bază al produselor care suportă personalizare AI sau cu stickere.</small>
-        </div>
-
-        <div class="form-group mb-4">
-          <label for="hfApiToken"><i class="fas fa-key" style="color: #e74c3c;"></i> Token API Hugging Face (FLUX Model)</label>
-          <input type="text" class="form-control" id="hfApiToken" th:field="*{hfApiToken}" required>
-          <small class="form-text text-muted">Cheia privată necesară pentru comunicarea cu serverele Hugging Face.</small>
-        </div>
-
-        <button type="submit" class="btn btn-save">
-          <i class="fas fa-save"></i> Salvează Modificările
-        </button>
-      </form>
-
+      <div class="col-md-4 form-group">
+        <label>Durată Blocare (Ore)</label>
+        <input type="number" class="form-control" th:field="*{banDurationHours}" required min="1">
+        <small class="text-muted">Timpul petrecut în Blacklist de un atacator.</small>
+      </div>
+      <div class="col-md-4 form-group">
+        <label>Curățare Jurnal (Zile)</label>
+        <input type="number" class="form-control" th:field="*{securityLogRetentionDays}" required min="1">
+        <small class="text-muted">Alertele WAF mai vechi de X zile sunt șterse pentru GDPR.</small>
+      </div>
     </div>
-  </div>
+    <div class="form-group mb-4">
+      <div class="custom-control custom-switch">
+        <input type="checkbox" class="custom-control-input" id="wafSwitch" th:field="*{wafStrictMode}">
+        <label class="custom-control-label" for="wafSwitch">Activare WAF Strict Mode (Scanare agresivă pachete HTTP)</label>
+      </div>
+    </div>
+
+    <div class="form-section-title"><i class="fas fa-robot mr-2"></i> 2. Inteligență Artificială (AI Guardrails)</div>
+    <div class="row">
+      <div class="col-md-8 form-group">
+        <label>Token API Privat (Hugging Face / FLUX)</label>
+        <input type="text" class="form-control" th:field="*{hfApiToken}" required style="font-family: monospace;">
+      </div>
+      <div class="col-md-4 form-group">
+        <label>Limită Generări / Utilizator</label>
+        <input type="number" class="form-control" th:field="*{aiGenerationLimitPerUser}" required min="1">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Filtru Cuvinte Interzise (AI Blacklist)</label>
+      <textarea class="form-control" th:field="*{aiBlacklistedWords}" rows="2"></textarea>
+      <small class="text-muted">Cuvinte separate prin virgulă care vor respinge automat promptul utilizatorului (ex: nuditate, violență).</small>
+    </div>
+
+    <div class="form-section-title"><i class="fas fa-shopping-cart mr-2"></i> 3. Parametri E-Commerce & Financiari</div>
+    <div class="row">
+      <div class="col-md-4 form-group">
+        <label>Cota TVA (%)</label>
+        <input type="number" step="0.01" class="form-control" th:field="*{vatPercentage}" required>
+      </div>
+      <div class="col-md-4 form-group">
+        <label>Taxă Livrare Standard (RON)</label>
+        <input type="number" step="0.01" class="form-control" th:field="*{standardDeliveryFee}" required>
+      </div>
+      <div class="col-md-4 form-group">
+        <label>Prag Livrare Gratuită (RON)</label>
+        <input type="number" step="0.01" class="form-control" th:field="*{freeDeliveryThreshold}" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Taxă de Personalizare AI / Sticker (RON)</label>
+      <input type="number" step="0.01" class="form-control" th:field="*{personalizationFee}" required>
+    </div>
+
+    <div class="form-section-title"><i class="fas fa-globe mr-2"></i> 4. Control Platformă Publică</div>
+    <div class="form-group">
+      <label>Notificare Globală (Announcement Bar)</label>
+      <input type="text" class="form-control" th:field="*{announcementBarText}" required>
+      <small class="text-muted">Textul care rulează în partea de sus a magazinului pentru toți clienții.</small>
+    </div>
+    <div class="form-group mt-4">
+      <div class="custom-control custom-switch">
+        <input type="checkbox" class="custom-control-input" id="maintenanceSwitch" th:field="*{maintenanceMode}">
+        <label class="custom-control-label text-danger" for="maintenanceSwitch">Activare Mod Mentenanță (Oprește accesul public la magazin)</label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-zara">Salvează Configurația</button>
+  </form>
 </div>
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

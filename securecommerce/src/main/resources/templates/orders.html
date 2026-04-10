@@ -7,75 +7,121 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; font-family: 'Montserrat', sans-serif; }
-        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-        .navbar-brand { font-weight: 600; font-size: 1.1rem; letter-spacing: 1px; text-transform: uppercase; }
-        .card { border-radius: 0; box-shadow: none; border: 1px solid #e5e5e5; }
-        .table thead th { background-color: white; color: #000; border: none; border-bottom: 1px solid #e5e5e5; text-transform: uppercase; letter-spacing: 1px; font-weight: 400; font-size: 0.75rem; }
+        /* BAZA MINIMALISTĂ ZARA */
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* NAVBAR SIMPLIFICAT */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
+
+        /* HEADER PAGINĂ */
+        .page-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin: 0; color: #000; }
+
+        /* TABEL LUXURY STYLE */
+        .table-container { margin-top: 40px; border-top: 1px solid #000; padding-top: 20px; }
+        .table { color: #000; margin-bottom: 0; }
+        .table thead th { background-color: transparent; color: #000; border: none; border-bottom: 1px solid #e5e5e5; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.7rem; padding: 15px 10px; vertical-align: middle; }
+        .table tbody td { padding: 20px 10px; vertical-align: middle; border-bottom: 1px solid #f0f0f0; font-weight: 300; font-size: 0.85rem; }
         .table-hover tbody tr:hover { background-color: #fafafa; }
-        .badge-success { background: #000; color: white; text-transform: uppercase; letter-spacing: 1px; font-size: 0.7rem; font-weight: 400; }
-        .badge-secondary { background: #e5e5e5; color: #000; }
+
+        .design-image { width: 80px; height: 80px; object-fit: contain; border-radius: 0; border: 1px solid #e5e5e5; background: #fff; padding: 5px; }
+
+        /* TEXTE TABEL */
+        .customer-name { font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; display: block; }
+        .customer-email { color: #666; font-size: 0.7rem; letter-spacing: 1px; }
+        .order-total { font-weight: 600; font-size: 0.9rem; }
+
+        /* STATUS BADGES */
+        .badge-status { padding: 5px 10px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+        .status-new { background: #000; color: #fff; }
+        .status-done { background: #e5e5e5; color: #666; }
+        .status-none { color: #999; font-size: 0.7rem; font-style: italic; }
+
+        /* GRUP BUTOANE ACȚIUNI */
+        .actions-col { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 10px; }
+
+        .btn-complete { background: transparent; color: #000; border: 1px solid #000; padding: 6px 12px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; text-decoration: none; display: block; width: 100%; max-width: 150px; }
+        .btn-complete:hover { background: #000; color: #fff; text-decoration: none; }
+
+        .btn-cancel { background: transparent; color: #d9534f; border: 1px solid #d9534f; padding: 6px 12px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; text-decoration: none; display: block; width: 100%; max-width: 150px; }
+        .btn-cancel:hover { background: #d9534f; color: #fff; text-decoration: none; }
+
+        /* EMPTY STATE */
+        .empty-state { text-align: center; padding: 60px 20px; border-bottom: 1px solid #f0f0f0; }
+        .empty-state i { font-size: 2rem; color: #e5e5e5; margin-bottom: 20px; }
+        .empty-state h5 { font-weight: 300; text-transform: uppercase; letter-spacing: 3px; font-size: 1rem; color: #666; margin-bottom: 10px; }
     </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark mb-4">
-    <div class="container-fluid">
-        <a class="navbar-brand" th:href="@{/admin}"><i class="fas fa-shield-alt"></i> Admin Panel - Magazin Secure</a>
-        <a class="btn btn-light" th:href="@{/logout}" style="border-radius: 20px;">Logout</a>
+<div class="navbar-minimal">
+    <div class="navbar-brand-minimal">
+        Gestiune Magazin
     </div>
-</nav>
+    <a th:href="@{/admin}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Panou Control</a>
+</div>
 
-<div class="container-fluid px-4">
-    <div class="card p-4">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 style="color: #333; font-weight: bold;"><i class="fas fa-shopping-cart" style="color: #f5576c;"></i> Gestionare Comenzi</h2>
-            <a th:href="@{/admin}" class="btn btn-secondary" style="border-radius: 20px;"><i class="fas fa-arrow-left"></i> Înapoi</a>
-        </div>
+<div class="container-fluid px-4 pb-5" style="max-width: 1400px; margin: 0 auto;">
 
-        <div class="table-responsive">
-            <table class="table table-hover align-middle text-center">
+    <div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+        <h1 class="page-title">Comenzi Clienți</h1>
+    </div>
+
+    <div class="table-container">
+        <div class="table-responsive" th:if="${!orders.isEmpty()}">
+            <table class="table table-hover text-center">
                 <thead>
                 <tr>
-                    <th># ID</th>
+                    <th>ID</th>
                     <th>Data</th>
-                    <th>Client & Contact</th>
-                    <th>Adresă Livrare</th>
+                    <th class="text-left">Client</th>
+                    <th class="text-left">Adresă Livrare</th>
                     <th>Detalii Produse</th>
-                    <th>Design Final (De printat)</th>
+                    <th>Design</th>
                     <th>Total</th>
-                    <th>Status</th>
+                    <th style="width: 180px;">Status & Acțiuni</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="order : ${orders}">
-                    <td th:text="${order.id}">1</td>
-                    <td th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">Data</td>
-                    <td>
-                        <strong th:text="${order.customerName}">Nume Client</strong><br>
-                        <small class="text-muted" th:text="${order.email}">email</small>
+                    <td style="font-family: monospace; font-size: 0.8rem; color: #666;" th:text="'#' + ${order.id}">1</td>
+                    <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">Data</td>
+                    <td class="text-left">
+                        <span class="customer-name" th:text="${order.customerName}">Nume</span>
+                        <span class="customer-email" th:text="${order.email}">email</span>
                     </td>
-                    <td th:text="${order.address}">Adresa</td>
+                    <td class="text-left" style="font-size: 0.8rem;" th:text="${order.address}">Adresa</td>
+                    <td style="font-size: 0.8rem;" th:text="${order.orderDetails}">Tricou</td>
                     <td>
-                        <small th:text="${order.orderDetails}">Tricou</small>
+                        <img th:if="${order.customDesignImage != null}" th:src="@{${'/productImages/' + order.customDesignImage}}" class="design-image">
+                        <span th:if="${order.customDesignImage == null}" class="status-none">Fără design</span>
                     </td>
+                    <td class="order-total" th:text="${order.totalAmount} + ' RON'">0 RON</td>
                     <td>
-                        <img th:if="${order.customDesignImage != null}"
-                             th:src="@{${'/productImages/' + order.customDesignImage}}"
-                             height="100px" width="100px" style="object-fit: contain; border: 1px solid #ddd; border-radius: 8px; background: white;">
-                        <span th:if="${order.customDesignImage == null}" class="badge badge-secondary">Fără design custom</span>
-                    </td>
-                    <td><strong th:text="|${order.totalAmount} RON|" style="color: #f5576c;">0 RON</strong></td>
-                    <td>
-                        <span class="badge badge-success" th:text="${order.orderStatus}">Nouă</span>
+                        <span th:if="${order.orderStatus == 'Finalizată'}" class="badge-status status-done">Finalizată</span>
+                        <span th:if="${order.orderStatus != 'Finalizată'}" class="badge-status status-new" th:text="${order.orderStatus}">Nouă</span>
+
+                        <div class="actions-col">
+                            <a th:if="${order.orderStatus != 'Finalizată'}" th:href="@{/admin/orders/complete/{id}(id=${order.id})}" class="btn-complete">
+                                Marchează Finalizată
+                            </a>
+
+                            <a th:href="@{/admin/orders/delete/{id}(id=${order.id})}" class="btn-cancel"
+                               onclick="return confirm('Ești sigur că vrei să ștergi definitiv această comandă? Acțiunea este ireversibilă.')">
+                                Șterge Comanda
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 </tbody>
             </table>
+        </div>
 
-            <div th:if="${orders.isEmpty()}" class="text-center mt-5 mb-4 text-muted">
-                <i class="fas fa-box-open fa-3x mb-3"></i>
-                <h5>Nu există comenzi plasate momentan.</h5>
-            </div>
+        <div th:if="${orders.isEmpty()}" class="empty-state">
+            <i class="fas fa-box-open"></i>
+            <h5>Nu există comenzi plasate momentan</h5>
         </div>
     </div>
 </div>

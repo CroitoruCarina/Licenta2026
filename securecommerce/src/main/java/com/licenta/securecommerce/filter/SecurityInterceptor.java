@@ -28,16 +28,22 @@ public class SecurityInterceptor implements HandlerInterceptor {
                 if (upperValue.contains("<SCRIPT") || upperValue.contains("JAVASCRIPT:") || upperValue.contains("ONERROR=")) {
                     logAttack(request, "XSS (Cross-Site Scripting)", value, "HIGH");
 
-                    // Oprim cererea și dăm eroare de securitate
-                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "🚨 SECURE SHIELD: Atac XSS detectat și blocat!");
+                    // REDIRECȚIONARE CĂTRE ECRANUL DE ALERTĂ WAF
+                    // REDIRECȚIONARE CĂTRE ECRANUL DE ALERTĂ WAF (cu parametru XSS)
+                    response.sendRedirect("/alertWaf?type=XSS");
                     return false;
                 }
 
-                // 2. Verificare SQL Injection
-                if (upperValue.contains(" OR 1=1") || upperValue.contains("DROP TABLE") || upperValue.contains("UNION SELECT")) {
+                // 2. Verificare SQL Injection (Mai avansată)
+                // Scoatem ghilimelele și spațiile multiple pentru a prinde variațiile făcute de hackeri
+                String normalizedValue = upperValue.replace("'", "").replace("\"", "").replaceAll("\\s+", " ");
+
+                if (normalizedValue.contains(" OR 1=1") || upperValue.contains("DROP TABLE") || upperValue.contains("UNION SELECT")) {
                     logAttack(request, "SQL Injection", value, "CRITICAL");
 
-                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "🚨 SECURE SHIELD: Tentativă SQL Injection blocată!");
+                    // REDIRECȚIONARE CĂTRE ECRANUL DE ALERTĂ WAF
+                    // REDIRECȚIONARE CĂTRE ECRANUL DE ALERTĂ WAF (cu parametru SQL)
+                    response.sendRedirect("/alertWaf?type=SQL+Injection");
                     return false;
                 }
             }

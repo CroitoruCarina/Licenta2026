@@ -7,182 +7,205 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; padding-top: 0; font-family: 'Montserrat', sans-serif; }
-        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
-        .page-header { color: #000; padding: 30px 0 20px 0; margin-bottom: 30px; }
-        .page-header h2 { font-size: 1.8rem; font-weight: 300; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0; }
-        .form-card { background: white; border-radius: 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); overflow: hidden; margin-bottom: 40px; border: 1px solid #e5e5e5; }
-        .form-card .card-header { background: white; color: #000; padding: 20px; border-bottom: 1px solid #e5e5e5; }
-        .form-card .card-header h4 { margin: 0; font-weight: 400; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .form-card .card-body { padding: 25px; }
-        .form-group label { font-weight: 400; color: #000; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
-        .form-group input, .form-group select, .form-group textarea { border-radius: 0; border: 1px solid #e5e5e5; padding: 10px 12px; font-size: 0.9rem; transition: all 0.2s ease; font-weight: 300; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #000; box-shadow: none; }
-        .form-group input[type="file"] { padding: 8px 0; }
-        .form-section-title { font-weight: 400; color: #000; margin-top: 25px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #e5e5e5; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-group-actions { display: flex; gap: 8px; margin-top: 30px; flex-wrap: wrap; }
-        .btn { padding: 10px 15px; font-weight: 400; border-radius: 0; transition: all 0.2s ease; border: none; text-transform: uppercase; letter-spacing: 1px; font-size: 0.75rem; }
-        .btn-save { background: #000; color: white; flex: 1; min-width: 130px; }
-        .btn-save:hover { background: #333; color: white; }
-        .btn-cancel { background: #000; color: white; flex: 1; min-width: 130px; }
-        .btn-cancel:hover { background: #333; color: white; text-decoration: none; }
-        .btn-nav { background: #000; color: white; flex: 1; min-width: 130px; }
-        .btn-nav:hover { background: #333; color: white; text-decoration: none; }
-        .container { padding-bottom: 40px; }
-        .custom-control-label { color: #000 !important; font-weight: 400; }
-        small.form-text.text-muted { color: #999 !important; font-weight: 300; }
+        /* BAZA MINIMALISTĂ ZARA */
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* NAVBAR SIMPLIFICAT */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
+
+        /* HEADER PAGINĂ */
+        .page-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin-top: 40px; margin-bottom: 40px; color: #000; text-align: center; }
+
+        /* FORMULAR MINIMALIST */
+        .form-wrapper { max-width: 900px; margin: 0 auto; width: 100%; padding: 0 20px 60px 20px; }
+
+        .form-section-title { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #000; margin-top: 40px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #000; }
+
+        .form-group label { font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #333; margin-bottom: 10px; display: block; }
+
+        /* CHENARE REPARATE (Înălțime dinamică și padding generos) */
+        .form-control { border-radius: 0; border: 1px solid #d0d0d0; padding: 14px 15px; font-weight: 400; font-size: 0.95rem; color: #000; background: #fff; box-shadow: none; transition: border-color 0.2s; height: auto !important; }
+        .form-control:focus { border-color: #000; box-shadow: none; outline: none; }
+        .form-control::placeholder { color: #ccc; font-weight: 300; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* CHENARE PENTRU FIȘIERE */
+        input[type="file"].form-control { padding: 10px 15px; font-size: 0.85rem; }
+
+        /* STILIZARE GRID MĂRIMI */
+        .size-grid { display: flex; gap: 10px; }
+        .size-box { flex: 1; text-align: center; transition: all 0.3s ease; }
+        .size-box input { text-align: center; padding: 14px 5px; }
+        .size-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-top: 8px; display: block; font-weight: 600; }
+
+        /* SWITCH PERSONALIZAT */
+        .custom-control-label { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #000; cursor: pointer; padding-top: 2px; }
+
+        /* BUTOANE ZARA STYLE */
+        .btn-group-actions { display: flex; gap: 15px; margin-top: 50px; flex-wrap: wrap; }
+        .btn-zara { background: #000; color: #fff; border: 1px solid #000; border-radius: 0; padding: 15px 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-decoration: none; flex: 1; min-width: 200px; text-align: center; cursor: pointer; }
+        .btn-zara:hover { background: #fff; color: #000; text-decoration: none; }
+        .btn-zara-outline { background: #fff; color: #000; border: 1px solid #000; border-radius: 0; padding: 15px 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-decoration: none; flex: 1; min-width: 200px; text-align: center; }
+        .btn-zara-outline:hover { background: #000; color: #fff; text-decoration: none; }
+
+        .text-muted { color: #999 !important; font-size: 0.7rem; font-weight: 300; letter-spacing: 1px; }
     </style>
 </head>
 <body>
-<nav class="navbar navbar-dark">
-    <a class="navbar-brand" href="/admin">
-        <i class="fas fa-shield-alt"></i> Admin Panel - Magazin Secure
-    </a>
-</nav>
 
-<div class="container">
-    <div class="page-header">
-        <h2><i class="fas fa-plus-circle"></i> Adaugă Produs Nou</h2>
+<div class="navbar-minimal">
+    <div class="navbar-brand-minimal">
+        Catalog Magazin
     </div>
+    <a th:href="@{/admin/products}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Înapoi la Produse</a>
+</div>
 
-    <div class="form-card">
-        <div class="card-header">
-            <h4><i class="fas fa-shopping-bag"></i> Detalii Produs</h4>
+<div class="form-wrapper">
+    <h2 class="page-title">Adaugă Produs Nou</h2>
+
+    <form th:action="@{/admin/products/add}" method="post" th:object="${product}" enctype="multipart/form-data">
+        <input type="hidden" name="id" th:field="*{id}">
+
+        <div class="form-section-title">1. Informații Generale</div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label for="name">Nume Produs</label>
+                <input type="text" class="form-control" th:field="*{name}" id="name" required placeholder="Ex: Tricou">
+            </div>
+            <div class="col-md-6 form-group">
+                <label for="category">Categorie</label>
+                <select class="form-control" th:field="*{category.id}" id="category" required>
+                    <option value="">Alege o categorie</option>
+                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                </select>
+            </div>
         </div>
-        <div class="card-body">
-            <form th:action="@{/admin/products/add}" method="post" th:object="${product}" enctype="multipart/form-data">
 
-                <input type="hidden" name="id" th:field="*{id}">
-
-                <h5 class="form-section-title"><i class="fas fa-info-circle"></i> Informații Generale</h5>
-                <div class="form-group">
-                    <label for="name"><i class="fas fa-cube"></i> Nume Produs</label>
-                    <input type="text" class="form-control" th:field="*{name}" id="name" required placeholder="Ex: Tricou Bumbac Organic">
-                </div>
-
-                <div class="form-group">
-                    <label for="category"><i class="fas fa-layer-group"></i> Categorie</label>
-                    <select class="form-control" th:field="*{category.id}" id="category" required>
-                        <option value="">-- Alege o categorie --</option>
-                        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
-                    </select>
-                </div>
-
-                <h5 class="form-section-title"><i class="fas fa-money-bill-wave"></i> Preț și Greutate</h5>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="price"><i class="fas fa-tag"></i> Preț (RON)</label>
-                            <input type="number" step="0.01" class="form-control" th:field="*{price}" id="price" required>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="weight"><i class="fas fa-weight"></i> Greutate (grame)</label>
-                            <input type="number" step="0.1" class="form-control" th:field="*{weight}" id="weight" required>
-                        </div>
-                    </div>
-                </div>
-
-                <h5 class="form-section-title"><i class="fas fa-cubes"></i> Inventar & Codificare</h5>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="sku"><i class="fas fa-barcode"></i> SKU (Cod Matricol)</label>
-                            <input type="text" class="form-control" th:field="*{sku}" id="sku" placeholder="Ex: TR-001">
-                        </div>
-                    </div>
-                    <div class="col-md-8">
-                        <label><i class="fas fa-tshirt"></i> Stoc pe mărimi</label>
-                        <div class="d-flex" style="gap: 10px;">
-                            <div class="flex-fill">
-                                <input type="number" class="form-control text-center" th:field="*{stockXS}" placeholder="0" min="0" title="Stoc XS">
-                                <small class="text-muted d-block text-center mt-1">XS</small>
-                            </div>
-                            <div class="flex-fill">
-                                <input type="number" class="form-control text-center" th:field="*{stockS}" placeholder="0" min="0" title="Stoc S">
-                                <small class="text-muted d-block text-center mt-1">S</small>
-                            </div>
-                            <div class="flex-fill">
-                                <input type="number" class="form-control text-center" th:field="*{stockM}" placeholder="0" min="0" title="Stoc M">
-                                <small class="text-muted d-block text-center mt-1">M</small>
-                            </div>
-                            <div class="flex-fill">
-                                <input type="number" class="form-control text-center" th:field="*{stockL}" placeholder="0" min="0" title="Stoc L">
-                                <small class="text-muted d-block text-center mt-1">L</small>
-                            </div>
-                            <div class="flex-fill">
-                                <input type="number" class="form-control text-center" th:field="*{stockXL}" placeholder="0" min="0" title="Stoc XL">
-                                <small class="text-muted d-block text-center mt-1">XL</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group mt-2 mb-4">
-                    <div class="custom-control custom-switch">
-                        <input type="checkbox" class="custom-control-input" id="isNewSwitch" th:field="*{newProduct}">
-                        <label class="custom-control-label font-weight-bold" for="isNewSwitch" style="cursor: pointer; color: #e94560;">
-                            <i class="fas fa-star"></i> Afișează insigna "Produs Nou" pe magazin
-                        </label>
-                    </div>
-                </div>
-
-                <h5 class="form-section-title"><i class="fas fa-image"></i> Imagini Produs (Multi-Unghi)</h5>
-                <div class="row">
-                    <div class="col-md-12 mb-3">
-                        <label><i class="fas fa-image"></i> Imagine Principală (Față)</label>
-                        <input type="file" class="form-control" name="productImage" accept="image/jpeg, image/png, image/jpg">
-                        <input type="hidden" name="imgName" th:value="${product.imageName}">
-                        <small class="text-muted d-block mt-1" th:if="${product.imageName != null}" th:text="'Poza curentă: ' + ${product.imageName}"></small>
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-                        <label>Unghi 2 (Ex: Spate)</label>
-                        <input type="file" class="form-control" name="productImage2" accept="image/jpeg, image/png, image/jpg">
-                        <input type="hidden" name="imgName2" th:value="${product.imageName2}">
-                        <small class="text-muted d-block mt-1" th:if="${product.imageName2 != null}" th:text="'Curent: ' + ${product.imageName2}"></small>
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-                        <label>Unghi 3 (Ex: Detaliu)</label>
-                        <input type="file" class="form-control" name="productImage3" accept="image/jpeg, image/png, image/jpg">
-                        <input type="hidden" name="imgName3" th:value="${product.imageName3}">
-                        <small class="text-muted d-block mt-1" th:if="${product.imageName3 != null}" th:text="'Curent: ' + ${product.imageName3}"></small>
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-                        <label>Unghi 4 (Opțional)</label>
-                        <input type="file" class="form-control" name="productImage4" accept="image/jpeg, image/png, image/jpg">
-                        <input type="hidden" name="imgName4" th:value="${product.imageName4}">
-                        <small class="text-muted d-block mt-1" th:if="${product.imageName4 != null}" th:text="'Curent: ' + ${product.imageName4}"></small>
-                    </div>
-                </div>
-
-                <h5 class="form-section-title"><i class="fas fa-align-left"></i> Descriere și AI</h5>
-                <div class="form-group">
-                    <label for="description">Descriere Produs</label>
-                    <textarea class="form-control" th:field="*{description}" id="description" rows="4" placeholder="Detalii despre material, mărime, culori disponibile, etc."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="tags"><i class="fas fa-tags"></i> Cuvinte Cheie / Tag-uri (Pentru AI)</label>
-                    <input type="text" class="form-control" th:field="*{tags}" id="tags" placeholder="Ex: floare, soare, rosu">
-                    <small class="form-text text-muted">Introduceți cuvintele cheie pentru asamblarea automată de către AI.</small>
-                </div>
-
-                <div class="btn-group-actions">
-                    <button type="submit" class="btn btn-save"><i class="fas fa-save"></i> Salvează Produs</button>
-                    <a th:href="@{/admin/products}" class="btn btn-cancel"><i class="fas fa-times"></i> Renunță</a>
-                    <a th:href="@{/admin/categories/add}" class="btn btn-nav"><i class="fas fa-plus"></i> Adaugă Categorie</a>
-                </div>
-            </form>
+        <div class="form-section-title">2. Preț și Dimensiuni</div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label for="price">Preț (RON)</label>
+                <input type="number" step="0.01" class="form-control" th:field="*{price}" id="price" required>
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="weight">Greutate (grame)</label>
+                <input type="number" step="0.1" class="form-control" th:field="*{weight}" id="weight" required>
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="sku">Cod Matricol</label>
+                <input type="text" class="form-control" th:field="*{sku}" id="sku" placeholder="Ex: TR/001/1104">
+            </div>
         </div>
-    </div>
+
+        <div class="form-section-title" id="stockSectionTitle">3. Inventar și Stoc</div>
+        <div class="form-group mb-4">
+            <div class="size-grid" id="sizeGridContainer">
+                <div class="size-box hideable-size">
+                    <input type="number" class="form-control" th:field="*{stockXS}" placeholder="0" min="0">
+                    <span class="size-label">XS</span>
+                </div>
+                <div class="size-box hideable-size">
+                    <input type="number" class="form-control" th:field="*{stockS}" placeholder="0" min="0">
+                    <span class="size-label">S</span>
+                </div>
+                <div class="size-box" id="universalStockBox">
+                    <input type="number" class="form-control" th:field="*{stockM}" placeholder="0" min="0">
+                    <span class="size-label" id="universalStockLabel">M</span>
+                </div>
+                <div class="size-box hideable-size">
+                    <input type="number" class="form-control" th:field="*{stockL}" placeholder="0" min="0">
+                    <span class="size-label">L</span>
+                </div>
+                <div class="size-box hideable-size">
+                    <input type="number" class="form-control" th:field="*{stockXL}" placeholder="0" min="0">
+                    <span class="size-label">XL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mb-5">
+            <div class="custom-control custom-switch">
+                <input type="checkbox" class="custom-control-input" id="isNewSwitch" th:field="*{newProduct}">
+                <label class="custom-control-label" for="isNewSwitch">
+                    Afișează insigna "Produs Nou" în magazin
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section-title">4. Materiale Vizuale</div>
+        <div class="row">
+            <div class="col-md-12 mb-3 form-group">
+                <label>Imagine Principală</label>
+                <input type="file" class="form-control" name="productImage" accept="image/jpeg, image/png, image/jpg">
+                <input type="hidden" name="imgName" th:value="${product.imageName}">
+                <small class="text-muted mt-1" th:if="${product.imageName != null}" th:text="'Imagine curentă: ' + ${product.imageName}"></small>
+            </div>
+            <div class="col-md-4 mb-3 form-group">
+                <label>Imagine Secundară</label>
+                <input type="file" class="form-control" name="productImage2" accept="image/jpeg, image/png, image/jpg">
+                <input type="hidden" name="imgName2" th:value="${product.imageName2}">
+            </div>
+        </div>
+
+        <div class="form-section-title">5. Descriere Produs</div>
+        <div class="form-group">
+            <label for="description">Descriere</label>
+            <textarea class="form-control" th:field="*{description}" id="description" rows="4" placeholder="Detalii despre material, mărime, instrucțiuni de spălare"></textarea>
+        </div>
+
+        <div class="btn-group-actions">
+            <a th:href="@{/admin/products}" class="btn-zara-outline">Renunță</a>
+            <a th:href="@{/admin/categories/add}" class="btn-zara-outline">Adaugă Categorie</a>
+            <button type="submit" class="btn-zara">Salvează Produsul</button>
+        </div>
+    </form>
 </div>
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // --- SCRIPT PENTRU AFIȘAREA INTELIGENTĂ A MĂRIMILOR ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('category');
+        const hideableSizes = document.querySelectorAll('.hideable-size');
+        const universalStockLabel = document.getElementById('universalStockLabel');
+        const stockSectionTitle = document.getElementById('stockSectionTitle');
+
+        function adjustSizesGrid() {
+            if (categorySelect.selectedIndex === 0) return; // Dacă nu e aleasă nicio categorie
+
+            // Luăm textul categoriei selectate (ex: "Tricouri", "Căni") și îl facem litere mici
+            const selectedText = categorySelect.options[categorySelect.selectedIndex].text.toLowerCase();
+
+            // Definim cuvintele care indică un produs de tip "Haină"
+            const clothingKeywords = ['tricou', 'hanorac', 'bluz', 'geac', 'hain', 'îmbrăcăminte'];
+
+            // Verificăm dacă categoria selectată conține unul din acele cuvinte
+            const isClothing = clothingKeywords.some(keyword => selectedText.includes(keyword));
+
+            if (isClothing) {
+                // Afișăm grila completă pentru haine
+                hideableSizes.forEach(box => box.style.display = 'block');
+                universalStockLabel.innerText = 'M';
+                stockSectionTitle.innerText = '3. Inventar și Stoc (Pe Mărimi)';
+            } else {
+                // Ascundem mărimile pentru obiecte (Căni, Tablouri, etc.)
+                hideableSizes.forEach(box => box.style.display = 'none');
+                universalStockLabel.innerText = 'STOC GENERAL';
+                stockSectionTitle.innerText = '3. Inventar și Stoc';
+            }
+        }
+
+        // Rulăm la încărcarea paginii (în caz că dăm Edit la un produs existent)
+        adjustSizesGrid();
+
+        // Rulăm de fiecare dată când utilizatorul schimbă categoria din dropdown
+        categorySelect.addEventListener('change', adjustSizesGrid);
+    });
+</script>
 </body>
 </html>

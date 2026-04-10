@@ -22,6 +22,12 @@ public class IPBlacklistFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
+        // 1. PREVENIRE BUCLE INFINITE: Folosim /alertWaf (fără cratimă)
+        if (req.getRequestURI().equals("/alertWaf")) {
+            chain.doFilter(request, response);
+            return;
+        }
+
         // Extragem adresa IP a vizitatorului
         String clientIp = req.getRemoteAddr();
 
@@ -32,16 +38,8 @@ public class IPBlacklistFilter implements Filter {
 
         // Verificăm dacă IP-ul este pe lista neagră
         if (blacklistedIPRepository.existsByIpAddress(clientIp)) {
-            // BLOCARE INSTANTANEE! Nu îl lăsăm să meargă mai departe.
-            res.setStatus(HttpServletResponse.SC_FORBIDDEN); // Eroare 403
-            res.setContentType("text/html; charset=UTF-8");
-            res.getWriter().write(
-                    "<div style='font-family: Arial, sans-serif; text-align: center; margin-top: 50px;'>" +
-                            "<h1 style='color: red;'>⛔ ACCES INTERZIS (Eroare 403)</h1>" +
-                            "<h3>Adresa ta IP (" + clientIp + ") a fost blocată definitiv de sistemul de protecție.</h3>" +
-                            "<p>Motiv: Detectare activitate malițioasă (Atac Cibernetic / Încălcare Politici).</p>" +
-                            "</div>"
-            );
+            // REDIRECȚIONARE CĂTRE PAGINA DE ALERTĂ (Adăugăm motivul specific!)
+            res.sendRedirect("/alertWaf?type=IP+Blocat+(Brute+Force+%2F+Politica+Securitate)");
             return; // Oprim procesarea complet aici
         }
 

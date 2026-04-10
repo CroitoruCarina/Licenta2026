@@ -24,4 +24,8 @@ public class OrderService {
     public Optional<Order> getOrderById(Long id) {
         return orderRepository.findById(id);
     }
+
+    public void deleteOrderById(Long id) {
+        orderRepository.deleteById(id);
+    }
 }

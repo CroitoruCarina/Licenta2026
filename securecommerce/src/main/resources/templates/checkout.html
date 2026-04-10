@@ -1,149 +1,268 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Finalizare Comandă - Magazin Secure</title>
+    <title>Finalizare Comandă - SecureCommerce</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; font-family: 'Montserrat', sans-serif; }
-        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
-        .container { margin-top: 30px; margin-bottom: 40px; }
-        .page-title { color: #000; font-size: 2rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; display: flex; align-items: center; gap: 10px; }
-        .form-card { background: white; border-radius: 0; box-shadow: none; border: 1px solid #e5e5e5; overflow: hidden; margin-bottom: 30px; }
-        .form-card .card-header { background: white; color: #000; padding: 20px; border-bottom: 1px solid #e5e5e5; font-weight: 400; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .form-card .card-body { padding: 25px; }
-        .form-group label { font-weight: 400; color: #000; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
-        .form-control { border-radius: 0; border: 1px solid #e5e5e5; padding: 10px 12px; font-size: 0.9rem; transition: all 0.2s ease; font-weight: 300; }
-        .form-control:focus { border-color: #000; box-shadow: none; }
-        .form-section-title { font-weight: 400; color: #000; margin-top: 20px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #e5e5e5; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
-        .summary-card { background: white; border-radius: 0; box-shadow: none; border: 1px solid #e5e5e5; overflow: hidden; }
-        .summary-card .card-header { background: white; color: #000; padding: 20px; border-bottom: 1px solid #e5e5e5; font-weight: 400; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .summary-card .card-body { padding: 25px; }
-        .summary-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #e5e5e5; font-weight: 300; color: #333; }
-        .summary-item:last-of-type { border-bottom: none; }
-        .summary-total { font-size: 1.2rem; font-weight: 600; color: #000; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e5e5e5; display: flex; justify-content: space-between; }
-        .btn-pay { background: #000; color: white; border: none; padding: 12px; font-weight: 400; border-radius: 0; width: 100%; transition: all 0.2s ease; font-size: 0.85rem; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-pay:hover { background: #333; color: white; }
-        .shipping-info { background: #fafafa; border-left: 1px solid #e5e5e5; border: 1px solid #e5e5e5; padding: 12px; border-radius: 0; margin-bottom: 20px; font-weight: 300; }
-        .shipping-info i { color: #000; margin-right: 8px; }
+        /* BAZA ZARA MINIMALISTĂ */
+        body { background: #ffffff; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; color: #000; }
+
+        /* NAVBAR CHECKOUT (Fără linkuri ca să nu părăsească pagina) */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; text-align: center; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+
+        .container-main { flex: 1; margin-top: 50px; margin-bottom: 80px; max-width: 1100px; width: 100%; }
+
+        /* TITLU PAGINĂ */
+        .page-title { font-weight: 300; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 40px; color: #000; text-align: center; }
+
+        /* FORMULARE ZARA STYLE */
+        .checkout-section { margin-bottom: 40px; }
+        .section-header { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #000; margin-bottom: 25px; border-bottom: 1px solid #000; padding-bottom: 10px; }
+
+        .form-group { margin-bottom: 25px; position: relative; }
+        .form-group label { font-weight: 600; color: #000; margin-bottom: 5px; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 2px; display: block; }
+        .form-control { border: none; border-bottom: 1px solid #dcdcdc; border-radius: 0; padding: 10px 0; font-size: 0.85rem; transition: all 0.3s ease; font-weight: 300; background: transparent; }
+        .form-control:focus { outline: none; box-shadow: none; border-color: #000; }
+        .form-control::placeholder { color: #ccc; font-weight: 300; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; }
+        .form-control:disabled { background: transparent; color: #666; border-bottom-style: dashed; }
+
+        /* OPȚIUNI DE PLATĂ */
+        .payment-methods { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .payment-option { border: 1px solid #e5e5e5; padding: 20px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between; }
+        .payment-option:hover { border-color: #000; }
+        .payment-option input[type="radio"] { accent-color: #000; margin-right: 15px; transform: scale(1.2); cursor: pointer; }
+        .payment-label { font-size: 0.85rem; font-weight: 400; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; margin: 0; cursor: pointer; flex: 1; }
+        .payment-icons { display: flex; gap: 10px; font-size: 1.2rem; color: #000; }
+
+        /* CARD INPUT SIMULATOR */
+        .card-details-box { display: none; padding: 25px; background: #fafafa; border: 1px solid #e5e5e5; border-top: none; margin-top: -15px; margin-bottom: 15px; }
+
+        /* SUMAR COMANDĂ (DREAPTA) */
+        .summary-wrapper { position: sticky; top: 40px; background: #fafafa; padding: 40px; border: 1px solid #f0f0f0; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 15px; }
+        .summary-row.total { border-top: 1px solid #000; padding-top: 20px; margin-top: 10px; font-weight: 600; color: #000; font-size: 1.1rem; }
+
+        /* BUTON FINALIZARE */
+        .btn-pay { background: #000; color: #fff; border: 1px solid #000; padding: 18px; font-weight: 400; border-radius: 0; width: 100%; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; margin-top: 20px; cursor: pointer; }
+        .btn-pay:hover { background: #fff; color: #000; }
+        .btn-pay:disabled { background: #ccc; border-color: #ccc; color: #fff; cursor: not-allowed; }
+
+        /* TERMENI & CONDIȚII */
+        .terms-checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 30px; margin-bottom: 20px; }
+        .terms-checkbox input { margin-top: 4px; accent-color: #000; cursor: pointer; }
+        .terms-checkbox label { font-size: 0.7rem; font-weight: 300; color: #555; line-height: 1.6; margin: 0; cursor: pointer; }
+        .terms-checkbox a { color: #000; font-weight: 600; text-decoration: underline; }
+
+        /* BATCH SECURITATE */
+        .security-badge { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+        .security-badge i { font-size: 1.5rem; color: #000; margin-bottom: 10px; }
+        .security-badge p { font-size: 0.65rem; color: #999; text-transform: uppercase; letter-spacing: 1px; line-height: 1.6; margin: 0; }
+
+        @media (max-width: 991px) {
+            .summary-wrapper { margin-top: 50px; position: static; padding: 30px 20px; }
+        }
     </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/}">
-            <i class="fas fa-shield-alt"></i> SecureCommerce
-        </a>
-    </div>
-</nav>
 
-<div class="container">
-    <h2 class="page-title">
-        <i class="fas fa-credit-card"></i> Finalizare Comandă
-    </h2>
-
-    <div class="row">
-        <div class="col-md-8 mb-4">
-            <div class="form-card">
-                <div class="card-header">
-                    <i class="fas fa-map-marker-alt"></i> Detalii de Facturare și Livrare
-                </div>
-                <div class="card-body">
-                    <form th:action="@{/payNow}" method="post">
-                        <h5 class="form-section-title">
-                            <i class="fas fa-user"></i> Informații Personale
-                        </h5>
-
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="firstName"><i class="fas fa-user"></i> Nume</label>
-                                    <input type="text" id="firstName" name="firstName" class="form-control" required placeholder="Ex: Popescu">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="lastName"><i class="fas fa-user"></i> Prenume</label>
-                                    <input type="text" id="lastName" name="lastName" class="form-control" required placeholder="Ex: Ion">
-                                </div>
-                            </div>
-                        </div>
-
-                        <h5 class="form-section-title">
-                            <i class="fas fa-home"></i> Adresa de Livrare
-                        </h5>
-
-                        <div class="form-group">
-                            <label for="address"><i class="fas fa-map-signs"></i> Adresa Completă</label>
-                            <input type="text" id="address" name="address" class="form-control" required placeholder="Strada, Număr, Bloc, Apartament">
-                        </div>
-
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="city"><i class="fas fa-city"></i> Oraș</label>
-                                    <input type="text" id="city" name="city" class="form-control" required placeholder="Ex: București">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="phone"><i class="fas fa-phone"></i> Telefon</label>
-                                    <input type="tel" id="phone" name="telefon" class="form-control" required placeholder="07xx xxx xxx">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="shipping-info">
-                            <i class="fas fa-truck"></i>
-                            <strong>Transport Gratuit!</strong> Livrare în 2-3 zile la adresa indicată.
-                        </div>
-
-                        <button class="btn btn-pay" type="submit">
-                            <i class="fas fa-lock"></i> Confirmă și Plătește 💳
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="summary-card">
-                <div class="card-header">
-                    <i class="fas fa-receipt"></i> Sumar Comandă
-                </div>
-                <div class="card-body">
-                    <div class="summary-item">
-                        <span><i class="fas fa-box"></i> Produse în coș:</span>
-                        <span><strong th:text="${cartCount != null ? cartCount : '0'}">0</strong></span>
-                    </div>
-                    <div class="summary-item">
-                        <span><i class="fas fa-calculator"></i> Subtotal:</span>
-                        <strong th:text="${total != null ? total + ' RON' : '0 RON'}">0 RON</strong>
-                    </div>
-                    <div class="summary-item">
-                        <span><i class="fas fa-truck"></i> Livrare:</span>
-                        <span class="text-success"><strong>Gratis</strong></span>
-                    </div>
-                    <div class="summary-total">
-                        <span><i class="fas fa-money-bill-wave"></i> Total de plată:</span>
-                        <strong th:text="${total != null ? total + ' RON' : '0 RON'}">0 RON</strong>
-                    </div>
-
-                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
-                        <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; border-radius: 6px; font-size: 0.9rem;">
-                            <i class="fas fa-shield-alt"></i> <strong>Plată Securizată</strong>
-                            <p class="mb-0">Datele tale sunt criptate și protejate împotriva atacurilor de tip injecție.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="navbar-minimal">
+    <a th:href="@{/}" class="navbar-brand-minimal">SECURECOMMERCE</a>
 </div>
 
+<div class="container-main mx-auto px-4">
+    <h1 class="page-title">Finalizare Comandă</h1>
+
+    <form th:action="@{/payNow}" method="post" id="checkoutForm">
+        <div class="row">
+
+            <div class="col-lg-7 pr-lg-5">
+
+                <div class="checkout-section">
+                    <div class="section-header">1. Date Personale</div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="lastName">Nume</label>
+                            <input type="text" id="lastName" name="lastName" class="form-control" required placeholder="Numele de familie" th:value="${#authentication.principal != 'anonymousUser' ? #authentication.principal.lastName : ''}">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="firstName">Prenume</label>
+                            <input type="text" id="firstName" name="firstName" class="form-control" required placeholder="Prenumele" th:value="${#authentication.principal != 'anonymousUser' ? #authentication.principal.firstName : ''}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" class="form-control" required placeholder="Adresa de e-mail" th:value="${#authentication.principal != 'anonymousUser' ? #authentication.name : ''}" th:readonly="${#authentication.principal != 'anonymousUser'}">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="telefon">Telefon</label>
+                            <input type="tel" id="telefon" name="telefon" class="form-control" required placeholder="07xx xxx xxx" pattern="[0-9]{10}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <div class="section-header">2. Adresa de Livrare</div>
+                    <div class="form-group">
+                        <label for="address">Adresa completă</label>
+                        <input type="text" id="address" name="address" class="form-control" required placeholder="Stradă, Număr, Bloc, Scară, Apartament">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label for="city">Oraș</label>
+                            <input type="text" id="city" name="city" class="form-control" required placeholder="Orașul tău">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label for="zipcode">Cod Poștal</label>
+                            <input type="text" id="zipcode" name="zipcode" class="form-control" required placeholder="Ex: 012345">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <div class="section-header">3. Metoda de Plată</div>
+
+                    <div class="payment-methods">
+                        <label class="payment-option" onclick="toggleCardDetails('card')">
+                            <div class="payment-label">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                Plată cu Cardul (Securizat)
+                            </div>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                        </label>
+
+                        <div class="card-details-box" id="cardDetailsBox" style="display: block;">
+                            <div class="form-group">
+                                <label for="cardNumber">Număr Card</label>
+                                <input type="text" id="cardNumber" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this)">
+                            </div>
+                            <div class="row">
+                                <div class="col-6 form-group mb-0">
+                                    <label for="cardExp">Expirare</label>
+                                    <input type="text" id="cardExp" class="form-control" placeholder="LL/AA" maxlength="5" oninput="formatExpiry(this)">
+                                </div>
+                                <div class="col-6 form-group mb-0">
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="password" id="cardCvv" class="form-control" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="payment-option" onclick="toggleCardDetails('ramburs')">
+                            <div class="payment-label">
+                                <input type="radio" name="paymentMethod" value="ramburs">
+                                Plata la Livrare (Ramburs)
+                            </div>
+                            <div class="payment-icons">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+                <div class="summary-wrapper">
+                    <div class="section-header" style="margin-bottom: 30px;">Sumar Comandă</div>
+
+                    <div class="summary-row">
+                        <span>Valoare Produse</span>
+                        <span th:text="${total + ' RON'}">0.00 RON</span>
+                    </div>
+
+                    <div class="summary-row" style="color: #999; font-size: 0.7rem;">
+                        <span>TVA Inclus (<span th:text="${globalSettings.vatPercentage}">19</span>%)</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Livrare Standard</span>
+                        <span th:if="${total >= globalSettings.freeDeliveryThreshold}" style="color: #28a745; font-weight: 600;">GRATUIT</span>
+                        <span th:if="${total < globalSettings.freeDeliveryThreshold}" style="color: #000; font-weight: 600;" th:text="${globalSettings.standardDeliveryFee} + ' RON'">20 RON</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total de Plată</span>
+                        <span th:if="${total >= globalSettings.freeDeliveryThreshold}" th:text="${total + ' RON'}">0.00 RON</span>
+                        <span th:if="${total < globalSettings.freeDeliveryThreshold}" th:text="${total + globalSettings.standardDeliveryFee + ' RON'}">0.00 RON</span>
+                    </div>
+
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="termsCheck" required onchange="validateCheckout()">
+                        <label for="termsCheck">Sunt de acord cu <a href="#">Termenii și Condițiile</a> și confirm că am citit <a href="#">Politica de Confidențialitate</a>.</label>
+                    </div>
+
+                    <button type="submit" class="btn-pay" id="payBtn" disabled>
+                        Autorizează Plata
+                    </button>
+
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Infrastructură monitorizată WAF. Datele introduse sunt criptate end-to-end și nu sunt stocate pe serverele noastre.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script>
+    // UX: Arată/Ascunde detaliile cardului în funcție de metoda aleasă
+    function toggleCardDetails(method) {
+        const cardBox = document.getElementById('cardDetailsBox');
+        if(method === 'card') {
+            cardBox.style.display = 'block';
+            // Setăm câmpurile ca obligatorii
+            document.getElementById('cardNumber').required = true;
+            document.getElementById('cardExp').required = true;
+            document.getElementById('cardCvv').required = true;
+        } else {
+            cardBox.style.display = 'none';
+            // Scoatem obligativitatea
+            document.getElementById('cardNumber').required = false;
+            document.getElementById('cardExp').required = false;
+            document.getElementById('cardCvv').required = false;
+        }
+    }
+
+    // UX: Formatează numărul de card din 4 în 4 cifre
+    function formatCardNumber(input) {
+        let val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let formatted = '';
+        for (let i = 0; i < val.length; i++) {
+            if (i > 0 && i % 4 === 0) formatted += ' ';
+            formatted += val[i];
+        }
+        input.value = formatted;
+    }
+
+    // UX: Formatează data de expirare (LL/AA)
+    function formatExpiry(input) {
+        let val = input.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        if (val.length >= 2) {
+            val = val.substring(0, 2) + '/' + val.substring(2, 4);
+        }
+        input.value = val;
+    }
+
+    // SECURITY/UX: Deblochează butonul de plată doar dacă Terms sunt bifate
+    function validateCheckout() {
+        const checkbox = document.getElementById('termsCheck');
+        const btn = document.getElementById('payBtn');
+        btn.disabled = !checkbox.checked;
+    }
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService {
@@ -34,5 +35,17 @@ public class CategoryService {
 
     public void addCategory(Category category) {
         categoryRepository.save(category);
+    }
+
+    // --- METODE NOI PENTRU EDITARE ȘI ȘTERGERE ---
+
+    // Găsește o categorie după ID
+    public Optional<Category> getCategoryById(int id) {
+        return categoryRepository.findById(id);
+    }
+
+    // Șterge categoria din baza de date
+    public void removeCategoryById(int id) {
+        categoryRepository.deleteById(id);
     }
 }

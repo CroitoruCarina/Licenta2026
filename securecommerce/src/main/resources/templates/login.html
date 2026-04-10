@@ -2,67 +2,133 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Securitate</title>
+    <title>Autentificare - SecureCommerce</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #E3E3E3 0%, #B8B8B8 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; }
-        .login-container { background: white; border-radius: 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); max-width: 450px; width: 100%; overflow: hidden; border: 1px solid #e5e5e5; }
-        .login-header { background: #000; color: white; padding: 40px 20px; text-align: center; }
-        .login-header h2 { font-weight: 400; margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 1px; }
-        .login-header p { margin-top: 8px; opacity: 0.9; font-size: 0.85rem; letter-spacing: 0.5px; }
-        .login-body { padding: 40px; }
-        .form-group label { font-weight: 400; color: #000; margin-bottom: 8px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
-        .form-control { border-radius: 0; border: 1px solid #e5e5e5; padding: 10px 12px; font-size: 0.9rem; transition: all 0.2s ease; font-weight: 300; }
-        .form-control:focus { border-color: #000; box-shadow: none; }
-        .btn-login { background: #000; color: white; border: none; padding: 10px; font-weight: 400; border-radius: 0; transition: all 0.2s ease; width: 100%; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
-        .btn-login:hover { background: #333; color: white; }
-        .alert { border-radius: 0; border: 1px solid #e5e5e5; margin-bottom: 20px; font-weight: 300; }
-        .alert-danger { background: #fff5f5; border-color: #e5e5e5; color: #000; }
-        .alert-success { background: #f5fff5; border-color: #e5e5e5; color: #000; }
-        .login-footer { text-align: center; padding-top: 20px; border-top: 1px solid #e5e5e5; margin-top: 20px; }
-        .login-footer a { color: #000; text-decoration: none; font-weight: 600; transition: all 0.2s ease; }
-        .login-footer a:hover { color: #333; text-decoration: underline; }
-        .form-group input::placeholder { color: #999; }
+        /* BAZA ZARA MINIMALISTĂ */
+        body { background: #ffffff; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; color: #000; }
+
+        /* NAVBAR SIMPLIFICAT (Doar Logo) */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; text-align: center; display: flex; justify-content: space-between; align-items: center; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
+
+        /* SPLIT LAYOUT CONTAINER */
+        .login-wrapper { max-width: 1000px; margin: 60px auto; display: flex; width: 100%; }
+        .login-col { padding: 40px; flex: 1; }
+        .register-col { padding: 40px; flex: 1; border-left: 1px solid #e5e5e5; display: flex; flex-direction: column; justify-content: center; }
+
+        /* TITLURI */
+        h2.section-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 40px; color: #000; }
+        p.section-subtitle { font-size: 0.85rem; font-weight: 300; line-height: 1.8; color: #555; margin-bottom: 30px; }
+
+        /* INPUTS ZARA STYLE (Doar linie jos) */
+        .form-group { margin-bottom: 35px; position: relative; }
+        .form-group label { font-weight: 600; color: #000; margin-bottom: 5px; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 2px; display: block; }
+        .form-control { border: none; border-bottom: 1px solid #dcdcdc; border-radius: 0; padding: 10px 0; font-size: 0.85rem; transition: all 0.3s ease; font-weight: 300; background: transparent; }
+        .form-control:focus { outline: none; box-shadow: none; border-color: #000; }
+        .form-control::placeholder { color: #ccc; font-weight: 300; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; }
+
+        /* BUTOANE */
+        .btn-dark-zara { background: #000; color: #fff; border: 1px solid #000; padding: 15px; font-weight: 400; border-radius: 0; transition: all 0.3s ease; width: 100%; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; cursor: pointer; }
+        .btn-dark-zara:hover { background: #fff; color: #000; }
+
+        .btn-outline-zara { background: transparent; color: #000; border: 1px solid #000; padding: 15px; font-weight: 400; border-radius: 0; transition: all 0.3s ease; width: 100%; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; display: inline-block; text-align: center; text-decoration: none; }
+        .btn-outline-zara:hover { background: #000; color: #fff; text-decoration: none; }
+
+        /* ALERTE MINIMALISTE */
+        .alert-custom { border-radius: 0; border: 1px solid #000; font-weight: 400; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; text-align: center; padding: 15px; margin-bottom: 30px; }
+        .alert-error { color: #d9534f; border-color: #d9534f; background: transparent; }
+        .alert-success { color: #28a745; border-color: #28a745; background: transparent; }
+
+        /* LINKURI ADIȚIONALE */
+        .forgot-password { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #666; text-decoration: underline; margin-top: 15px; display: block; text-align: center; transition: 0.3s; }
+        .forgot-password:hover { color: #000; }
+
+        .security-badge { text-align: center; margin-top: 30px; font-size: 0.65rem; color: #999; text-transform: uppercase; letter-spacing: 1.5px; }
+        .security-badge i { margin-right: 5px; color: #000; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .login-wrapper { flex-direction: column; margin: 20px auto; }
+            .register-col { border-left: none; border-top: 1px solid #e5e5e5; padding-top: 50px; margin-top: 20px; }
+            .login-col, .register-col { padding: 20px; }
+            .navbar-minimal { flex-direction: column; gap: 15px; padding: 20px; }
+        }
     </style>
 </head>
 <body>
-<div class="login-container">
-    <div class="login-header">
-        <h2><i class="fas fa-lock"></i> Autentificare</h2>
-        <p>Conexiune Securizată</p>
-    </div>
 
-    <div class="login-body">
-        <div th:if="${param.error}" class="alert alert-danger" role="alert">
-            <i class="fas fa-exclamation-circle"></i> <strong>Eroare!</strong> Email sau parolă incorectă.
-        </div>
-        <div th:if="${param.logout}" class="alert alert-success" role="alert">
-            <i class="fas fa-check-circle"></i> Te-ai delogat cu succes!
-        </div>
+<div class="navbar-minimal">
+    <a th:href="@{/}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Magazin</a>
+    <a th:href="@{/}" class="navbar-brand-minimal">SECURECOMMERCE</a>
+    <div style="width: 80px;"></div> </div>
 
-        <form th:action="@{/login}" method="post">
-            <div class="form-group">
-                <label for="email"><i class="fas fa-envelope"></i> Email</label>
-                <input type="email" name="email" id="email" class="form-control" required placeholder="Introdu emailul tău">
+<div class="container">
+    <div class="login-wrapper">
+
+        <div class="login-col">
+            <h2 class="section-title">Autentificare</h2>
+
+            <div th:if="${param.error}" class="alert-custom alert-error">
+                Email sau parolă incorectă.
+            </div>
+            <div th:if="${param.logout}" class="alert-custom alert-success">
+                Te-ai deconectat cu succes.
             </div>
 
-            <div class="form-group">
-                <label for="password"><i class="fas fa-key"></i> Parolă</label>
-                <input type="password" name="password" id="password" class="form-control" required placeholder="Introdu parola ta">
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" name="email" id="email" class="form-control" required placeholder="Adresa ta de e-mail">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Parolă</label>
+                    <input type="password" name="password" id="password" class="form-control" required placeholder="Parola ta">
+                </div>
+
+                <button type="submit" class="btn-dark-zara">
+                    Intră în cont
+                </button>
+            </form>
+
+            <a href="#" class="forgot-password">Ai uitat parola?</a>
+
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i> Conexiune criptată SSL 256-bit
+            </div>
+        </div>
+
+        <div class="register-col">
+            <h2 class="section-title">Client Nou?</h2>
+            <p class="section-subtitle">
+                Creează un cont pentru a-ți salva designurile favorite, pentru a accesa istoricul comenzilor și pentru a finaliza plățile mult mai rapid.
+            </p>
+
+            <div style="margin-bottom: 40px;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000; margin-bottom: 10px;">
+                    <i class="fas fa-check mr-2" style="color: #ccc;"></i> Salvează produsele dorite
+                </div>
+                <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000; margin-bottom: 10px;">
+                    <i class="fas fa-check mr-2" style="color: #ccc;"></i> Acces la asistentul AI
+                </div>
+                <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000;">
+                    <i class="fas fa-check mr-2" style="color: #ccc;"></i> Checkout ultra-rapid
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-login btn-lg">
-                <i class="fas fa-sign-in-alt"></i> Intră în cont
-            </button>
-        </form>
-
-        <div class="login-footer">
-            <p class="mb-0">Nu ai cont? <a th:href="@{/register}"><i class="fas fa-user-plus"></i> Creează cont nou</a></p>
-            <div class="mt-2"><a th:href="@{/}" class="text-muted" style="font-size: 0.9rem;"><i class="fas fa-arrow-left"></i> Înapoi la magazin</a></div>
+            <a th:href="@{/register}" class="btn-outline-zara">
+                Creează Cont
+            </a>
         </div>
+
     </div>
 </div>
+
 </body>
 </html>

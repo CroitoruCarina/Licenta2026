@@ -1,10 +1,10 @@
 package com.licenta.securecommerce.controller;
 
-import com.licenta.securecommerce.model.Order;
-import com.licenta.securecommerce.model.Product;
-import com.licenta.securecommerce.model.StoreSettings;
+import com.licenta.securecommerce.model.*;
+import com.licenta.securecommerce.repository.CartItemRepository;
 import com.licenta.securecommerce.repository.ReviewRepository;
 import com.licenta.securecommerce.repository.StoreSettingsRepository;
+import com.licenta.securecommerce.repository.UserRepository;
 import com.licenta.securecommerce.service.CategoryService;
 import com.licenta.securecommerce.service.OrderService;
 import com.licenta.securecommerce.service.ProductService;
@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.Principal;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
@@ -48,25 +49,63 @@ public class ShopController {
     @Autowired
     StoreSettingsRepository storeSettingsRepository;
 
+    @Autowired
+    private CartItemRepository cartItemRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
+
+    // Metodă privată pentru a verifica rapid dacă site-ul e în mentenanță
+    private boolean isMaintenanceActive() {
+        StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
+        return settings.getMaintenanceMode() != null && settings.getMaintenanceMode();
+    }
+
     @GetMapping({"/", "/shop"})
-    public String shop(Model model) {
+    public String shop(Model model, Principal principal) {
+        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+
         model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         model.addAttribute("products", productService.getAllProductExcludingStickers());
-        model.addAttribute("cartCount", GlobalData.cart.size());
+
+        int cartCount = 0;
+        if (principal != null) {
+            User user = userRepository.findUserByEmail(principal.getName()).orElse(null);
+            if (user != null) {
+                cartCount = cartItemRepository.findAllByUser(user).size();
+            }
+        }
+        model.addAttribute("cartCount", cartCount);
+
         return "shop";
     }
 
     @GetMapping("/shop/category/{id}")
-    public String shopByCategory(Model model, @PathVariable int id) {
-        // REPARAT: Folosim metoda care exclude stickerele pentru a menține meniul curat!
+    public String shopByCategory(Model model, @PathVariable int id, Principal principal) {
+        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+
         model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         model.addAttribute("products", productService.getAllProductsByCategoryId(id));
-        model.addAttribute("cartCount", GlobalData.cart.size());
+
+        int cartCount = 0;
+        if (principal != null) {
+            User user = userRepository.findUserByEmail(principal.getName()).orElse(null);
+            if (user != null) {
+                cartCount = cartItemRepository.findAllByUser(user).size();
+            }
+        }
+        model.addAttribute("cartCount", cartCount);
+
         return "shop";
     }
 
     @GetMapping("/shop/viewproduct/{id}")
-    public String viewProduct(Model model, @PathVariable long id) {
+    public String viewProduct(Model model, @PathVariable long id, Principal principal) {
+        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+
         Product product = productService.getProductById(id).get();
         List<Product> stickers = productService.getAllStickers();
 
@@ -93,11 +132,19 @@ public class ShopController {
             averageRating = Math.round(averageRating * 10.0) / 10.0;
         }
 
+        int cartCount = 0;
+        if (principal != null) {
+            User user = userRepository.findUserByEmail(principal.getName()).orElse(null);
+            if (user != null) {
+                cartCount = cartItemRepository.findAllByUser(user).size();
+            }
+        }
+
         model.addAttribute("product", product);
         model.addAttribute("finalPrice", finalPrice);
         model.addAttribute("stickersByCategory", stickersByCategory);
         model.addAttribute("personalizationFee", taxaPersonalizare);
-        model.addAttribute("cartCount", GlobalData.cart.size());
+        model.addAttribute("cartCount", cartCount);
         model.addAttribute("favoritesCount", GlobalData.favorites.size());
         model.addAttribute("reviews", reviews);
         model.addAttribute("averageRating", averageRating);
@@ -127,26 +174,27 @@ public class ShopController {
         return "redirect:/shop/viewproduct/" + id;
     }
 
-    // --- REPARAT: SALVARE DESIGN CLIENT ÎN produsFinal/ ---
     @PostMapping("/addToCart/{id}")
-    public String addToCart(@PathVariable long id,
+    public String addToCart(@PathVariable Long id,
+                            @RequestParam("size") String size,
                             @RequestParam(value = "customImageBase64", required = false) String customImageBase64,
-                            @RequestParam(value = "personalizationPrice", defaultValue = "0") double personalizationPrice) throws IOException {
-        Product originalProduct = productService.getProductById(id).get();
+                            Principal principal) throws IOException {
 
-        Product cartItem = new Product();
-        cartItem.setId(originalProduct.getId());
-        cartItem.setName(originalProduct.getName() + " (Personalizat)");
+        if (principal == null) {
+            return "redirect:/login";
+        }
 
-        double finalPrice = originalProduct.getPrice() + personalizationPrice;
-        cartItem.setPrice(finalPrice);
+        String email = principal.getName();
+        User user = userRepository.findUserByEmail(email).orElseThrow(() -> new RuntimeException("Utilizatorul nu a fost găsit"));
+        Product product = productService.getProductById(id).get();
 
-        cartItem.setCategory(originalProduct.getCategory());
-        cartItem.setWeight(originalProduct.getWeight());
-        cartItem.setDescription(originalProduct.getDescription());
+        CartItem cartItem = new CartItem();
+        cartItem.setProduct(product);
+        cartItem.setUser(user);
+        cartItem.setSize(size);
+        cartItem.setQuantity(1);
 
         if (customImageBase64 != null && !customImageBase64.isEmpty()) {
-            // Asigură-te că folderul 'produsFinal' există
             Path produsFinalPath = Paths.get(AdminController.uploadDir, "produsFinal");
             if (!Files.exists(produsFinalPath)) {
                 Files.createDirectories(produsFinalPath);
@@ -156,37 +204,50 @@ public class ShopController {
             byte[] imageBytes = Base64.getDecoder().decode(base64Image);
             String newImageName = UUID.randomUUID().toString() + ".png";
 
-            // Salvăm imaginea în folderul produsFinal
             Path path = Paths.get(AdminController.uploadDir, "produsFinal", newImageName);
             Files.write(path, imageBytes);
 
-            // Salvăm în obiectul din coș calea completă
-            cartItem.setImageName("produsFinal/" + newImageName);
-        } else {
-            cartItem.setImageName(originalProduct.getImageName());
+            cartItem.setCustomImageBase64("produsFinal/" + newImageName);
         }
 
-        GlobalData.cart.add(cartItem);
-        return "redirect:/shop";
+        cartItemRepository.save(cartItem);
+
+        return "redirect:/cart";
     }
 
-    @GetMapping("/cart")
-    public String cartGet(Model model) {
-        model.addAttribute("cartCount", GlobalData.cart.size());
-        model.addAttribute("total", GlobalData.cart.stream().mapToDouble(Product::getPrice).sum());
-        model.addAttribute("cart", GlobalData.cart);
-        return "cart";
+    @GetMapping("/cart/removeItem/{id}")
+    public String cartItemRemove(@PathVariable Long id) {
+        cartItemRepository.deleteById(id);
+        return "redirect:/cart";
     }
 
-    @GetMapping("/cart/removeItem/{index}")
-    public String cartItemRemove(@PathVariable int index) {
-        GlobalData.cart.remove(index);
+    @GetMapping("/cart/updateQuantity/{id}")
+    public String updateCartQuantity(@PathVariable Long id, @RequestParam("action") String action) {
+        CartItem cartItem = cartItemRepository.findById(id).orElse(null);
+        if (cartItem != null) {
+            if ("increase".equals(action)) {
+                cartItem.setQuantity(cartItem.getQuantity() + 1);
+            } else if ("decrease".equals(action) && cartItem.getQuantity() > 1) {
+                cartItem.setQuantity(cartItem.getQuantity() - 1);
+            }
+            cartItemRepository.save(cartItem);
+        }
         return "redirect:/cart";
     }
 
     @GetMapping("/favorites")
-    public String getFavorites(Model model) {
-        model.addAttribute("cartCount", GlobalData.cart.size());
+    public String getFavorites(Model model, Principal principal) {
+        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+
+        int cartCount = 0;
+        if (principal != null) {
+            User user = userRepository.findUserByEmail(principal.getName()).orElse(null);
+            if (user != null) {
+                cartCount = cartItemRepository.findAllByUser(user).size();
+            }
+        }
+
+        model.addAttribute("cartCount", cartCount);
         model.addAttribute("favorites", GlobalData.favorites);
         return "favorites";
     }
@@ -195,61 +256,6 @@ public class ShopController {
     public String removeFavoriteItem(@PathVariable Long id) {
         GlobalData.favorites.removeIf(p -> p.getId().equals(id));
         return "redirect:/favorites";
-    }
-
-    @GetMapping("/checkout")
-    public String checkout(Model model) {
-        model.addAttribute("total", GlobalData.cart.stream().mapToDouble(Product::getPrice).sum());
-        return "checkout";
-    }
-
-    @PostMapping("/payNow")
-    public String payNow(
-            @RequestParam(value = "nume", required = false, defaultValue = "") String nume,
-            @RequestParam(value = "firstName", required = false, defaultValue = "") String firstName,
-            @RequestParam(value = "prenume", required = false, defaultValue = "") String prenume,
-            @RequestParam(value = "lastName", required = false, defaultValue = "") String lastName,
-            @RequestParam(value = "adresa", required = false, defaultValue = "") String adresa,
-            @RequestParam(value = "address", required = false, defaultValue = "") String address,
-            @RequestParam(value = "telefon", required = false, defaultValue = "Fără telefon") String telefon) {
-
-        if (GlobalData.cart.isEmpty()) {
-            return "redirect:/cart";
-        }
-
-        Order newOrder = new Order();
-
-        String numeClient = (nume + " " + firstName + " " + prenume + " " + lastName).trim();
-        if (numeClient.isEmpty()) {
-            numeClient = "Client Necunoscut";
-        }
-        newOrder.setCustomerName(numeClient);
-        newOrder.setEmail(telefon);
-
-        String adresaFinala = (adresa + " " + address).trim();
-        if (adresaFinala.isEmpty()) {
-            adresaFinala = "Adresă nespecificată";
-        }
-        newOrder.setAddress(adresaFinala);
-        newOrder.setTotalAmount(GlobalData.cart.stream().mapToDouble(Product::getPrice).sum());
-
-        StringBuilder details = new StringBuilder();
-        String mainDesignImage = null;
-
-        for (Product item : GlobalData.cart) {
-            details.append(item.getName()).append(" | ");
-            if (item.getName().contains("(Personalizat)") && mainDesignImage == null) {
-                mainDesignImage = item.getImageName();
-            }
-        }
-
-        newOrder.setOrderDetails(details.toString());
-        newOrder.setCustomDesignImage(mainDesignImage);
-
-        orderService.saveOrder(newOrder);
-        GlobalData.cart.clear();
-
-        return "redirect:/shop?orderSuccess=true";
     }
 
     @PostMapping("/favorites/toggle/{id}")
@@ -267,16 +273,173 @@ public class ShopController {
         return "redirect:/shop/viewproduct/" + id;
     }
 
+
+    // ==========================================
+    // LOGICĂ VOUCHERE
+    // ==========================================
+    @PostMapping("/cart/apply-voucher")
+    public String applyVoucher(@RequestParam("promoCode") String code, jakarta.servlet.http.HttpSession session, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+        java.util.Optional<com.licenta.securecommerce.model.Voucher> voucherOpt = voucherRepository.findByCode(code.toUpperCase().trim());
+
+        if (voucherOpt.isPresent()) {
+            session.setAttribute("appliedVoucher", voucherOpt.get());
+            redirectAttributes.addFlashAttribute("successMessage", "Codul promoțional a fost aplicat cu succes!");
+        } else {
+            redirectAttributes.addFlashAttribute("errorMessage", "Acest cod promoțional este invalid sau a expirat.");
+        }
+        return "redirect:/cart";
+    }
+
+    @GetMapping("/cart/remove-voucher")
+    public String removeVoucher(jakarta.servlet.http.HttpSession session) {
+        session.removeAttribute("appliedVoucher");
+        return "redirect:/cart";
+    }
+
+    // ==========================================
+    // CHECKOUT & COȘ (ACTUALIZATE CU VOUCHERE ȘI LIVRARE)
+    // ==========================================
+    @GetMapping("/cart")
+    public String cartGet(Model model, Principal principal, jakarta.servlet.http.HttpSession session) {
+        if (isMaintenanceActive()) return "maintenance";
+
+        if (principal == null) { return "redirect:/login"; }
+
+        User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
+        List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
+
+        // 1. Calculăm subtotalul inițial
+        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
+        double discountAmount = 0.0;
+
+        // 2. Aplicăm reducerea dacă există un voucher în sesiune
+        com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
+        if (appliedVoucher != null) {
+            discountAmount = (total * appliedVoucher.getDiscountPercentage()) / 100.0;
+            total = total - discountAmount;
+            model.addAttribute("appliedVoucher", appliedVoucher);
+            model.addAttribute("discountAmount", discountAmount);
+        }
+
+        model.addAttribute("cartCount", cartItems.size());
+        model.addAttribute("total", total);
+        model.addAttribute("cart", cartItems);
+
+        return "cart";
+    }
+
+    @GetMapping("/checkout")
+    public String checkout(Model model, Principal principal, jakarta.servlet.http.HttpSession session) {
+        if (isMaintenanceActive()) return "maintenance";
+        if (principal == null) { return "redirect:/login"; }
+
+        User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
+        List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
+
+        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
+        double discountAmount = 0.0;
+
+        com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
+        if (appliedVoucher != null) {
+            discountAmount = (total * appliedVoucher.getDiscountPercentage()) / 100.0;
+            total = total - discountAmount;
+            model.addAttribute("appliedVoucher", appliedVoucher);
+            model.addAttribute("discountAmount", discountAmount);
+        }
+
+        model.addAttribute("total", total);
+        return "checkout";
+    }
+
+    @PostMapping("/payNow")
+    public String payNow(
+            @RequestParam(value = "nume", required = false, defaultValue = "") String nume,
+            @RequestParam(value = "firstName", required = false, defaultValue = "") String firstName,
+            @RequestParam(value = "prenume", required = false, defaultValue = "") String prenume,
+            @RequestParam(value = "lastName", required = false, defaultValue = "") String lastName,
+            @RequestParam(value = "adresa", required = false, defaultValue = "") String adresa,
+            @RequestParam(value = "address", required = false, defaultValue = "") String address,
+            @RequestParam(value = "telefon", required = false, defaultValue = "Fără telefon") String telefon,
+            Principal principal, jakarta.servlet.http.HttpSession session) {
+
+        if (principal == null) { return "redirect:/login"; }
+
+        User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
+        List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
+
+        if (cartItems.isEmpty()) { return "redirect:/cart"; }
+
+        Order newOrder = new Order();
+        newOrder.setCustomerName((nume + " " + firstName + " " + prenume + " " + lastName).trim());
+        newOrder.setEmail(telefon);
+        newOrder.setAddress((adresa + " " + address).trim());
+
+        // Calculăm suma de plată incluzând VOUCHERUL și LIVRAREA
+        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
+
+        StringBuilder details = new StringBuilder();
+        com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
+        if (appliedVoucher != null) {
+            double discountAmount = (total * appliedVoucher.getDiscountPercentage()) / 100.0;
+            total = total - discountAmount;
+            details.append("[Voucher ").append(appliedVoucher.getCode()).append(" aplicat] ");
+            session.removeAttribute("appliedVoucher"); // Consumăm voucherul
+        }
+
+        StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
+        if (total < settings.getFreeDeliveryThreshold()) {
+            total += settings.getStandardDeliveryFee(); // Adăugăm transportul
+        }
+
+        newOrder.setTotalAmount(total);
+
+        String mainDesignImage = null;
+        for (CartItem item : cartItems) {
+            details.append(item.getProduct().getName()).append(" (").append(item.getSize()).append(") | ");
+            if (item.getCustomImageBase64() != null && mainDesignImage == null) {
+                mainDesignImage = item.getCustomImageBase64();
+            }
+        }
+
+        newOrder.setOrderDetails(details.toString());
+        newOrder.setCustomDesignImage(mainDesignImage);
+
+        orderService.saveOrder(newOrder);
+        cartItemRepository.deleteAll(cartItems);
+
+        return "redirect:/shop?orderSuccess=true";
+    }
+
+    // ==========================================
+    // INTEGRARE AI + SCUT DE SECURITATE (BLACKLIST)
+    // ==========================================
     @PostMapping("/api/ai/generate")
     @ResponseBody
     public ResponseEntity<Map<String, String>> generateAiDesignExternal(@RequestBody Map<String, String> payload) {
         String prompt = payload.get("prompt");
+        StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
+
+        // 1. SCUTUL AI: Verificăm promptul pentru cuvinte interzise
+        if (settings.getAiBlacklistedWords() != null && !settings.getAiBlacklistedWords().isEmpty()) {
+            String[] blacklistedWords = settings.getAiBlacklistedWords().split(",");
+            String userPromptLower = prompt.toLowerCase();
+
+            for (String badWord : blacklistedWords) {
+                String cleanWord = badWord.trim().toLowerCase();
+                if (!cleanWord.isEmpty() && userPromptLower.contains(cleanWord)) {
+                    // Oprim procesul și returnăm o eroare frontend-ului
+                    Map<String, String> errorResponse = new HashMap<>();
+                    errorResponse.put("error", "Atentie! Termenul '" + cleanWord + "' incalca politicile noastre de siguranta si drepturi de autor.");
+                    return ResponseEntity.status(403).body(errorResponse);
+                }
+            }
+        }
+
+        // 2. Dacă a trecut de scut, îmbunătățim promptul și apelăm API-ul
         String enhancedPrompt = "digital art, vector graphics, " + prompt + ", clean white background, high quality, masterpiece";
 
         try {
-            StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
             String hfToken = settings.getHfApiToken();
-
             String apiUrl = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell";
 
             URL url = new URL(apiUrl);

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Laborator Penetration Testing - Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* BAZA MINIMALISTĂ ZARA */
+        body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* NAVBAR SIMPLIFICAT */
+        .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
+        .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
+        .back-link:hover { color: #000; text-decoration: none; }
+
+        /* CONTAINER CENTRAL */
+        .container-main { flex: 1; max-width: 1000px; margin: 60px auto; width: 100%; padding: 0 20px; }
+
+        /* HEADER PAGINĂ */
+        .page-title { font-weight: 300; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 20px; color: #000; text-align: center; }
+        .page-subtitle { font-weight: 300; font-size: 0.85rem; line-height: 1.8; color: #555; text-align: center; margin-bottom: 50px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* CARDS SIMULATOARE */
+        .simulator-card { border: 1px solid #e5e5e5; margin-bottom: 40px; transition: border-color 0.3s ease; }
+        .simulator-card:hover { border-color: #000; }
+        .simulator-header { padding: 20px 25px; border-bottom: 1px solid #e5e5e5; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; display: flex; align-items: center; gap: 10px; color: #000; }
+        .simulator-content { padding: 30px; display: flex; flex-wrap: wrap; gap: 40px; }
+
+        /* EXPLICAȚII (Stânga) */
+        .explanation-box { flex: 1; min-width: 250px; border-right: 1px solid #f0f0f0; padding-right: 30px; }
+        .badge-vuln { background: #000; color: #fff; padding: 6px 12px; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 2px; display: inline-block; margin-bottom: 20px; font-weight: 600; }
+        .explanation-box p { font-size: 0.8rem; line-height: 1.7; font-weight: 300; color: #333; margin: 0; }
+
+        /* FORMULAR ATAC (Dreapta) */
+        .attack-form { flex: 1.5; min-width: 300px; display: flex; flex-direction: column; justify-content: center; }
+        .attack-form label { font-size: 0.7rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; color: #000; }
+        .form-control { border-radius: 0; border: 1px solid #e5e5e5; padding: 12px 15px; font-family: monospace; font-size: 0.85rem; color: #000; background: #fafafa; }
+        .form-control:focus { border-color: #000; box-shadow: none; background: #fff; }
+
+        /* BUTON ZARA STYLE */
+        .btn-zara { background: #000; color: #fff; border: 1px solid #000; padding: 15px 30px; font-weight: 400; border-radius: 0; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; margin-top: 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; width: 100%; }
+        .btn-zara:hover { background: #fff; color: #000; }
+
+        /* MESAJE RETURNARE (Dacă atacul trece) */
+        .alert-custom { padding: 20px; margin-bottom: 40px; border: 1px solid #000; background: #fafafa; font-size: 0.85rem; text-align: center; }
+        .alert-custom strong { text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem; }
+        .payload-display { display: block; margin-top: 10px; font-family: monospace; color: #000; font-size: 0.9rem; background: #fff; padding: 10px; border: 1px dashed #ccc; }
+
+        @media (max-width: 768px) {
+            .explanation-box { border-right: none; padding-right: 0; border-bottom: 1px solid #f0f0f0; padding-bottom: 20px; }
+            .simulator-content { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar-minimal">
+    <div class="navbar-brand-minimal">
+        <i class="fas fa-shield-alt"></i> SECURITY AUDIT
+    </div>
+    <a th:href="@{/admin}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Panou Control</a>
+</div>
+
+<div class="container-main">
+    <h1 class="page-title">Laborator Penetration Testing</h1>
+    <p class="page-subtitle">
+        Acest modul este dedicat comisiei de evaluare. Aici puteți trimite payload-uri malițioase pentru a testa filtrele de tip <strong>Web Application Firewall (WAF)</strong>. În mod normal, aceste request-uri vor fi interceptate înainte să ajungă în backend.
+    </p>
+
+    <div th:if="${message}" class="alert-custom">
+        <strong>Status: <span th:text="${status}"></span></strong>
+        <span class="payload-display" th:text="${message}"></span>
+    </div>
+
+    <div class="simulator-card">
+        <div class="simulator-header">
+            <i class="fas fa-code"></i> Simulare: Cross-Site Scripting (XSS)
+        </div>
+        <div class="simulator-content">
+            <div class="explanation-box">
+                <div class="badge-vuln">Vulnerabilitate</div>
+                <p>Încearcă să injecteze un script executabil în baza de date (ex: prin secțiunea de recenzii). Dacă filtrul XSS funcționează, requestul va fi blocat și trimis către <em>Jurnalul de Alerte</em>.</p>
+            </div>
+            <div class="attack-form">
+                <form th:action="@{/admin/simulate-attack}" method="post">
+                    <input type="hidden" name="attackType" value="XSS">
+                    <label>Payload Malițios (Input Formular):</label>
+                    <input type="text" name="payload" class="form-control" value="<script>alert('Hacked!');</script>" required>
+                    <button type="submit" class="btn-zara"><i class="fas fa-bug"></i> Lansează Atacul</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="simulator-card">
+        <div class="simulator-header">
+            <i class="fas fa-database"></i> Simulare: SQL Injection (SQLi)
+        </div>
+        <div class="simulator-content">
+            <div class="explanation-box">
+                <div class="badge-vuln">Vulnerabilitate</div>
+                <p>Simulează o încercare de manipulare a bazei de date MySQL prin câmpurile de căutare sau login, cu scopul de a extrage date confidențiale sau de a ocoli autentificarea.</p>
+            </div>
+            <div class="attack-form">
+                <form th:action="@{/admin/simulate-attack}" method="post">
+                    <input type="hidden" name="attackType" value="SQLi">
+                    <label>Payload Malițios (Input Bază Date):</label>
+                    <input type="text" name="payload" class="form-control" value="' OR '1'='1' --" required>
+                    <button type="submit" class="btn-zara"><i class="fas fa-terminal"></i> Lansează Atacul</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="simulator-card">
+        <div class="simulator-header">
+            <i class="fas fa-user-secret"></i> Simulare: Brute Force & Credential Stuffing
+        </div>
+        <div class="simulator-content">
+            <div class="explanation-box">
+                <div class="badge-vuln">Sistem Defensiv (IPS)</div>
+                <p>Simulează un bot care încearcă să ghicească parola contului de administrator folosind liste de parole furate (Credential Stuffing). Sistemul IPS va detecta anomalia după 5 încercări greșite, va lansa o alertă CRITICĂ și va bana automat IP-ul atacatorului.</p>
+            </div>
+            <div class="attack-form">
+                <form th:action="@{/admin/simulate-bruteforce}" method="post">
+                    <label>Lansează Bot-ul Automat:</label>
+                    <button type="submit" class="btn-zara" style="background: #222; border-color: #222;">
+                        <i class="fas fa-robot"></i> Simulează 10 încercări rapide
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
