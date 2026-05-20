@@ -56,9 +56,11 @@ public class ShopController {
     private UserRepository userRepository;
 
     @Autowired
+    private com.licenta.securecommerce.service.ImageSecurityService imageSecurityService;
+
+    @Autowired
     private com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
 
-    // Metodă privată pentru a verifica rapid dacă site-ul e în mentenanță
     private boolean isMaintenanceActive() {
         StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
         return settings.getMaintenanceMode() != null && settings.getMaintenanceMode();
@@ -85,7 +87,7 @@ public class ShopController {
 
     @GetMapping("/shop/category/{id}")
     public String shopByCategory(Model model, @PathVariable int id, Principal principal) {
-        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+        if (isMaintenanceActive()) return "maintenance";
 
         model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         model.addAttribute("products", productService.getAllProductsByCategoryId(id));
@@ -104,8 +106,7 @@ public class ShopController {
 
     @GetMapping("/shop/viewproduct/{id}")
     public String viewProduct(Model model, @PathVariable long id, Principal principal) {
-        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
-
+        if (isMaintenanceActive()) return "maintenance";
         Product product = productService.getProductById(id).get();
         List<Product> stickers = productService.getAllStickers();
 
@@ -140,6 +141,14 @@ public class ShopController {
             }
         }
 
+        List<Product> allProducts = new java.util.ArrayList<>(productService.getAllProductExcludingStickers());
+
+        allProducts.removeIf(p -> p.getId().equals(id));
+
+        java.util.Collections.shuffle(allProducts);
+        List<Product> randomProducts = allProducts.stream().limit(3).collect(Collectors.toList());
+
+        model.addAttribute("randomProducts", randomProducts);
         model.addAttribute("product", product);
         model.addAttribute("finalPrice", finalPrice);
         model.addAttribute("stickersByCategory", stickersByCategory);
@@ -202,10 +211,17 @@ public class ShopController {
 
             String base64Image = customImageBase64.split(",")[1];
             byte[] imageBytes = Base64.getDecoder().decode(base64Image);
-            String newImageName = UUID.randomUUID().toString() + ".png";
 
+            byte[] safeImageBytes;
+            try {
+                safeImageBytes = imageSecurityService.sanitizeImage(imageBytes);
+            } catch (Exception e) {
+                throw new RuntimeException("Eroare de securitate: " + e.getMessage());
+            }
+
+            String newImageName = UUID.randomUUID().toString() + ".png";
             Path path = Paths.get(AdminController.uploadDir, "produsFinal", newImageName);
-            Files.write(path, imageBytes);
+            Files.write(path, safeImageBytes);
 
             cartItem.setCustomImageBase64("produsFinal/" + newImageName);
         }
@@ -237,7 +253,7 @@ public class ShopController {
 
     @GetMapping("/favorites")
     public String getFavorites(Model model, Principal principal) {
-        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+        if (isMaintenanceActive()) return "maintenance";
 
         int cartCount = 0;
         if (principal != null) {
@@ -273,10 +289,6 @@ public class ShopController {
         return "redirect:/shop/viewproduct/" + id;
     }
 
-
-    // ==========================================
-    // LOGICĂ VOUCHERE
-    // ==========================================
     @PostMapping("/cart/apply-voucher")
     public String applyVoucher(@RequestParam("promoCode") String code, jakarta.servlet.http.HttpSession session, org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
         java.util.Optional<com.licenta.securecommerce.model.Voucher> voucherOpt = voucherRepository.findByCode(code.toUpperCase().trim());
@@ -296,9 +308,6 @@ public class ShopController {
         return "redirect:/cart";
     }
 
-    // ==========================================
-    // CHECKOUT & COȘ (ACTUALIZATE CU VOUCHERE ȘI LIVRARE)
-    // ==========================================
     @GetMapping("/cart")
     public String cartGet(Model model, Principal principal, jakarta.servlet.http.HttpSession session) {
         if (isMaintenanceActive()) return "maintenance";
@@ -308,11 +317,9 @@ public class ShopController {
         User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
         List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
 
-        // 1. Calculăm subtotalul inițial
         double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
         double discountAmount = 0.0;
 
-        // 2. Aplicăm reducerea dacă există un voucher în sesiune
         com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
         if (appliedVoucher != null) {
             discountAmount = (total * appliedVoucher.getDiscountPercentage()) / 100.0;
@@ -374,7 +381,6 @@ public class ShopController {
         newOrder.setEmail(telefon);
         newOrder.setAddress((adresa + " " + address).trim());
 
-        // Calculăm suma de plată incluzând VOUCHERUL și LIVRAREA
         double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
 
         StringBuilder details = new StringBuilder();
@@ -383,12 +389,12 @@ public class ShopController {
             double discountAmount = (total * appliedVoucher.getDiscountPercentage()) / 100.0;
             total = total - discountAmount;
             details.append("[Voucher ").append(appliedVoucher.getCode()).append(" aplicat] ");
-            session.removeAttribute("appliedVoucher"); // Consumăm voucherul
+            session.removeAttribute("appliedVoucher");
         }
 
         StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
         if (total < settings.getFreeDeliveryThreshold()) {
-            total += settings.getStandardDeliveryFee(); // Adăugăm transportul
+            total += settings.getStandardDeliveryFee();
         }
 
         newOrder.setTotalAmount(total);
@@ -410,16 +416,12 @@ public class ShopController {
         return "redirect:/shop?orderSuccess=true";
     }
 
-    // ==========================================
-    // INTEGRARE AI + SCUT DE SECURITATE (BLACKLIST)
-    // ==========================================
     @PostMapping("/api/ai/generate")
     @ResponseBody
     public ResponseEntity<Map<String, String>> generateAiDesignExternal(@RequestBody Map<String, String> payload) {
         String prompt = payload.get("prompt");
         StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
 
-        // 1. SCUTUL AI: Verificăm promptul pentru cuvinte interzise
         if (settings.getAiBlacklistedWords() != null && !settings.getAiBlacklistedWords().isEmpty()) {
             String[] blacklistedWords = settings.getAiBlacklistedWords().split(",");
             String userPromptLower = prompt.toLowerCase();
@@ -427,15 +429,13 @@ public class ShopController {
             for (String badWord : blacklistedWords) {
                 String cleanWord = badWord.trim().toLowerCase();
                 if (!cleanWord.isEmpty() && userPromptLower.contains(cleanWord)) {
-                    // Oprim procesul și returnăm o eroare frontend-ului
                     Map<String, String> errorResponse = new HashMap<>();
                     errorResponse.put("error", "Atentie! Termenul '" + cleanWord + "' incalca politicile noastre de siguranta si drepturi de autor.");
-                    return ResponseEntity.status(403).body(errorResponse);
+                    return ResponseEntity.ok(errorResponse);
                 }
             }
         }
 
-        // 2. Dacă a trecut de scut, îmbunătățim promptul și apelăm API-ul
         String enhancedPrompt = "digital art, vector graphics, " + prompt + ", clean white background, high quality, masterpiece";
 
         try {

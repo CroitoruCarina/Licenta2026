@@ -8,9 +8,8 @@ import jakarta.persistence.Column;
 public class StoreSettings {
 
     @Id
-    private Integer id = 1; // Mereu 1, pentru că avem un singur rând de setări
+    private Integer id = 1;
 
-    // --- SETĂRI AI & PERSONALIZARE ---
     private Double personalizationFee = 15.0;
 
     @Column(length = 500)
@@ -21,24 +20,20 @@ public class StoreSettings {
     @Column(length = 2000)
     private String aiBlacklistedWords = "nude, sex, porn, guns, penis, naked, explicit, erotica, bdsm, vagina, breasts, boobs, asshole, slut, whore, bondage, blood, bloody, kill, murder, knife, weapon, decapitate, dead, slaughter, terror, explosion, war, gore, nazi, swastika, racist, slave, fascism, terrorist, hitler, kkk, trump, biden, putin, propaganda, politician, election ";
 
-    // --- SETĂRI SECURITATE CIBERNETICĂ ---
     private Integer ipsTriggerLimit = 5;
     private Integer banDurationHours = 24;
     private Boolean wafStrictMode = true;
     private Integer securityLogRetentionDays = 30;
 
-    // --- SETĂRI E-COMMERCE & FINANCIAR ---
     private Double standardDeliveryFee = 20.0;
     private Double freeDeliveryThreshold = 250.0;
     private Double vatPercentage = 19.0;
 
-    // --- SETĂRI PLATFORMĂ GENERALĂ ---
     @Column(length = 255)
     private String announcementBarText = "Bine ai venit! Transport gratuit la comenzi peste 250 RON.";
 
     private Boolean maintenanceMode = false;
 
-    // --- GETTERS ȘI SETTERS ---
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
 

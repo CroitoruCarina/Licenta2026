@@ -1,94 +1,190 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Favorite - SecureCommerce</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background: #fafafa; min-height: 100vh; font-family: 'Montserrat', sans-serif; }
 
-        /* Bara de Navigație (Păstrată la fel ca pe restul site-ului) */
-        .navbar { background: linear-gradient(90deg, #454545 0%, #121212 100%); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
-        .navbar-nav .nav-link { font-weight: 400; margin-left: 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #fff !important; }
-        .cart-link { background: transparent; border: 1px solid #D9D786; color: #D9D786 !important; padding: 6px 15px; border-radius: 0; display: inline-block; }
+        body { background: #ffffff; min-height: 100vh; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; color: #000; -webkit-font-smoothing: antialiased; }
 
-        .page-title { font-weight: 300; font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin-top: 40px; margin-bottom: 40px; color: #000; }
 
-        /* Card Produs Favorit (Stil Zara) */
-        .favorite-card { background: #fff; border: 1px solid #e5e5e5; transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; display: flex; flex-direction: column; height: 100%; }
-        .favorite-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .navbar { background: #fff; padding: 20px 40px; box-shadow: none; border-bottom: 1px solid #f0f0f0; }
+        .navbar-brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 4px; text-transform: uppercase; color: #000 !important; }
+        .navbar-nav .nav-link { font-weight: 400; margin-left: 25px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #000 !important; transition: color 0.3s; }
+        .navbar-nav .nav-link:hover { color: #666 !important; }
+        .cart-link { border-bottom: 1px solid #000; padding-bottom: 2px; }
 
-        .img-container { background: #fff; padding: 20px; text-align: center; border-bottom: 1px solid #f0f0f0; }
-        .img-container img { max-width: 100%; height: 200px; object-fit: contain; }
 
-        .card-body-custom { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .product-name { font-weight: 400; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: #000; margin-bottom: 10px; }
-        .product-price { font-weight: 300; font-size: 1.1rem; color: #555; margin-bottom: 20px; }
+        .container-main { flex: 1; margin-top: 20px; margin-bottom: 80px; max-width: 1600px; width: 100%; }
 
-        .btn-view { background: #000; color: #fff; border: 1px solid #000; padding: 10px; width: 100%; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; font-weight: 400; transition: 0.3s; text-decoration: none; display: inline-block; }
-        .btn-view:hover { background: #fff; color: #000; text-decoration: none; }
+        .page-title { font-weight: 400; font-size: 1.5rem; letter-spacing: 5px; text-transform: uppercase; text-align: center; margin: 60px 0; color: #000; }
 
-        .btn-remove { position: absolute; top: 10px; right: 10px; background: #fff; border: 1px solid #e5e5e5; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; color: #000; cursor: pointer; transition: 0.3s; z-index: 10; }
-        .btn-remove:hover { background: #000; color: #fff; border-color: #000; text-decoration: none; }
 
-        .empty-state { text-align: center; padding: 100px 20px; }
-        .empty-state i { font-size: 4rem; color: #e5e5e5; margin-bottom: 20px; }
-        .empty-state p { font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; color: #555; }
-        .btn-shop { background: transparent; border: 1px solid #000; color: #000; padding: 10px 30px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400; transition: 0.3s; display: inline-block; margin-top: 20px; }
-        .btn-shop:hover { background: #000; color: #fff; text-decoration: none; }
+        .zara-favorite-card { display: flex; flex-direction: column; position: relative; margin-bottom: 40px; transition: all 0.3s ease; border: 1px solid transparent; }
+        .zara-favorite-card:hover { border-color: #f0f0f0; }
+
+        .img-wrapper { background: #fafafa; height: 380px; display: flex; align-items: center; justify-content: center; padding: 30px; position: relative; overflow: hidden; }
+        .img-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.6s ease; }
+        .zara-favorite-card:hover .img-wrapper img { transform: scale(1.05); }
+
+
+        .btn-remove-zara { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: #999; font-size: 1.2rem; cursor: pointer; transition: all 0.3s ease; z-index: 10; text-decoration: none; }
+        .btn-remove-zara:hover { color: #000; transform: scale(1.1); text-decoration: none; }
+
+
+        .zara-product-info { text-align: center; padding: 25px 10px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .zara-product-name { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 10px; color: #000; }
+        .zara-product-price { font-size: 0.75rem; color: #666; font-weight: 400; letter-spacing: 1px; margin-bottom: 25px; }
+
+        .btn-zara-dark { background: #000; color: #fff; border: 1px solid #000; padding: 15px; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; display: block; width: 100%; transition: all 0.3s ease; text-decoration: none; border-radius: 0; }
+        .btn-zara-dark:hover { background: #fff; color: #000; text-decoration: none; }
+
+
+        .empty-state { text-align: center; padding: 80px 20px; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f0f0f0; margin-top: 40px; }
+        .empty-state i { font-size: 3rem; color: #000; margin-bottom: 25px; opacity: 0.1; }
+        .empty-state p { font-size: 0.85rem; font-weight: 400; letter-spacing: 2px; color: #555; text-transform: uppercase; margin-bottom: 30px; }
+
+        .btn-zara-outline { background: transparent; border: 1px solid #000; color: #000; padding: 15px 40px; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; transition: all 0.3s ease; display: inline-block; text-decoration: none; border-radius: 0; }
+        .btn-zara-outline:hover { background: #000; color: #fff; text-decoration: none; }
+
+
+        .trust-badges-footer { background-color: #fafafa; padding: 80px 0; border-top: 1px solid #e5e5e5; margin-top: auto; }
+        .trust-item-footer { padding: 0 40px; margin-bottom: 30px; text-align: center; border-right: 1px solid #e5e5e5; }
+        .trust-item-footer:last-child { border-right: none; }
+        .trust-icon-footer { font-size: 1.8rem; color: #000; margin-bottom: 25px; }
+        .trust-item-footer h6 { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: #000; margin-bottom: 15px; }
+        .trust-item-footer p { font-size: 0.8rem; color: #666; font-weight: 300; line-height: 1.8; margin: 0; }
+
+        .footer-extins { background-color: #000; color: #fff; padding: 80px 0 40px 0; font-size: 0.8rem; }
+        .footer-col h6 { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 30px; font-weight: 500; color: #fff; }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul li a { color: #aaa; text-decoration: none; transition: 0.3s; font-weight: 300; letter-spacing: 1px; font-size: 0.75rem; text-transform: uppercase; }
+        .footer-col ul li a:hover { color: #fff; }
+
+        .newsletter-input { background: transparent; border: none; border-bottom: 1px solid #555; color: #fff; padding: 12px 0; width: 75%; outline: none; transition: 0.3s; font-weight: 300; font-size: 0.8rem; border-radius: 0; }
+        .newsletter-input:focus { border-bottom: 1px solid #fff; }
+        .newsletter-btn { background: transparent; border: none; color: #fff; cursor: pointer; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; padding: 0 0 0 15px; border-radius: 0; }
+        .footer-bottom { border-top: 1px solid #222; margin-top: 60px; padding-top: 30px; text-align: center; color: #888; font-size: 0.65rem; letter-spacing: 3px; font-weight: 400; text-transform: uppercase; }
+
+        @media (max-width: 991px) {
+            .trust-item-footer { border-right: none; padding: 0 20px; }
+        }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand text-white" th:href="@{/}"><i class="fas fa-fingerprint" style="color: #fff;"></i> SecureCommerce</a>
-        <div class="navbar-nav ml-auto d-flex align-items-center">
-            <a class="nav-link mr-3" th:href="@{/favorites}">
-                <i class="fas fa-heart"></i> Favorite (<span th:text="${favorites.size()}">0</span>)
-            </a>
-            <a class="nav-link cart-link" th:href="@{/cart}">
-                <i class="fas fa-shopping-bag"></i> Coșul Meu (<span th:text="${cartCount}">0</span>)
-            </a>
-            <a class="nav-link ml-3" th:href="@{/admin}"><i class="fas fa-cogs"></i> Admin</a>
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" th:href="@{/}">GET CREATIVE</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border:none;">
+            <i class="fas fa-bars" style="color: #000;"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto align-items-center">
+                <li class="nav-item mr-3"><a class="nav-link" th:href="@{/favorites}" style="font-weight: 600; color: #000 !important; border-bottom: 1px solid #000;">FAVORITE (<span th:text="${favorites != null ? favorites.size() : 0}">0</span>)</a></li>
+                <li class="nav-item mr-3"><a class="nav-link cart-link" th:href="@{/cart}">COȘUL MEU (<span th:text="${cartCount}">0</span>)</a></li>
+                <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/login}">AUTENTIFICARE</a></li>
+                <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/register}">ÎNREGISTRARE</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><span class="nav-link" style="color: #000 !important;">SALUT, <strong sec:authentication="name" style="font-weight: 600;">USER</strong></span></li>
+                <li class="nav-item" sec:authorize="hasRole('ROLE_ADMIN')"><a class="nav-link" th:href="@{/admin}">ADMIN PANEL</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link text-danger" th:href="@{/logout}">IEȘIRE</a></li>
+            </ul>
         </div>
     </div>
 </nav>
 
-<div class="container">
-    <h1 class="page-title">Produse Favorite</h1>
+<div class="container-main mx-auto px-4">
+    <h1 class="page-title">Favorite</h1>
 
-    <div th:if="${favorites.isEmpty()}" class="empty-state">
+    <div th:if="${favorites == null || favorites.isEmpty()}" class="empty-state">
         <i class="far fa-heart"></i>
-        <p>Nu ai salvat încă niciun produs la favorite.</p>
-        <a th:href="@{/shop}" class="btn-shop">Înapoi la Magazin</a>
+        <p>Nu aveți articole salvate.</p>
+        <a th:href="@{/shop}" class="btn-zara-outline">Explorați Colecția</a>
     </div>
 
-    <div class="row" th:if="${!favorites.isEmpty()}">
-        <div class="col-md-3 col-sm-6 mb-4" th:each="product : ${favorites}">
-            <div class="favorite-card">
-                <a th:href="@{/favorites/remove/{id}(id=${product.id})}" class="btn-remove" title="Șterge de la favorite">
-                    <i class="fas fa-times"></i>
-                </a>
+    <div class="row" th:if="${favorites != null && !favorites.isEmpty()}">
+        <div class="col-lg-3 col-md-4 col-sm-6" th:each="product : ${favorites}">
+            <div class="zara-favorite-card">
 
-                <div class="img-container">
-                    <img th:src="@{${'/productImages/' + product.imageName}}" alt="Imagine produs">
+                <div class="img-wrapper">
+                    <a th:href="@{/favorites/remove/{id}(id=${product.id})}" class="btn-remove-zara" title="Elimină">
+                        <i class="fas fa-times"></i>
+                    </a>
+
+                    <img th:src="@{${'/productImages/' + product.imageName}}" th:alt="${product.name}">
                 </div>
 
-                <div class="card-body-custom">
+                <div class="zara-product-info">
                     <div>
-                        <h5 class="product-name" th:text="${product.name}">Nume Produs</h5>
-                        <p class="product-price" th:text="|${product.price} RON|">0.0 RON</p>
+                        <p class="zara-product-name" th:text="${product.name}">Nume Produs</p>
+                        <p class="zara-product-price" th:text="${product.price} + ' RON'">0 RON</p>
                     </div>
-                    <a th:href="@{/shop/viewproduct/{id}(id=${product.id})}" class="btn-view">Vezi & Personalizează</a>
+                    <a th:href="@{/shop/viewproduct/{id}(id=${product.id})}" class="btn-zara-dark">Personalizează</a>
                 </div>
+
             </div>
         </div>
     </div>
 </div>
+
+<div class="trust-badges-footer">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 trust-item-footer">
+                <h6>PLĂȚI CRIPTATE SSL</h6>
+                <p>Datele cardului tău sunt protejate prin cele mai înalte standarde de securitate.</p>
+            </div>
+            <div class="col-md-4 trust-item-footer">
+                <h6>PROTECȚIE WAF ACTIVE</h6>
+                <p>Platformă monitorizată 24/7 împotriva atacurilor cibernetice.</p>
+            </div>
+            <div class="col-md-4 trust-item-footer">
+                <h6>DESIGN AI INTEGRAT</h6>
+                <p>Algoritmi avansați pentru generarea modelelor grafice unice, în timp real.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer-extins">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 footer-col">
+                <h6>Asistență Clienți</h6>
+                <ul>
+                    <li><a href="#">Contactați-ne</a></li>
+                    <li><a href="#">Ghid de Personalizare</a></li>
+                    <li><a href="#">Politica de Retur</a></li>
+                    <li><a href="#">Întrebări Frecvente</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6 footer-col">
+                <h6>Securitate Cibernetică</h6>
+                <ul>
+                    <li><a href="#">Protecția Datelor (GDPR)</a></li>
+                    <li><a th:href="@{/admin/security-logs}">Jurnal Securitate & Audit</a></li>
+                    <li><a th:href="@{/admin/simulator}">Arhitectură de Securitate WAF</a></li>
+                    <li><a href="#">Termeni și Condiții</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-12 footer-col">
+                <h6>Newsletter</h6>
+                <p style="color: #999; font-size: 0.75rem; margin-bottom: 25px; font-weight: 300; line-height: 1.8;">Fii la curent cu ultimele noastre inovații AI și colecții exclusive.</p>
+                <form onsubmit="event.preventDefault(); alert('Abonare confirmată cu succes!');">
+                    <input type="email" class="newsletter-input" placeholder="Adresa ta de email..." required>
+                    <button type="submit" class="newsletter-btn">Trimite <i class="fas fa-arrow-right ml-2"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 PLATFORMĂ E-COMMERCE SECURIZATĂ & INTEGRATĂ CU AI. PROIECT DE LICENȚĂ.
+        </div>
+    </div>
+</footer>
 
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>

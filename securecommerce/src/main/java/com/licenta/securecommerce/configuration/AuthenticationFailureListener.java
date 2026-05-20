@@ -17,15 +17,12 @@ public class AuthenticationFailureListener implements ApplicationListener<Authen
 
     @Override
     public void onApplicationEvent(AuthenticationFailureBadCredentialsEvent e) {
-        // Extragem request-ul HTTP pentru a afla IP-ul
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
-        String ip = request.getRemoteAddr();
 
+        String ip = request.getRemoteAddr();
         if (ip.equals("0:0:0:0:0:0:0:1")) {
             ip = "127.0.0.1";
         }
-
-        // Trimitem IP-ul către serviciul de numărare
         loginAttemptService.loginFailed(ip);
     }
 }

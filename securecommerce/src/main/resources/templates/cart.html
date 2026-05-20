@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* BAZA ZARA MINIMALISTĂ */
+
         body { background: #ffffff; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; color: #000; }
 
-        /* NAVBAR SIMPLIFICAT */
+
         .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
         .navbar-brand-minimal { font-weight: 600; font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; margin: 0 auto; }
         .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
@@ -19,16 +19,16 @@
 
         .container-main { flex: 1; margin-top: 50px; margin-bottom: 80px; max-width: 1200px; width: 100%; }
 
-        /* TITLU PAGINĂ */
+
         .page-title { font-weight: 300; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 30px; color: #000; }
 
-        /* BARĂ PROGRES LIVRARE GRATUITĂ */
+
         .free-shipping-wrapper { margin-bottom: 40px; background: #fafafa; padding: 20px; border: 1px solid #f0f0f0; text-align: center; }
         .free-shipping-text { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000; margin-bottom: 15px; font-weight: 300; }
         .progress-bar-bg { background: #e5e5e5; height: 2px; width: 100%; max-width: 500px; margin: 0 auto; position: relative; }
         .progress-bar-fill { background: #000; height: 100%; width: 0%; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 
-        /* LISTA PRODUSELOR */
+
         .cart-items-container { border-top: 1px solid #000; }
         .cart-item { display: flex; padding: 30px 0; border-bottom: 1px solid #e5e5e5; position: relative; }
 
@@ -41,7 +41,7 @@
 
         .cart-item-price { font-size: 1.1rem; font-weight: 600; color: #000; }
 
-        /* SELECTOR CANTITATE NOU PENTRU LUXURY E-COMMERCE */
+
         .quantity-wrapper { display: flex; align-items: center; margin-top: 5px; margin-bottom: 15px; }
         .qty-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-right: 15px; }
         .qty-control { display: flex; border: 1px solid #e5e5e5; align-items: center; background: #fff; }
@@ -49,20 +49,20 @@
         .qty-btn:hover { background: #fafafa; color: #000; text-decoration: none; }
         .qty-val { width: 35px; text-align: center; font-size: 0.8rem; font-weight: 600; color: #000; }
 
-        /* BUTOANE ACȚIUNE PRODUSE (Favorite & Șterge) */
+
         .cart-actions { display: flex; gap: 25px; margin-top: auto; padding-top: 15px; }
         .btn-action { background: transparent; color: #999; border: none; padding: 0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
         .btn-action:hover { color: #000; text-decoration: none; }
         .btn-action.delete:hover { color: #d9534f; }
 
-        /* SUMAR COMANDĂ (STICKY) */
+
         .summary-wrapper { position: sticky; top: 40px; background: #fafafa; padding: 40px; }
         .summary-title { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #000; margin-bottom: 30px; border-bottom: 1px solid #e5e5e5; padding-bottom: 15px; }
 
         .summary-row { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; color: #555; margin-bottom: 15px; }
         .summary-row.total { border-top: 1px solid #000; padding-top: 20px; margin-top: 10px; font-weight: 600; color: #000; font-size: 1.1rem; }
 
-        /* SECȚIUNE COD PROMOȚIONAL */
+
         .promo-section { margin-top: 30px; border-top: 1px solid #e5e5e5; padding-top: 25px; }
         .promo-toggle { color: #000; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; display: flex; justify-content: space-between; align-items: center; }
         .promo-toggle:hover { color: #000; text-decoration: none; }
@@ -71,21 +71,21 @@
         .promo-input-group input::placeholder { color: #ccc; }
         .promo-input-group button { background: transparent; border: none; color: #000; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; padding: 0 10px; }
 
-        /* BUTON CHECKOUT */
+
         .btn-checkout { background: #000; color: #fff; border: 1px solid #000; padding: 18px; font-weight: 400; border-radius: 0; width: 100%; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; margin-top: 30px; display: block; text-align: center; }
         .btn-checkout:hover { background: #fff; color: #000; text-decoration: none; }
 
-        /* SECURITY BADGE */
+
         .checkout-security { text-align: center; margin-top: 20px; font-size: 0.65rem; color: #666; text-transform: uppercase; letter-spacing: 1px; line-height: 1.6; }
         .checkout-security i { color: #000; margin-right: 5px; }
 
-        /* EMPTY STATE */
+
         .empty-cart { text-align: center; padding: 100px 20px; }
         .empty-cart h3 { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; color: #000; }
         .btn-outline-zara { background: transparent; color: #000; border: 1px solid #000; padding: 15px 40px; font-weight: 400; border-radius: 0; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; display: inline-block; text-decoration: none; }
         .btn-outline-zara:hover { background: #000; color: #fff; text-decoration: none; }
 
-        /* FOOTER SIMPLU */
+
         .footer-minimal { border-top: 1px solid #f0f0f0; padding: 30px 0; text-align: center; margin-top: auto; font-weight: 300; letter-spacing: 2px; font-size: 0.65rem; color: #999; text-transform: uppercase; }
 
         @media (max-width: 991px) {
@@ -102,7 +102,7 @@
 
 <div class="navbar-minimal">
     <a th:href="@{/shop}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Continuă cumpărăturile</a>
-    <a th:href="@{/}" class="navbar-brand-minimal">SECURECOMMERCE</a>
+    <a th:href="@{/}" class="navbar-brand-minimal">GET CREATIVE</a>
 </div>
 
 <div class="container-main mx-auto px-4">
@@ -254,7 +254,7 @@
 
 <script th:inline="javascript">
     document.addEventListener("DOMContentLoaded", function() {
-        // Preia datele direct din backend prin Thymeleaf + Global Settings
+
         let cartTotal = /*[[${total}]]*/ 0;
         let freeShippingThreshold = /*[[${globalSettings.freeDeliveryThreshold}]]*/ 250.00;
         let shippingCost = /*[[${globalSettings.standardDeliveryFee}]]*/ 20.00;
@@ -268,12 +268,12 @@
             let percentage = (cartTotal / freeShippingThreshold) * 100;
             if (percentage > 100) percentage = 100;
 
-            // Animăm bara de progres
+
             setTimeout(() => {
                 progressBar.style.width = percentage + '%';
             }, 300);
 
-            // Verificăm dacă a atins pragul
+
             if (cartTotal >= freeShippingThreshold) {
                 shippingText.innerHTML = `Felicitări! Beneficiezi de <strong>livrare standard gratuită</strong>.`;
                 shippingCostLabel.innerHTML = `Gratuit`;
@@ -283,7 +283,7 @@
                 shippingText.innerHTML = `Mai adaugă produse de <strong>${remaining} RON</strong> pentru livrare gratuită.`;
                 shippingCostLabel.innerHTML = `${shippingCost} RON`;
 
-                // Actualizăm totalul final adăugând transportul
+
                 let finalTotal = (cartTotal + shippingCost).toFixed(2);
                 finalTotalDisplay.innerHTML = `${finalTotal} RON`;
             }

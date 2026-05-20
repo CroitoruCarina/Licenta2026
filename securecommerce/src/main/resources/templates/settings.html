@@ -7,20 +7,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    /* BAZA MINIMALISTĂ ZARA */
+
     body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* NAVBAR SIMPLIFICAT */
+
     .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
     .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
     .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
     .back-link { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; text-decoration: none; transition: 0.3s; }
     .back-link:hover { color: #000; text-decoration: none; }
 
-    /* HEADER PAGINĂ */
+
     .page-title { font-weight: 300; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; margin-top: 40px; margin-bottom: 40px; color: #000; text-align: center; }
 
-    /* FORMULAR MINIMALIST */
+
     .form-wrapper { max-width: 900px; margin: 0 auto; width: 100%; padding: 0 20px 60px 20px; }
 
     .info-box { border-left: 2px solid #000; padding: 15px 20px; background: #fafafa; margin-bottom: 40px; font-size: 0.8rem; font-weight: 300; line-height: 1.6; color: #333; }
@@ -35,10 +35,10 @@
 
     .text-muted { color: #999 !important; font-size: 0.7rem; font-weight: 300; letter-spacing: 1px; display: block; margin-top: 6px; line-height: 1.5; }
 
-    /* SWITCH PERSONALIZAT */
+
     .custom-control-label { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #000; cursor: pointer; padding-top: 2px; }
 
-    /* BUTON SALVARE */
+
     .btn-zara { background: #000; color: #fff; border: 1px solid #000; border-radius: 0; padding: 18px 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 400; transition: all 0.3s ease; width: 100%; margin-top: 40px; cursor: pointer; }
     .btn-zara:hover { background: #fff; color: #000; }
   </style>
@@ -47,21 +47,21 @@
 
 <div class="navbar-minimal">
   <div class="navbar-brand-minimal">
-    <i class="fas fa-layer-group"></i> Gestiune Magazin
+    Gestiune Magazin
   </div>
   <a th:href="@{/admin}" class="back-link"><i class="fas fa-arrow-left mr-2"></i> Panou Control</a>
 </div>
 
 <div class="form-wrapper">
-  <h2 class="page-title">Configurare Sistem Core</h2>
+  <h2 class="page-title">Configurare Sistem</h2>
 
   <div class="info-box">
-    <strong>Notă Sistem:</strong> Orice modificare efectuată pe această pagină se propagă instantaneu în mediul de producție, afectând securitatea, limitările AI și costurile magazinului.
+    <strong>Notă Administrativă:</strong> Orice modificare efectuată pe această pagină se propagă instantaneu în mediul de producție, afectând securitatea, limitările AI și costurile magazinului.
   </div>
 
   <form th:action="@{/admin/settings/update}" th:object="${settings}" method="post">
 
-    <div class="form-section-title"><i class="fas fa-shield-alt mr-2"></i> 1. Securitate Cibernetică (WAF & IPS)</div>
+    <div class="form-section-title">1. Securitate Cibernetică</div>
     <div class="row">
       <div class="col-md-4 form-group">
         <label>Limită Declanșare IPS</label>
@@ -86,7 +86,7 @@
       </div>
     </div>
 
-    <div class="form-section-title"><i class="fas fa-robot mr-2"></i> 2. Inteligență Artificială (AI Guardrails)</div>
+    <div class="form-section-title">2. Inteligență Artificială</div>
     <div class="row">
       <div class="col-md-8 form-group">
         <label>Token API Privat (Hugging Face / FLUX)</label>
@@ -98,12 +98,12 @@
       </div>
     </div>
     <div class="form-group">
-      <label>Filtru Cuvinte Interzise (AI Blacklist)</label>
+      <label>AI Blacklist</label>
       <textarea class="form-control" th:field="*{aiBlacklistedWords}" rows="2"></textarea>
-      <small class="text-muted">Cuvinte separate prin virgulă care vor respinge automat promptul utilizatorului (ex: nuditate, violență).</small>
+      <small class="text-muted">Cuvinte separate prin virgulă care vor respinge automat promptul utilizatorului.</small>
     </div>
 
-    <div class="form-section-title"><i class="fas fa-shopping-cart mr-2"></i> 3. Parametri E-Commerce & Financiari</div>
+    <div class="form-section-title">3. Parametri E-Commerce & Financiari</div>
     <div class="row">
       <div class="col-md-4 form-group">
         <label>Cota TVA (%)</label>
@@ -119,13 +119,13 @@
       </div>
     </div>
     <div class="form-group">
-      <label>Taxă de Personalizare AI / Sticker (RON)</label>
+      <label>Taxă de Personalizare AI (RON)</label>
       <input type="number" step="0.01" class="form-control" th:field="*{personalizationFee}" required>
     </div>
 
-    <div class="form-section-title"><i class="fas fa-globe mr-2"></i> 4. Control Platformă Publică</div>
+    <div class="form-section-title">4. Control Platformă Publică</div>
     <div class="form-group">
-      <label>Notificare Globală (Announcement Bar)</label>
+      <label>Announcement Bar</label>
       <input type="text" class="form-control" th:field="*{announcementBarText}" required>
       <small class="text-muted">Textul care rulează în partea de sus a magazinului pentru toți clienții.</small>
     </div>

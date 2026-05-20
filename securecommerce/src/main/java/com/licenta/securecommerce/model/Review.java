@@ -18,17 +18,14 @@ public class Review {
 
     private LocalDateTime createdAt;
 
-    // Legătura cu produsul (O recenzie aparține unui singur produs)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id")
     private Product product;
 
-    // Constructor ca să pună data automat când se creează recenzia
     public Review() {
         this.createdAt = LocalDateTime.now();
     }
 
-    // --- Generare Getteri și Setteri ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

@@ -22,28 +22,22 @@ public class IPBlacklistFilter implements Filter {
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
 
-        // 1. PREVENIRE BUCLE INFINITE: Folosim /alertWaf (fără cratimă)
         if (req.getRequestURI().equals("/alertWaf")) {
             chain.doFilter(request, response);
             return;
         }
 
-        // Extragem adresa IP a vizitatorului
-        String clientIp = req.getRemoteAddr();
 
-        // Dacă rulezi pe localhost, IP-ul tău poate apărea ca "0:0:0:0:0:0:0:1". Îl transformăm în IPv4
+        String clientIp = req.getRemoteAddr();
         if (clientIp.equals("0:0:0:0:0:0:0:1")) {
             clientIp = "127.0.0.1";
         }
 
-        // Verificăm dacă IP-ul este pe lista neagră
         if (blacklistedIPRepository.existsByIpAddress(clientIp)) {
-            // REDIRECȚIONARE CĂTRE PAGINA DE ALERTĂ (Adăugăm motivul specific!)
             res.sendRedirect("/alertWaf?type=IP+Blocat+(Brute+Force+%2F+Politica+Securitate)");
-            return; // Oprim procesarea complet aici
+            return;
         }
 
-        // Dacă IP-ul este curat, îl lăsăm să acceseze magazinul normal
         chain.doFilter(request, response);
     }
 }

@@ -7,10 +7,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* BAZA MINIMALISTĂ ZARA */
         body { background-color: #ffffff; font-family: 'Montserrat', sans-serif; color: #000; min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* NAVBAR SIMPLIFICAT */
         .navbar-minimal { padding: 25px 40px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }
         .navbar-brand-minimal { font-weight: 600; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; color: #000; text-decoration: none; display: flex; align-items: center; gap: 10px; }
         .navbar-brand-minimal:hover { color: #000; text-decoration: none; }
@@ -19,15 +17,15 @@
 
         .dashboard-container { padding: 0 20px; max-width: 1300px; margin: 0 auto; width: 100%; flex: 1; }
 
-        /* HEADER PAGINĂ */
+
         .admin-header { padding: 60px 0 50px 0; text-align: center; }
         .admin-header h2 { font-size: 2.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 15px; color: #000; }
         .admin-header p { font-size: 0.85rem; font-weight: 300; letter-spacing: 2px; color: #666; text-transform: uppercase; }
 
-        /* ALERTE */
+
         .alert-success-zara { background: #fafafa; border: 1px solid #000; color: #000; padding: 15px; text-align: center; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 40px; }
 
-        /* STATISTICI TOP (Fără carduri, design curat) */
+
         .stats-row { border-top: 1px solid #000; border-bottom: 1px solid #000; padding: 40px 0; margin-bottom: 60px; }
         .stat-block { text-align: center; border-right: 1px solid #f0f0f0; }
         .stat-block:last-child { border-right: none; }
@@ -35,16 +33,16 @@
         .stat-block h3 { font-weight: 300; font-size: 2.5rem; margin-bottom: 10px; color: #000; }
         .stat-block p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #666; margin: 0; font-weight: 600; }
 
-        /* TITLURI SECȚIUNI */
+
         .section-title { color: #000; font-size: 1.2rem; font-weight: 300; margin-top: 60px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 4px; text-align: center; }
 
-        /* CARDURI GENERALE (Margini ascuțite, padding mare) */
+
         .card-zara { border: 1px solid #e5e5e5; background: #fff; transition: border-color 0.3s ease; padding: 40px 30px; height: 100%; display: flex; flex-direction: column; }
         .card-zara:hover { border-color: #000; }
         .card-title-zara { font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: #000; }
         .card-text-zara { color: #555; font-size: 0.85rem; line-height: 1.8; font-weight: 300; flex-grow: 1; margin-bottom: 30px; }
 
-        /* BUTOANE ZARA STYLE */
+
         .btn-group-custom { display: flex; gap: 15px; flex-wrap: wrap; }
         .btn-zara { background: #000; color: #fff; border: 1px solid #000; padding: 12px 25px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-align: center; flex: 1; text-decoration: none; }
         .btn-zara:hover { background: #fff; color: #000; text-decoration: none; }
@@ -52,11 +50,11 @@
         .btn-zara-outline { background: #fff; color: #000; border: 1px solid #000; padding: 12px 25px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; transition: all 0.3s ease; text-align: center; flex: 1; text-decoration: none; }
         .btn-zara-outline:hover { background: #000; color: #fff; text-decoration: none; }
 
-        /* GRAFICE */
+
         .chart-container { border: 1px solid #e5e5e5; padding: 30px; }
         .chart-header { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; color: #000; text-align: center; }
 
-        /* FOOTER ADMIN */
+
         .admin-footer { text-align: center; padding: 50px 0; border-top: 1px solid #f0f0f0; margin-top: 60px; display: flex; justify-content: center; gap: 20px; }
         .admin-footer .btn-zara, .admin-footer .btn-zara-outline { flex: none; width: 250px; }
 
@@ -72,7 +70,7 @@
 
 <div class="navbar-minimal">
     <div class="navbar-brand-minimal">
-        GetCreative Admin
+        GET CREATIVE ADMIN
     </div>
 </div>
 
@@ -227,7 +225,6 @@
 <script th:inline="javascript">
     /*<![CDATA[*/
 
-    // 1. GRAFICUL DE VÂNZĂRI (MONOCROM)
     const dynamicLabels = /*[[${daysLabels}]]*/ ['Luni', 'Marti'];
     const dynamicData = /*[[${salesData}]]*/ [0, 0];
 
@@ -254,7 +251,7 @@
         }
     });
 
-    // 2. GRAFICUL DE SECURITATE (DINAMIC ȘI MONOCROM)
+
     const dynamicSecurityLabels = /*[[${securityLabels}]]*/ ['Sistem Curat'];
     const dynamicSecurityData = /*[[${securityData}]]*/ [1];
 

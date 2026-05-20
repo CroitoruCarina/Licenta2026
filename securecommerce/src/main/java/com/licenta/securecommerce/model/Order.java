@@ -4,33 +4,29 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "customer_orders") // Evităm numele "orders" pentru că e cuvânt rezervat în SQL
+@Table(name = "customer_orders")
 public class Order {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String customerName;
     private String email;
     private String address;
     private double totalAmount;
 
-    private String orderStatus; // "Nouă", "În procesare", "Expediată"
+    private String orderStatus;
     private java.time.LocalDateTime orderDate = java.time.LocalDateTime.now();
 
     @Column(length = 1000)
-    private String orderDetails; // Aici salvăm un text scurt cu ce conține comanda (ex: 1x Tricou alb)
+    private String orderDetails;
 
-    private String customDesignImage; // Numele pozei personalizate ca să știi ce să printezi
+    private String customDesignImage;
 
-    // --- Constructor implicit ---
     public Order() {
         this.orderDate = LocalDateTime.now();
         this.orderStatus = "Nouă";
     }
 
-    // --- Getters și Setters ---
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

@@ -13,7 +13,6 @@ public class SecurityWebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // Punem scutul să păzească ABSOLUT TOATE paginile și formularele (/**)
         registry.addInterceptor(securityInterceptor).addPathPatterns("/**");
     }
 }

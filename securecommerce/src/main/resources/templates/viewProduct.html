@@ -5,173 +5,248 @@
     <title>Studio Design - Magazin Secure</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Oswald:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
     <style>
-        /* BAZA ZARA */
-        body { background: #ffffff; min-height: 100vh; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; color: #000; }
+        body
+        { background: #ffffff; min-height: 100vh; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column; color: #000; -webkit-font-smoothing: antialiased; }
 
-        /* NAVBAR */
-        .navbar { background: #000; padding: 15px 20px; box-shadow: none; border-bottom: none; }
-        .navbar-brand { font-weight: 600; font-size: 1.2rem; letter-spacing: 3px; text-transform: uppercase; color: #fff !important; }
-        .navbar-nav .nav-link { font-weight: 300; margin-left: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #fff !important; transition: opacity 0.3s; }
-        .navbar-nav .nav-link:hover { opacity: 0.7; }
-        .cart-link { background: transparent; border: 1px solid #fff; color: #fff !important; padding: 8px 20px; border-radius: 0; display: inline-block; }
+        .navbar
+        { background: #fff; padding: 20px 40px; box-shadow: none; border-bottom: 1px solid #f0f0f0; }
+        .navbar-brand
+        { font-weight: 700; font-size: 1.1rem; letter-spacing: 4px; text-transform: uppercase; color: #000 !important; }
+        .navbar-nav .nav-link
+        { font-weight: 400; margin-left: 25px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #000 !important; transition: color 0.3s; }
+        .navbar-nav .nav-link:hover
+        { color: #666 !important; }
+        .cart-link
+        { border-bottom: 1px solid #000; padding-bottom: 2px; }
 
-        /* CONTAINER LĂRGIT */
-        .container-main { flex: 1; margin-top: 40px; margin-bottom: 80px; max-width: 1700px; width: 100%; }
+        .main-container
+        { flex: 1; margin-top: 50px; margin-bottom: 80px; max-width: 1600px; width: 100%; }
+        .preview-sticky
+        { position: sticky; top: 100px; background: #fafafa; padding: 20px; text-align: center; border: 1px solid #e5e5e5; margin-bottom: 30px; transition: all 0.3s; border-radius: 0; }
+        .preview-sticky:hover
+        { border-color: #000; }
+        .canvas-container
+        { margin: 0 auto !important; box-shadow: none; border-radius: 0; border: none; }
+        .thumb-gallery
+        { margin-top: 25px; display: flex; justify-content: center; gap: 10px; }
+        .thumb-img
+        { width: 70px; height: 70px; object-fit: contain; cursor: pointer; border: 1px solid #e5e5e5; background: #fff; transition: all 0.3s; padding: 5px; opacity: 0.5; border-radius: 0; }
+        .thumb-img:hover, .thumb-img.active-thumb
+        { border-color: #000; opacity: 1; }
 
-        /* STUDIO LAYOUT - CENTRU (CANVAS) */
-        .preview-sticky { position: sticky; top: 100px; background: #fafafa; padding: 30px; text-align: center; border: 1px solid #f0f0f0; margin-bottom: 30px; }
-        .canvas-container { margin: 0 auto !important; box-shadow: none; border-radius: 0; border: none; }
-        .thumbnail-gallery { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
-        .thumb-img { width: 65px; height: 65px; object-fit: contain; cursor: pointer; border: 1px solid transparent; background: #fff; transition: all 0.3s; padding: 5px; opacity: 0.6; }
-        .thumb-img:hover, .thumb-img.active-thumb { border-color: #000; opacity: 1; }
+        .product-header
+        { border-bottom: 1px solid #000; padding-bottom: 25px; margin-bottom: 30px; }
+        .product-title
+        { color: #000; font-size: 1.4rem; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 15px; }
+        .product-price
+        { color: #000; font-size: 1.1rem; font-weight: 500; letter-spacing: 2px; }
+        .badge-custom-dark
+        { background: #000; color: #fff; font-weight: 400; font-size: 0.6rem; padding: 6px 12px; text-transform: uppercase; letter-spacing: 2px; border-radius: 0; }
+        .badge-custom-light
+        { background: transparent; border: 1px solid #000; color: #000; font-weight: 400; font-size: 0.6rem; padding: 6px 12px; text-transform: uppercase; letter-spacing: 2px; border-radius: 0; }
+        .btn-favorite
+        { background: transparent; color: #000; border: none; font-size: 1.3rem; padding: 0; transition: transform 0.3s ease; }
+        .btn-favorite:hover
+        { transform: scale(1.1); }
+        .product-reviews
+        { display: flex; align-items: center; gap: 8px; margin-top: 20px; cursor: pointer; transition: opacity 0.3s; }
+        .product-reviews:hover
+        { opacity: 0.6; }
+        .product-reviews i
+        { font-size: 0.7rem; color: #000; }
+        .product-reviews span
+        { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+        .desc-box p
+        { color: #444; font-size: 0.85rem; line-height: 1.9; font-weight: 300; margin-top: 25px; }
 
-        /* STUDIO LAYOUT - DREAPTA (INFO & CHECKOUT) */
-        .product-header { border-bottom: 1px solid #e5e5e5; padding-bottom: 20px; margin-bottom: 30px; }
-        .product-title { color: #000; font-size: 1.5rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; }
-        .product-price { color: #000; font-size: 1.1rem; font-weight: 600; letter-spacing: 1px; }
-        .badge-custom-dark { background: #000; color: #fff; font-weight: 400; font-size: 0.6rem; padding: 5px 10px; text-transform: uppercase; letter-spacing: 2px; border-radius: 0; }
-        .badge-custom-light { background: #fff; border: 1px solid #e5e5e5; color: #666; font-weight: 400; font-size: 0.6rem; padding: 5px 10px; text-transform: uppercase; letter-spacing: 2px; border-radius: 0; }
-        .btn-favorite { background: transparent; color: #000; border: none; font-size: 1.4rem; padding: 0; transition: transform 0.3s ease; opacity: 0.8; }
-        .btn-favorite:hover { transform: scale(1.1); opacity: 1; }
-        .product-reviews { display: flex; align-items: center; gap: 5px; margin-top: 15px; cursor: pointer; transition: opacity 0.3s; }
-        .product-reviews:hover { opacity: 0.7; }
-        .product-reviews i { font-size: 0.75rem; color: #000; }
-        .product-reviews span { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
-        .desc-box p { color: #555; font-size: 0.85rem; line-height: 1.8; font-weight: 300; margin-top: 20px; }
-
-        /* STUDIO LAYOUT - STÂNGA (UNELTE DESIGN) */
-        .tool-section { padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid #e5e5e5; }
-        .tool-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .section-title { font-weight: 600; color: #000; margin-bottom: 20px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
-        .btn-tool { border: 1px solid #000; border-radius: 0; font-weight: 400; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; padding: 12px 5px; transition: all 0.3s ease; background: transparent; color: #000; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .btn-tool i { font-size: 1.1rem; }
-        .btn-tool:hover { background: #000; color: #fff; }
-
-        .text-format-toolbar { background: #fafafa; border: 1px solid #e5e5e5; padding: 15px; margin-top: 15px; display: none; }
-        .form-control, .btn-outline-dark { border-radius: 0; border-color: #000; font-size: 0.8rem; }
-        .form-control:focus { box-shadow: none; border-color: #000; }
-        .color-picker { width: 35px; height: 35px; padding: 0; border: 1px solid #000; background: transparent; cursor: pointer; border-radius: 0; }
-        .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
-        .color-picker::-webkit-color-swatch { border: none; }
-
-        /* STICKERE - LAYOUT NOU (CATEGORII PE VERTICALĂ ÎN STÂNGA, GRILĂ ÎN DREAPTA) */
-        .sticker-layout-container { display: flex; height: 250px; background: #fff; margin-top: 15px; }
-
-        /* Am păstrat doar o linie fină de demarcație pe dreapta categoriilor */
-        .sticker-sidebar { width: 35%; border-right: 1px solid #f0f0f0; overflow-y: auto; padding: 0; padding-right: 5px; }
-
-        /* Am scos fundalul gri (#fafafa) pentru a se integra perfect în pagina albă */
-        .sticker-content { width: 65%; overflow-y: auto; padding: 0 0 0 20px; background: #fff; }
-
-        .nav-pills-vertical { display: flex; flex-direction: column; padding-left: 0; margin-bottom: 0; list-style: none; }
-        .nav-pills-vertical .nav-link {
-            background: transparent; color: #999; font-weight: 300; font-size: 0.7rem;
-            text-transform: uppercase; letter-spacing: 1.5px; padding: 12px 10px;
-            border-radius: 0; border-left: 2px solid transparent; transition: all 0.3s;
-            text-align: left; width: 100%; display: block; border-bottom: none;
-        }
-        .nav-pills-vertical .nav-link:hover { color: #000; background: transparent; }
-        .nav-pills-vertical .nav-link.active { color: #000; font-weight: 600; border-left: 2px solid #000; background: transparent; }
-
-        .stickers-grid { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
-
-        /* Am scos chenarul fiecărui sticker, apare doar la hover */
-        .emoji-btn { background: #fff; border: 1px solid transparent; padding: 5px; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; width: 60px; height: 60px; }
-        .emoji-btn:hover { border-color: #e5e5e5; transform: scale(1.05); }
-        .emoji-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        /* SCROLLBAR CUSTOM */
-        .custom-scroll::-webkit-scrollbar { width: 4px; }
-        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #dcdcdc; border-radius: 10px; }
-
-        /* AI BOX */
-        .ai-input-group { display: flex; border: 1px solid #000; flex-direction: column; }
-        .ai-input-group input { border: none; border-bottom: 1px solid #e5e5e5; padding: 12px 15px; outline: none; font-size: 0.85rem; font-weight: 300; background: transparent; }
-        .ai-input-group button { background: #000; color: #fff; border: none; padding: 12px; font-weight: 400; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1.5px; transition: background 0.3s; }
-        .ai-input-group button:hover { background: #333; }
-        #aiLoading { background: #fafafa; color: #000; padding: 10px; border: 1px solid #e5e5e5; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 15px; text-align: center; }
-
-        /* SIZES & ADD TO CART */
-        .size-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
-        .size-radio { display: none; }
-        .size-label { border: 1px solid #e5e5e5; padding: 10px 0; width: 42px; text-align: center; font-weight: 400; font-size: 0.8rem; cursor: pointer; color: #000; transition: all 0.3s; }
-        .size-radio:checked + .size-label { border-color: #000; background: #000; color: #fff; }
-        .size-radio:disabled + .size-label { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
-        .price-breakdown { font-size: 0.8rem; color: #666; margin-bottom: 15px; font-weight: 300; text-transform: uppercase; letter-spacing: 1px; }
-        .final-price-display { font-size: 1.2rem; font-weight: 600; color: #000; margin-bottom: 25px; }
-        .btn-add-cart { background: #000; color: #fff; border: 1px solid #000; padding: 18px; font-weight: 400; width: 100%; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; transition: all 0.3s ease; }
-        .btn-add-cart:hover { background: #fff; color: #000; }
-
-        /* ACORDEON & FOOTER REVIEWS */
-        .accordion-zara { margin-top: 30px; border-top: 1px solid #000; }
-        .accordion-zara .card { border: none; border-bottom: 1px solid #e5e5e5; background: transparent; border-radius: 0; }
-        .accordion-zara .card-header { background: transparent; padding: 0; border: none; }
-        .accordion-zara .btn-link { color: #000; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; }
-        .accordion-zara .btn-link:hover { text-decoration: none; }
-        .accordion-zara .card-body { padding: 0 0 20px 0; font-size: 0.8rem; color: #555; line-height: 1.8; font-weight: 300; }
-        .review-item { border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; margin-bottom: 15px; }
-        .review-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .review-stars i { font-size: 0.7rem; color: #000; }
-
-        .recommended-section { border-top: 1px solid #000; padding-top: 60px; margin-top: 80px; }
-        .recommended-title { font-size: 1.2rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin-bottom: 50px; color: #000; }
-        .product-card-mini { text-align: center; cursor: pointer; transition: opacity 0.3s; margin-bottom: 30px; }
-        .product-card-mini:hover { opacity: 0.7; }
-        .product-card-mini .img-placeholder { background: #fafafa; height: 300px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
-
-        .trust-badges-footer { background-color: #fafafa; padding: 70px 0; border-top: 1px solid #e5e5e5; margin-top: 60px; }
-        .trust-item-footer { padding: 0 30px; margin-bottom: 30px; text-align: center; }
-        .trust-icon-footer { font-size: 1.8rem; color: #000; opacity: 0.5; margin-bottom: 20px; }
-        .trust-item-footer h6 { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #000; margin-bottom: 15px; }
-        .trust-item-footer p { font-size: 0.8rem; color: #666; font-weight: 300; line-height: 1.8; margin: 0; }
-        .footer-extins { background-color: #111; color: #fff; padding: 70px 0 30px 0; font-size: 0.8rem; margin-top: auto; }
-        .footer-col h6 { text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.8rem; margin-bottom: 25px; font-weight: 600; color: #fff; }
-        .footer-col ul { list-style: none; padding: 0; margin: 0; }
-        .footer-col ul li { margin-bottom: 12px; }
-        .footer-col ul li a { color: #999; text-decoration: none; transition: 0.3s; font-weight: 300; letter-spacing: 0.5px; }
-        .footer-col ul li a:hover { color: #fff; }
-        .newsletter-input { background: transparent; border: none; border-bottom: 1px solid #444; color: #fff; padding: 10px 0; width: 75%; outline: none; transition: 0.3s; font-weight: 300; font-size: 0.8rem; }
-        .newsletter-input:focus { border-bottom: 1px solid #fff; }
-        .newsletter-btn { background: transparent; border: none; color: #fff; cursor: pointer; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; letter-spacing: 1px; padding: 0 0 0 10px; }
-        .footer-bottom { border-top: 1px solid #222; margin-top: 60px; padding-top: 25px; text-align: center; color: #666; font-size: 0.65rem; letter-spacing: 2px; font-weight: 300; text-transform: uppercase; }
-
-        @media (max-width: 991px) {
+        .tool-section
+        { padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid #f0f0f0; }
+        .tool-section:last-child
+        { border-bottom: none; }
+        .section-title
+        { font-weight: 600; color: #000; margin-bottom: 25px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; }
+        .btn-tool
+        { border: 1px solid #e5e5e5; border-radius: 0 !important; font-weight: 500; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 20px 5px; transition: all 0.3s ease; background: #fff; color: #000; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+        .btn-tool i
+        { font-size: 1.3rem; margin-bottom: 2px; }
+        .btn-tool:hover
+        { border-color: #000; }
+        .text-format-toolbar
+        { background: #fff; border: 1px solid #000; padding: 20px; margin-top: 15px; display: none; }
+        .form-control
+        { border-radius: 0 !important; border: 1px solid #e5e5e5; font-size: 0.8rem; padding: 10px 15px; }
+        .form-control:focus
+        { box-shadow: none; border-color: #000; }
+        .btn-outline-dark
+        { border-radius: 0 !important; border-color: #000; }
+        .color-picker
+        { width: 40px; height: 40px; padding: 0; border: 1px solid #e5e5e5; background: transparent; cursor: pointer; border-radius: 0 !important; }
+        .color-picker::-webkit-color-swatch-wrapper
+        { padding: 0; }
+        .color-picker::-webkit-color-swatch
+        { border: none; }
+        .sticker-layout-container
+        { display: flex; height: 450px; background: #fff; margin-top: 15px; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+        .sticker-sidebar
+        { width: 35%; border-right: 1px solid #e5e5e5; overflow-y: auto; padding-top: 10px; }
+        .sticker-content
+        { width: 65%; overflow-y: auto; padding: 20px; background: #fff; }
+        .nav-pills-vertical .nav-link
+        { background: transparent; color: #999; font-weight: 400; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; padding: 15px 10px; border-radius: 0 !important; border-left: 2px solid transparent; transition: all 0.3s; width: 100%; display: block; }
+        .nav-pills-vertical .nav-link:hover
+        { color: #000; }
+        .nav-pills-vertical .nav-link.active
+        { color: #000; font-weight: 600; border-left: 2px solid #000; background: #fff; }
+        .stickers-grid
+        { display: flex; flex-wrap: wrap; gap: 15px; }
+        .emoji-btn
+        { background: #fff; border: 1px solid #e5e5e5; border-radius: 0 !important; padding: 5px; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; width: 75px; height: 75px; }
+        .emoji-btn:hover
+        { border-color: #000; }
+        .emoji-btn img
+        { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .custom-scroll::-webkit-scrollbar
+        { width: 3px; }
+        .custom-scroll::-webkit-scrollbar-track
+        { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb
+        { background: #ccc; }
+        .ai-input-group
+        { display: flex; border: 1px solid #000; flex-direction: column; background: #fff; }
+        .ai-input-group input
+        { border: none; border-bottom: 1px solid #e5e5e5; padding: 15px; outline: none; font-size: 0.8rem; font-weight: 400; background: transparent; letter-spacing: 1px; border-radius: 0 !important; }
+        .ai-input-group button
+        { background: #000; color: #fff; border: none; padding: 15px; font-weight: 500; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; transition: background 0.3s; border-radius: 0 !important; }
+        .ai-input-group button:hover
+        { background: #333; }
+        #aiLoading
+        { background: #fff; color: #000; padding: 15px; border: 1px solid #000; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 15px; text-align: center; border-radius: 0 !important; }
+        .size-options
+        { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .size-radio
+        { display: none; }
+        .size-label
+        { border: 1px solid #e5e5e5; padding: 12px 0; width: 48px; text-align: center; font-weight: 500; font-size: 0.75rem; cursor: pointer; color: #000; transition: all 0.3s; border-radius: 0 !important; }
+        .size-radio:checked + .size-label
+        { border-color: #000; background: #000; color: #fff; }
+        .size-radio:disabled + .size-label
+        { opacity: 0.2; cursor: not-allowed; text-decoration: line-through; border-color: #f0f0f0; }
+        .price-breakdown
+        { font-size: 0.75rem; color: #666; margin-bottom: 15px; font-weight: 400; text-transform: uppercase; letter-spacing: 1.5px; }
+        .final-price-display
+        { font-size: 1.2rem; font-weight: 600; color: #000; margin-bottom: 30px; letter-spacing: 1px; border-top: 1px solid #f0f0f0; padding-top: 15px; }
+        .btn-add-cart
+        { background: #000; color: #fff; border: 1px solid #000; padding: 20px; font-weight: 500; width: 100%; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 4px; transition: all 0.3s ease; border-radius: 0 !important; }
+        .btn-add-cart:hover
+        { background: #fff; color: #000; }
+        .accordion
+        { margin-top: 40px; border-top: 1px solid #000; }
+        .accordion .card
+        { border: none; border-bottom: 1px solid #e5e5e5; background: transparent; border-radius: 0; }
+        .accordion .card-header
+        { background: transparent; padding: 0; border: none; }
+        .accordion .btn-link
+        { color: #000; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; padding: 25px 0; display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; }
+        .accordion .btn-link:hover
+        { text-decoration: none; color: #666; }
+        .accordion .card-body
+        { padding: 0 0 25px 0; font-size: 0.85rem; color: #444; line-height: 1.9; font-weight: 300; }
+        .review-item
+        { border-bottom: 1px solid #f0f0f0; padding-bottom: 20px; margin-bottom: 20px; }
+        .review-item:last-child
+        { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .review-stars i
+        { font-size: 0.65rem; color: #000; }
+        .recommended-section
+        { border-top: 1px solid #000; padding-top: 80px; margin-top: 80px; }
+        .recommended-title
+        { font-size: 1.3rem; font-weight: 400; letter-spacing: 5px; text-transform: uppercase; text-align: center; margin-bottom: 60px; color: #000; }
+        .product-card
+        { display: block; text-decoration: none; color: #000; margin-bottom: 40px; transition: all 0.3s ease; }
+        .product-card:hover
+        { text-decoration: none; color: #000; }
+        .product-card .img-wrapper
+        { background: #fafafa; border: 1px solid #f0f0f0; height: 380px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; padding: 30px; transition: all 0.3s ease; border-radius: 0; }
+        .product-card:hover .img-wrapper
+        { border-color: #000; background: #fff; }
+        .product-card img
+        { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.5s ease; }
+        .product-card:hover img
+        { transform: scale(1.05); }
+        .product-info
+        { text-align: center; padding: 0 10px; }
+        .product-name
+        { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 8px; color: #000; }
+        .product-price
+        { font-size: 0.75rem; color: #666; font-weight: 400; letter-spacing: 1px; margin: 0; }
+        .trust-badges-footer
+        { background-color: #fafafa; padding: 80px 0; border-top: 1px solid #e5e5e5; margin-top: 80px; }
+        .trust-item-footer
+        { padding: 0 40px; margin-bottom: 30px; text-align: center; border-right: 1px solid #e5e5e5; }
+        .trust-item-footer:last-child
+        { border-right: none; }
+        .trust-icon-footer
+        { font-size: 1.8rem; color: #000; margin-bottom: 25px; }
+        .trust-item-footer h6
+        { font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: #000; margin-bottom: 15px; }
+        .trust-item-footer p
+        { font-size: 0.8rem; color: #666; font-weight: 300; line-height: 1.8; margin: 0; }
+        .footer-extins
+        { background-color: #000; color: #fff; padding: 80px 0 40px 0; font-size: 0.8rem; }
+        .footer-col h6
+        { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 30px; font-weight: 500; color: #fff; }
+        .footer-col ul
+        { list-style: none; padding: 0; margin: 0; }
+        .footer-col ul li
+        { margin-bottom: 15px; }
+        .footer-col ul li a
+        { color: #aaa; text-decoration: none; transition: 0.3s; font-weight: 300; letter-spacing: 1px; font-size: 0.75rem; text-transform: uppercase; }
+        .footer-col ul li a:hover
+        { color: #fff; }
+        .newsletter-input
+        { background: transparent; border: none; border-bottom: 1px solid #555; color: #fff; padding: 12px 0; width: 75%; outline: none; transition: 0.3s; font-weight: 300; font-size: 0.8rem; border-radius: 0 !important; }
+        .newsletter-input:focus
+        { border-bottom: 1px solid #fff; }
+        .newsletter-btn
+        { background: transparent; border: none; color: #fff; cursor: pointer; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; padding: 0 0 0 15px; border-radius: 0 !important; }
+        .footer-bottom
+        { border-top: 1px solid #222; margin-top: 60px; padding-top: 30px; text-align: center; color: #888; font-size: 0.65rem; letter-spacing: 3px; font-weight: 400; text-transform: uppercase; }
+        @media (max-width: 991px)
+        {
+            .trust-item-footer { border-right: none; padding: 0 20px; }
             .preview-sticky { position: relative; top: 0; margin-bottom: 40px; }
-            .trust-badges-footer { padding: 50px 0 20px 0; }
-            .footer-col { margin-bottom: 40px; }
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<nav class="navbar navbar-expand-lg sticky-top">
     <div class="container-fluid px-4">
-        <a class="navbar-brand" th:href="@{/}">SECURECOMMERCE</a>
+        <a class="navbar-brand" th:href="@{/}">GET CREATIVE</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" style="border:none;">
-            <span class="navbar-toggler-icon"></span>
+            <i class="fas fa-bars" style="color: #000;"></i>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ml-auto align-items-center">
-                <li class="nav-item mr-3"><a class="nav-link" th:href="@{/favorites}" style="opacity: 1;">FAVORITE (<span th:text="${favoritesCount}">0</span>)</a></li>
+                <li class="nav-item mr-3"><a class="nav-link" th:href="@{/favorites}">FAVORITE (<span th:text="${favoritesCount}">0</span>)</a></li>
                 <li class="nav-item mr-3"><a class="nav-link cart-link" th:href="@{/cart}">COȘUL MEU (<span th:text="${cartCount}">0</span>)</a></li>
                 <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/login}">AUTENTIFICARE</a></li>
                 <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/register}">ÎNREGISTRARE</a></li>
-                <li class="nav-item" sec:authorize="isAuthenticated()"><span class="nav-link text-white mr-3">SALUT, <strong sec:authentication="name" style="font-weight: 600;">USER</strong></span></li>
-                <li class="nav-item" sec:authorize="hasRole('ROLE_ADMIN')"><a class="nav-link" th:href="@{/admin}" style="border-bottom: 1px solid #fff;">ADMIN PANEL</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><span class="nav-link" style="color: #000 !important;">SALUT, <strong sec:authentication="name" style="font-weight: 600;">USER</strong></span></li>
+                <li class="nav-item" sec:authorize="hasRole('ROLE_ADMIN')"><a class="nav-link" th:href="@{/admin}" style="border-bottom: 1px solid #000;">ADMIN PANEL</a></li>
                 <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link text-danger" th:href="@{/logout}">IEȘIRE</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
-<div class="container-main mx-auto px-4">
+<div class="main-container mx-auto px-4">
     <div class="row">
 
         <div class="col-lg-3 col-md-12 mb-5 order-2 order-lg-1 pr-lg-4">
-
             <div class="tool-section pt-0">
                 <h5 class="section-title">Personalizează</h5>
                 <div class="row px-2">
@@ -195,10 +270,10 @@
                             <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Oswald</option>
                             <option value="Pacifico" style="font-family: 'Pacifico', cursive;">Pacifico</option>
                         </select>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between mt-2">
                             <input type="color" id="textColorSelector" class="color-picker" onchange="changeTextColor(this.value)" value="#000000">
-                            <button id="boldToggleBtn" type="button" class="btn btn-outline-dark" style="height: 35px; width: 45px; padding: 0;" onclick="toggleTextBold()"><i class="fas fa-bold"></i></button>
-                            <button id="italicToggleBtn" type="button" class="btn btn-outline-dark" style="height: 35px; width: 45px; padding: 0;" onclick="toggleTextItalic()"><i class="fas fa-italic"></i></button>
+                            <button id="boldToggleBtn" type="button" class="btn btn-outline-dark" style="height: 40px; width: 45px; padding: 0;" onclick="toggleTextBold()"><i class="fas fa-bold"></i></button>
+                            <button id="italicToggleBtn" type="button" class="btn btn-outline-dark" style="height: 40px; width: 45px; padding: 0;" onclick="toggleTextItalic()"><i class="fas fa-italic"></i></button>
                         </div>
                     </div>
                 </div>
@@ -207,7 +282,6 @@
             <div class="tool-section" th:if="${!stickersByCategory.isEmpty()}">
                 <h5 class="section-title">Colecție Stickere</h5>
                 <div class="sticker-layout-container">
-
                     <div class="sticker-sidebar custom-scroll">
                         <ul class="nav-pills-vertical nav" role="tablist">
                             <li class="nav-item" th:each="entry, stat : ${stickersByCategory}">
@@ -215,7 +289,6 @@
                             </li>
                         </ul>
                     </div>
-
                     <div class="sticker-content custom-scroll">
                         <div class="tab-content" id="sticker-tabs-content">
                             <div th:each="entry, stat : ${stickersByCategory}" class="tab-pane fade" th:classappend="${stat.first} ? 'show active' : ''" th:id="'pane-' + ${stat.index}" role="tabpanel">
@@ -227,20 +300,18 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
             <div class="tool-section border-bottom-0 pb-0">
-                <h5 class="section-title">Asistent AI</h5>
-                <p class="small text-muted mb-3" style="font-weight: 300; line-height: 1.6;">Descrie imaginea dorită, iar inteligența artificială o va genera.</p>
+                <h5 class="section-title">Generare AI</h5>
+                <p class="small text-muted mb-3" style="font-weight: 400; line-height: 1.6;">Descrie conceptul grafic dorit, iar inteligența artificială îl va proiecta.</p>
                 <div class="ai-input-group">
-                    <input type="text" id="aiPrompt" placeholder="Ex: fluture abstract...">
-                    <button type="button" onclick="generateAI()" id="aiButton">Creează</button>
+                    <input type="text" id="aiPrompt" placeholder="Ex: fluture abstract minimalist...">
+                    <button type="button" onclick="generateAI()" id="aiButton">Proiectează</button>
                 </div>
-                <div id="aiLoading" style="display: none;">Procesare...</div>
+                <div id="aiLoading" style="display: none;">Procesare Design...</div>
             </div>
-
         </div>
 
         <div class="col-lg-6 col-md-12 mb-5 order-1 order-lg-2">
@@ -251,15 +322,13 @@
                 <div class="thumbnail-gallery">
                     <img th:if="${product.imageName != null}" th:src="@{${'/productImages/' + product.imageName}}" th:data-image="${product.imageName}" onclick="schimbaFundalCanvas(this)" class="thumb-img active-thumb">
                     <img th:if="${product.imageName2 != null}" th:src="@{${'/productImages/' + product.imageName2}}" th:data-image="${product.imageName2}" onclick="schimbaFundalCanvas(this)" class="thumb-img">
-                    <img th:if="${product.imageName3 != null}" th:src="@{${'/productImages/' + product.imageName3}}" th:data-image="${product.imageName3}" onclick="schimbaFundalCanvas(this)" class="thumb-img">
-                    <img th:if="${product.imageName4 != null}" th:src="@{${'/productImages/' + product.imageName4}}" th:data-image="${product.imageName4}" onclick="schimbaFundalCanvas(this)" class="thumb-img">
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-3 col-md-12 order-3 order-lg-3 pl-lg-3">
+        <div class="col-lg-3 col-md-12 order-3 order-lg-3 pl-lg-4">
             <div class="product-header">
-                <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
                         <span th:if="${product.newProduct}" class="badge-custom-dark mr-2">NOU</span>
                         <span th:if="${product.sku != null && !product.sku.isEmpty()}" class="badge-custom-light"><span th:text="${product.sku}"></span></span>
@@ -289,81 +358,93 @@
                 </div>
             </div>
 
-            <form id="addToCartForm" th:action="@{/addToCart/{id}(id=${product.id})}" method="post">
-                <input type="hidden" name="customImageBase64" id="customImageBase64">
-                <input type="hidden" name="personalizationPrice" id="personalizationPrice" value="0">
+            <div th:with="catName=${product.category != null ? product.category.name.toLowerCase() : ''}, isClothing=${catName.contains('tricou') or catName.contains('hanorac') or catName.contains('bluz') or catName.contains('cămăș') or catName.contains('camas')}">
 
-                <div th:if="${!product.outOfStock}">
-                    <p class="section-title mb-2 mt-4">Alege Mărimea</p>
-                    <div class="size-options">
-                        <input type="radio" name="size" id="sizeXS" value="XS" class="size-radio" th:disabled="${product.stockXS <= 0}">
-                        <label for="sizeXS" class="size-label">XS</label>
-                        <input type="radio" name="size" id="sizeS" value="S" class="size-radio" th:disabled="${product.stockS <= 0}">
-                        <label for="sizeS" class="size-label">S</label>
-                        <input type="radio" name="size" id="sizeM" value="M" class="size-radio" th:disabled="${product.stockM <= 0}">
-                        <label for="sizeM" class="size-label">M</label>
-                        <input type="radio" name="size" id="sizeL" value="L" class="size-radio" th:disabled="${product.stockL <= 0}">
-                        <label for="sizeL" class="size-label">L</label>
-                        <input type="radio" name="size" id="sizeXL" value="XL" class="size-radio" th:disabled="${product.stockXL <= 0}">
-                        <label for="sizeXL" class="size-label">XL</label>
-                    </div>
+                <form id="addToCartForm" th:action="@{/addToCart/{id}(id=${product.id})}" method="post">
+                    <input type="hidden" name="customImageBase64" id="customImageBase64">
+                    <input type="hidden" name="personalizationPrice" id="personalizationPrice" value="0">
 
-                    <div class="price-breakdown mt-4">
-                        <div class="d-flex justify-content-between mb-1">
-                            <span>Produs Bază</span>
-                            <span th:text="${product.price + ' RON'}">0 RON</span>
+                    <div th:if="${!product.outOfStock}">
+                        <div th:if="${isClothing}">
+                            <p class="section-title mb-3 mt-4">Alege Mărimea</p>
+                            <div class="size-options">
+                                <input type="radio" name="size" id="sizeXS" value="XS" class="size-radio" th:disabled="${product.stockXS != null and product.stockXS <= 0}">
+                                <label for="sizeXS" class="size-label">XS</label>
+
+                                <input type="radio" name="size" id="sizeS" value="S" class="size-radio" th:disabled="${product.stockS != null and product.stockS <= 0}">
+                                <label for="sizeS" class="size-label">S</label>
+
+                                <input type="radio" name="size" id="sizeM" value="M" class="size-radio" th:disabled="${product.stockM != null and product.stockM <= 0}">
+                                <label for="sizeM" class="size-label">M</label>
+
+                                <input type="radio" name="size" id="sizeL" value="L" class="size-radio" th:disabled="${product.stockL != null and product.stockL <= 0}">
+                                <label for="sizeL" class="size-label">L</label>
+
+                                <input type="radio" name="size" id="sizeXL" value="XL" class="size-radio" th:disabled="${product.stockXL != null and product.stockXL <= 0}">
+                                <label for="sizeXL" class="size-label">XL</label>
+                            </div>
                         </div>
-                        <div class="d-flex justify-content-between" id="feeDisplay" style="display: none;">
-                            <span>Taxă Personalizare</span>
-                            <span>+<span th:text="${personalizationFee}">50</span> RON</span>
+
+                        <div th:if="${!isClothing}" style="margin-bottom: 25px; margin-top: 15px;">
+                            <input type="hidden" name="size" value="ONE SIZE">
+                            <span style="font-size: 0.75rem; font-weight: 400; letter-spacing: 2px; color: #555; text-transform: uppercase;">Mărime Universală</span>
                         </div>
+
+                        <div class="price-breakdown mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Produs Bază</span>
+                                <span th:text="${product.price + ' RON'}">0 RON</span>
+                            </div>
+                            <div class="d-flex justify-content-between" id="feeDisplay" style="display: none;">
+                                <span>Taxă Personalizare</span>
+                                <span>+<span th:text="${personalizationFee}">50</span> RON</span>
+                            </div>
+                        </div>
+
+                        <div class="final-price-display d-flex justify-content-between align-items-center mt-3">
+                            <span style="font-size: 0.8rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;">Total</span>
+                            <span><span id="finalPrice" th:text="${product.price}">0</span> RON</span>
+                        </div>
+
+                        <button type="button" onclick="saveDesignAndSubmit()" class="btn-add-cart">
+                            Adaugă în Coș
+                        </button>
                     </div>
 
-                    <div class="final-price-display d-flex justify-content-between align-items-center mt-2">
-                        <span style="font-size: 0.8rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase;">Total</span>
-                        <span><span id="finalPrice" th:text="${product.price}">0</span> RON</span>
-                    </div>
+                    <div th:if="${product.outOfStock}" class="p-4 text-center border" style="border-color: #e5e5e5 !important; margin-bottom: 20px; background: #fafafa; border-radius: 0;">
+                        <strong style="letter-spacing: 3px; color: #000;">STOC EPUIZAT</strong><br>
+                        <span class="small text-muted font-weight-light mt-2 d-block">Vom restabili stocul în curând.</span>
+            </div>
 
-                    <button type="button" onclick="saveDesignAndSubmit()" class="btn btn-add-cart">
-                        Adaugă în Coș
-                    </button>
-                </div>
-
-                <div th:if="${product.outOfStock}" class="p-4 text-center border" style="border-color: #000 !important; margin-bottom: 20px;">
-                    <strong style="letter-spacing: 2px;">STOC EPUIZAT</strong><br>
-                    <span class="small text-muted font-weight-light mt-2 d-block">Vom restabili stocul în curând.</span>
-                </div>
-            </form>
-
-            <div class="accordion-zara" id="accordion-reviews">
+            <div class="accordion" id="accordion-reviews">
                 <div class="card">
                     <div class="card-header" id="headingOne">
                         <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne">
-                            Compoziție & Îngrijire <i class="fas fa-chevron-down" style="font-size: 0.6rem;"></i>
+                            Compoziție & Îngrijire <i class="fas fa-plus" style="font-size: 0.7rem; font-weight: 300;"></i>
                         </button>
                     </div>
                     <div id="collapseOne" class="collapse" data-parent="#accordion-reviews">
                         <div class="card-body">
-                            Realizat pentru platforma SecureCommerce. 100% bumbac organic superior. Se spală la mașină la max. 30ºC. Nu utilizați înălbitor. Călcați la max. 110ºC pe dos.
+                            Realizat la standarde înalte de calitate. Respectați instrucțiunile specifice de pe etichetă. Modelele din bumbac se spală la max. 30ºC, fără înălbitor, călcare pe dos la max. 110ºC.
                         </div>
                     </div>
                 </div>
                 <div class="card">
                     <div class="card-header" id="headingTwo">
                         <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseTwo">
-                            Livrare & Retur <i class="fas fa-chevron-down" style="font-size: 0.6rem;"></i>
+                            Livrare & Retur <i class="fas fa-plus" style="font-size: 0.7rem; font-weight: 300;"></i>
                         </button>
                     </div>
                     <div id="collapseTwo" class="collapse" data-parent="#accordion-reviews">
                         <div class="card-body">
-                            Livrare standard în 2-4 zile lucrătoare. Tranzacțiile sunt securizate și monitorizate WAF. Retur gratuit în termen de 14 zile de la primirea comenzii.
+                            Livrare standard în 2-4 zile lucrătoare. Tranzacțiile sunt securizate. Retur gratuit în termen de 14 zile de la primirea comenzii conform politicii platformei.
                         </div>
                     </div>
                 </div>
                 <div class="card border-bottom-0">
                     <div class="card-header" id="headingThree">
                         <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseThree">
-                            Recenzii Clienți <span th:text="${reviews != null ? '(' + reviews.size() + ')' : '(0)'}"></span> <i class="fas fa-chevron-down" style="font-size: 0.6rem;"></i>
+                            Recenzii Clienți <span th:text="${reviews != null ? '(' + reviews.size() + ')' : '(0)'}"></span> <i class="fas fa-plus" style="font-size: 0.7rem; font-weight: 300;"></i>
                         </button>
                     </div>
                     <div id="collapseThree" class="collapse" data-parent="#accordion-reviews">
@@ -377,15 +458,15 @@
                                 Nu există recenzii pentru acest produs. Fii primul care își spune părerea!
                             </div>
                             <div th:each="review : ${reviews}" class="review-item">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <strong style="color: #000; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;" th:text="${review.authorName}">Nume</strong>
-                                    <span class="text-muted" style="font-size: 0.7rem;" th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy')}">Data</span>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <strong style="color: #000; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;" th:text="${review.authorName}">Nume</strong>
+                                    <span class="text-muted" style="font-size: 0.7rem; letter-spacing: 1px;" th:text="${#temporals.format(review.createdAt, 'dd.MM.yyyy')}">Data</span>
                                 </div>
-                                <div class="review-stars mb-2">
+                                <div class="review-stars mb-3">
                                     <i th:each="i : ${#numbers.sequence(1, review.rating)}" class="fas fa-star"></i>
                                     <i th:if="${review.rating < 5}" th:each="i : ${#numbers.sequence(review.rating + 1, 5)}" class="far fa-star"></i>
                                 </div>
-                                <p class="mb-0" style="color: #555; font-size: 0.8rem; font-weight: 300;" th:text="${review.comment}">Comentariu</p>
+                                <p class="mb-0" style="color: #444; font-size: 0.85rem; font-weight: 300;" th:text="${review.comment}">Comentariu</p>
                             </div>
                         </div>
                     </div>
@@ -395,38 +476,32 @@
         </div>
     </div>
 
-    <div class="col-12 recommended-section">
+    <div class="col-12 recommended-section" th:if="${randomProducts != null && !randomProducts.isEmpty()}">
         <h4 class="recommended-title">Ar putea să-ți placă</h4>
-        <div class="row">
-            <div class="col-md-3 col-6 product-card-mini">
-                <div class="img-placeholder"><i class="fas fa-mug-hot fa-3x" style="color: #e5e5e5;"></i></div>
-                <p class="mb-1" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000;">Cană Minimalistă</p>
-                <p style="font-size: 0.8rem; color: #666; font-weight: 600;">29.9 RON</p>
+        <div class="row justify-content-center">
+
+            <div class="col-md-4 col-sm-6" th:each="randProd : ${randomProducts}">
+                <a th:href="@{/shop/viewproduct/{id}(id=${randProd.id})}" class="product-card">
+                    <div class="img-wrapper">
+                        <img th:src="@{${'/productImages/' + randProd.imageName}}" th:alt="${randProd.name}">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-name" th:text="${randProd.name}">Nume Produs</p>
+                        <p class="product-price" th:text="${randProd.price} + ' RON'">0 RON</p>
+                    </div>
+                </a>
             </div>
-            <div class="col-md-3 col-6 product-card-mini">
-                <div class="img-placeholder"><i class="fas fa-mobile-alt fa-3x" style="color: #e5e5e5;"></i></div>
-                <p class="mb-1" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000;">Husă Telefon</p>
-                <p style="font-size: 0.8rem; color: #666; font-weight: 600;">45.0 RON</p>
-            </div>
-            <div class="col-md-3 col-6 product-card-mini">
-                <div class="img-placeholder"><i class="fas fa-image fa-3x" style="color: #e5e5e5;"></i></div>
-                <p class="mb-1" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000;">Tablou Canvas</p>
-                <p style="font-size: 0.8rem; color: #666; font-weight: 600;">89.9 RON</p>
-            </div>
-            <div class="col-md-3 col-6 product-card-mini">
-                <div class="img-placeholder"><i class="fas fa-shopping-bag fa-3x" style="color: #e5e5e5;"></i></div>
-                <p class="mb-1" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: #000;">Tote Bag</p>
-                <p style="font-size: 0.8rem; color: #666; font-weight: 600;">35.0 RON</p>
-            </div>
+
         </div>
     </div>
+
 </div>
 
 <div class="modal fade" id="reviewModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content" style="border-radius: 0; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-            <div class="modal-header" style="border-bottom: 1px solid #e5e5e5; padding: 20px 30px;">
-                <h5 class="modal-title font-weight-light text-uppercase" style="letter-spacing: 2px; font-size: 0.9rem;">Lasă o recenzie</h5>
+        <div class="modal-content" style="border-radius: 0; border: none; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: 1px solid #f0f0f0; padding: 25px 30px;">
+                <h5 class="modal-title font-weight-light text-uppercase" style="letter-spacing: 3px; font-size: 0.9rem;">Lasă o recenzie</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity: 0.5;">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -434,12 +509,12 @@
             <form th:action="@{/shop/viewproduct/{id}/review(id=${product.id})}" method="post">
                 <div class="modal-body p-4">
                     <div class="form-group mb-4">
-                        <label class="small text-uppercase" style="letter-spacing: 1px; color: #000;">Numele tău</label>
-                        <input type="text" name="authorName" class="form-control" style="border: none; border-bottom: 1px solid #000; padding: 10px 0;" required>
+                        <label class="small text-uppercase" style="letter-spacing: 2px; color: #000; font-weight: 500;">Numele tău</label>
+                        <input type="text" name="authorName" class="form-control" style="border: none; border-bottom: 1px solid #000; padding: 10px 0; background: transparent; border-radius: 0;" required>
                     </div>
                     <div class="form-group mb-4">
-                        <label class="small text-uppercase" style="letter-spacing: 1px; color: #000;">Notă (1-5)</label>
-                        <select name="rating" class="form-control" style="border: none; border-bottom: 1px solid #000; padding: 10px 0; cursor: pointer;" required>
+                        <label class="small text-uppercase" style="letter-spacing: 2px; color: #000; font-weight: 500;">Notă (1-5)</label>
+                        <select name="rating" class="form-control" style="border: none; border-bottom: 1px solid #000; padding: 10px 0; cursor: pointer; background: transparent; border-radius: 0;" required>
                             <option value="5">5 Stele - Excelent</option>
                             <option value="4">4 Stele - Foarte Bun</option>
                             <option value="3">3 Stele - Bun</option>
@@ -448,12 +523,12 @@
                         </select>
                     </div>
                     <div class="form-group mb-0">
-                        <label class="small text-uppercase" style="letter-spacing: 1px; color: #000;">Părerea ta</label>
-                        <textarea name="comment" class="form-control" rows="4" style="border: 1px solid #e5e5e5; padding: 15px;" required></textarea>
+                        <label class="small text-uppercase" style="letter-spacing: 2px; color: #000; font-weight: 500;">Părerea ta</label>
+                        <textarea name="comment" class="form-control" rows="4" style="border: 1px solid #e5e5e5; padding: 15px; background: transparent; border-radius: 0;" required></textarea>
                     </div>
                 </div>
-                <div class="modal-footer" style="border-top: none; padding: 0 24px 24px 24px;">
-                    <button type="submit" class="btn-add-cart" style="padding: 15px;">Trimite Recenzia</button>
+                <div class="modal-footer" style="border-top: none; padding: 0 24px 30px 24px;">
+                    <button type="submit" class="btn-add-cart" style="padding: 18px;">Trimite Recenzia</button>
                 </div>
             </form>
         </div>
@@ -464,17 +539,14 @@
     <div class="container">
         <div class="row text-center">
             <div class="col-md-4 trust-item-footer">
-                <i class="fas fa-lock trust-icon-footer"></i>
                 <h6>PLĂȚI CRIPTATE SSL</h6>
                 <p>Datele cardului tău sunt protejate prin cele mai înalte standarde de securitate.</p>
             </div>
             <div class="col-md-4 trust-item-footer">
-                <i class="fas fa-shield-alt trust-icon-footer"></i>
                 <h6>PROTECȚIE WAF ACTIVE</h6>
                 <p>Platformă monitorizată 24/7 împotriva atacurilor cibernetice.</p>
             </div>
             <div class="col-md-4 trust-item-footer">
-                <i class="fas fa-robot trust-icon-footer"></i>
                 <h6>DESIGN AI INTEGRAT</h6>
                 <p>Algoritmi avansați pentru generarea modelelor grafice unice, în timp real.</p>
             </div>
@@ -505,10 +577,10 @@
             </div>
             <div class="col-lg-4 col-md-12 footer-col">
                 <h6>Newsletter</h6>
-                <p style="color: #999; font-size: 0.75rem; margin-bottom: 20px; font-weight: 300;">Fii la curent cu ultimele noastre inovații AI și colecții exclusive.</p>
+                <p style="color: #999; font-size: 0.75rem; margin-bottom: 25px; font-weight: 300; line-height: 1.8;">Fii la curent cu ultimele noastre inovații AI și colecții exclusive.</p>
                 <form onsubmit="event.preventDefault(); alert('Abonare confirmată cu succes!');">
                     <input type="email" class="newsletter-input" placeholder="Adresa ta de email..." required>
-                    <button type="submit" class="newsletter-btn">Trimite <i class="fas fa-arrow-right ml-1"></i></button>
+                    <button type="submit" class="newsletter-btn">Trimite <i class="fas fa-arrow-right ml-2"></i></button>
                 </form>
             </div>
         </div>
@@ -522,7 +594,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 
 <script th:inline="javascript">
-    // LOGICA PREȚURILOR
+
     var isCustomized = false;
     var basePrice = /*[[${product.price}]]*/ 0;
     var personalizationFee = /*[[${personalizationFee}]]*/ 50;
@@ -537,12 +609,21 @@
         }
     }
 
-    // LOGICA CANVAS
+
+    var categoryName = /*[[${product.category != null ? product.category.name : ''}]]*/ '';
+    categoryName = categoryName.toLowerCase();
+
+    var zoomFactor = 1.8;
+
+
+    if (categoryName.includes('tote') || categoryName.includes('saco') || categoryName.includes('soset') || categoryName.includes('șoset') || categoryName.includes('tablou') || categoryName.includes('can')) {
+        zoomFactor = 0.85;
+    }
+
+
     var canvas = new fabric.Canvas('tshirt-canvas');
     var imageName = /*[[${product.imageName}]]*/ 'default.jpg';
     var imageUrl = '/productImages/' + imageName;
-
-    var zoomFactor = 2.2;
 
     fabric.Image.fromURL(imageUrl, function(img) {
         var scale = Math.min(canvas.width / img.width, canvas.height / img.height);
@@ -584,8 +665,8 @@
             toolbar.style.display = 'block';
             document.getElementById('fontFamilySelector').value = activeObj.fontFamily || 'Montserrat';
             document.getElementById('textColorSelector').value = activeObj.fill || '#000000';
-            document.getElementById('boldToggleBtn').style.background = activeObj.fontWeight === 'bold' ? '#e5e5e5' : 'transparent';
-            document.getElementById('italicToggleBtn').style.background = activeObj.fontStyle === 'italic' ? '#e5e5e5' : 'transparent';
+            document.getElementById('boldToggleBtn').style.background = activeObj.fontWeight === 'bold' ? '#f0f0f0' : 'transparent';
+            document.getElementById('italicToggleBtn').style.background = activeObj.fontStyle === 'italic' ? '#f0f0f0' : 'transparent';
         } else {
             toolbar.style.display = 'none';
         }
@@ -640,7 +721,10 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt: prompt })
         }).then(response => response.json()).then(data => {
-            if(data.imageUrl) {
+            if (data.error) {
+            alert(data.error);
+            }
+            else if(data.imageUrl) {
                 fabric.Image.fromURL(data.imageUrl, function(img) {
                     img.scaleToWidth(200);
                     img.set({ originX: 'center', originY: 'center', left: canvas.width / 2, top: canvas.height / 2, transparentCorners: false, cornerColor: '#000', borderColor: '#000', cornerSize: 8 });
@@ -661,7 +745,8 @@
     }
 
     function saveDesignAndSubmit() {
-        if (!document.querySelector('input[name="size"]:checked')) {
+        var sizeSelected = document.querySelector('input[name="size"]:checked') || document.querySelector('input[name="size"][type="hidden"]');
+        if (!sizeSelected) {
             alert("Vă rugăm să selectați o mărime înainte de a adăuga în coș.");
             return;
         }

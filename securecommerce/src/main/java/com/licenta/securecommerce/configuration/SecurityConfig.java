@@ -12,35 +12,37 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-@EnableWebSecurity // activeaza Spring Security pt aplicatie
+@EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired // Spring injecteaza automat serviciul de utilizatori
-    CustomUserDetailService customUserDetailService; // clasa care gestioneaza detaliile utilizatorilor din baza de date
+    @Autowired
+    CustomUserDetailService customUserDetailService;
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception // defineste regulile de securitate
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception
     {
         http
-                .csrf(csrf -> csrf.disable()) // CSRF = Cross-Site Request Forgery - oprit pentru mediul de dezvoltare
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // rute publice fara logare, toata lumea poate accesa
-                        .requestMatchers("/", "/shop/**", "/login", "/error", "/register", "/productImages/**", "/static/**", "/css/**", "/js/**", "/addToCart/**", "/cart/**", "/checkout", "/payNow", "/api/ai/**", "/alertWaf").permitAll()
-                        // rute doar pentru admin
+                        .requestMatchers("/", "/shop/**", "/login", "/error", "/register",
+                                "/productImages/**", "/static/**", "/css/**", "/js/**", "/addToCart/**",
+                                "/cart/**", "/checkout", "/payNow", "/api/ai/**", "/alertWaf").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        // orice alta ruta necesita logare
                         .anyRequest().authenticated()
                 )
+
+
                 .formLogin(form -> form
-                        .loginPage("/login") // URL pag de logare
-                        .loginProcessingUrl("/login") // URL unde se trimite formularul
-                        .defaultSuccessUrl("/", true) // Dupa logare mergem in magazin (Home).
-                        .usernameParameter("email") // FOARTE IMPORTANT: ii spunem lui Spring ca folosim email, nu username
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/", true)
+                        .usernameParameter("email")
                         .passwordParameter("password")
                         .permitAll()
                 )
+
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/login?logout") // dupa logout -> pagina de logare
+                        .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
@@ -50,13 +52,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    public BCryptPasswordEncoder bCryptPasswordEncoder() // cripteaza parolele folosind algoritmul BCrypt
+    public BCryptPasswordEncoder bCryptPasswordEncoder()
     {
         return new BCryptPasswordEncoder();
     }
 
-    // --- SOLUȚIA MODERNĂ PENTRU SPRING BOOT 3 ---
-    // Extragem AuthenticationManager-ul gata configurat de Spring
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
         return authConfig.getAuthenticationManager();

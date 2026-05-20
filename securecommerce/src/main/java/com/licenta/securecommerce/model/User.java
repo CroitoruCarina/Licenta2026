@@ -7,7 +7,7 @@ import java.util.List;
 
 @Entity
 @Data
-@NoArgsConstructor // Lombok va genera un constructor gol
+@NoArgsConstructor
 @Table(name = "users")
 public class User {
     @Id
@@ -32,7 +32,6 @@ public class User {
     )
     private List<Role> roles;
 
-    // Constructor de copiere actualizat
     public User(User user) {
         this.id = user.getId();
         this.firstName = user.getFirstName();

@@ -15,7 +15,6 @@ public class CategoryService {
     @Autowired
     CategoryRepository categoryRepository;
 
-    // Folosim o listă cu litere mici pentru o comparație universală și invincibilă
     private final List<String> STICKER_CATEGORIES = Arrays.asList(
             "stickere", "animale", "citate", "culori", "flori", "fluturi",
             "frunze", "inimi", "mandala", "modele"
@@ -25,7 +24,6 @@ public class CategoryService {
         return categoryRepository.findAll();
     }
 
-    // Filtrul suprem: ignoră majusculele și taie spațiile (trim)
     public List<Category> getAllCategoryExcludingStickers() {
         return categoryRepository.findAll().stream()
                 .filter(c -> c.getName() != null && STICKER_CATEGORIES.stream()
@@ -37,14 +35,10 @@ public class CategoryService {
         categoryRepository.save(category);
     }
 
-    // --- METODE NOI PENTRU EDITARE ȘI ȘTERGERE ---
-
-    // Găsește o categorie după ID
     public Optional<Category> getCategoryById(int id) {
         return categoryRepository.findById(id);
     }
 
-    // Șterge categoria din baza de date
     public void removeCategoryById(int id) {
         categoryRepository.deleteById(id);
     }

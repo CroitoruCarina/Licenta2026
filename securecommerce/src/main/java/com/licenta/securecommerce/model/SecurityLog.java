@@ -13,16 +13,16 @@ public class SecurityLog {
 
     private LocalDateTime timestamp;
 
-    private String attackType; // ex: "XSS", "SQL Injection", "Path Traversal"
+    private String attackType;
 
-    private String ipAddress; // IP-ul de unde a venit atacul
+    private String ipAddress;
 
     @Column(length = 500)
-    private String maliciousPayload; // Ce a incercat hackerul sa scrie (ex: <script>alert(1)</script>)
+    private String maliciousPayload;
 
-    private String endpointVizat; // Pagina unde a incercat atacul (ex: /payNow sau /shop)
+    private String endpointVizat;
 
-    private String severity; // "HIGH", "MEDIUM", "LOW"
+    private String severity;
 
     public SecurityLog() {
         this.timestamp = LocalDateTime.now();
@@ -37,7 +37,7 @@ public class SecurityLog {
         this.severity = severity;
     }
 
-    // --- Getters și Setters ---
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

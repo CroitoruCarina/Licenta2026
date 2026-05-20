@@ -12,8 +12,6 @@ public class GlobalSettingsAdvice {
     @Autowired
     private StoreSettingsRepository storeSettingsRepository;
 
-    // Această metodă rulează automat înainte de ORICE pagină
-    // și trimite setările sub numele de "globalSettings" către HTML
     @ModelAttribute("globalSettings")
     public StoreSettings getGlobalSettings() {
         return storeSettingsRepository.findById(1).orElse(new StoreSettings());

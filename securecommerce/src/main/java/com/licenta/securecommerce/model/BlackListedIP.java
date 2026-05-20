@@ -15,6 +15,6 @@ public class BlackListedIP {
     private Long id;
 
     private String ipAddress;
-    private String reason; // Motivul blocării (ex: "Atac SQL Injection")
+    private String reason;
     private LocalDateTime dateAdded = LocalDateTime.now();
 }

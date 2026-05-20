@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SecurityLogRepository extends JpaRepository<SecurityLog, Long> {
-    // Aici putem adăuga ulterior metode de filtrare (ex: găsește toate atacurile XSS)
+
 }
