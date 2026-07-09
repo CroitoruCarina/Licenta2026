@@ -13,12 +13,12 @@ public class StoreSettings {
     private Double personalizationFee = 15.0;
 
     @Column(length = 500)
-    private String hfApiToken = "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";
+    private String hfApiToken = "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";
 
     private Integer aiGenerationLimitPerUser = 5;
 
     @Column(length = 2000)
-    private String aiBlacklistedWords = "nude, sex, porn, guns, penis, naked, explicit, erotica, bdsm, vagina, breasts, boobs, asshole, slut, whore, bondage, blood, bloody, kill, murder, knife, weapon, decapitate, dead, slaughter, terror, explosion, war, gore, nazi, swastika, racist, slave, fascism, terrorist, hitler, kkk, trump, biden, putin, propaganda, politician, election ";
+    private String aiBlacklistedWords = "nude, guns, blood, kill, murder, knife, weapon, decapitate, dead, war, racist, propaganda, politician, election ";
 
     private Integer ipsTriggerLimit = 5;
     private Integer banDurationHours = 24;

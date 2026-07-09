@@ -22,6 +22,8 @@ public class CartItem {
     private String size;
     private int quantity = 1;
 
+    private double unitPrice;
+
     @Lob
     @Column(columnDefinition = "LONGTEXT")
     private String customImageBase64;

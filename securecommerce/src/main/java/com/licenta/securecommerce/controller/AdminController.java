@@ -1,5 +1,6 @@
 package com.licenta.securecommerce.controller;
 
+import com.licenta.securecommerce.filter.SecurityInterceptor;
 import com.licenta.securecommerce.model.Category;
 import com.licenta.securecommerce.model.Product;
 import com.licenta.securecommerce.model.Role;
@@ -34,6 +35,9 @@ public class AdminController {
     OrderService orderService;
 
     @Autowired
+    private SecurityInterceptor securityInterceptor;
+
+    @Autowired
     com.licenta.securecommerce.service.SecurityLogService securityLogService;
 
     @Autowired
@@ -51,6 +55,8 @@ public class AdminController {
     @Autowired
     com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
 
+    @Autowired
+    com.licenta.securecommerce.service.ImageSecurityService imageSecurityService;
 
     @GetMapping("/admin")
     public String adminHome(Model model) {
@@ -185,7 +191,10 @@ public class AdminController {
 
         if (!file.isEmpty()) {
             String imageUUID = file.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, "produse", imageUUID), file.getBytes());
+            byte[] sanitizedBytes = imageSecurityService
+                    .sanitizeImage(file.getBytes());
+            Files.write(Paths.get(uploadDir, "produse", imageUUID),
+                    sanitizedBytes);
             product.setImageName("produse/" + imageUUID);
         } else {
             product.setImageName(imgName);
@@ -193,7 +202,10 @@ public class AdminController {
 
         if (file2 != null && !file2.isEmpty()) {
             String imageUUID2 = file2.getOriginalFilename();
-            Files.write(Paths.get(uploadDir, "produse", imageUUID2), file2.getBytes());
+            byte[] sanitizedBytes2 = imageSecurityService
+                    .sanitizeImage(file2.getBytes());
+            Files.write(Paths.get(uploadDir, "produse", imageUUID2),
+                    sanitizedBytes2);
             product.setImageName2("produse/" + imageUUID2);
         } else {
             product.setImageName2(imgName2.isEmpty() ? null : imgName2);
@@ -429,12 +441,32 @@ public class AdminController {
 
 
     @PostMapping("/admin/simulate-attack")
-    public String simulateAttack(@RequestParam("payload") String payload,
-                                 @RequestParam("attackType") String attackType,
-                                 org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
+    public String simulateAttack(
+            @RequestParam("payload") String payload,
+            @RequestParam("attackType") String attackType,
+            jakarta.servlet.http.HttpServletRequest request,
+            org.springframework.web.servlet.mvc.support.RedirectAttributes redirectAttributes) {
 
-        redirectAttributes.addFlashAttribute("message", "Payload trimis: " + payload);
-        redirectAttributes.addFlashAttribute("status", "Atacul a trecut de filtre (Atenție!)");
+        String ip = request.getRemoteAddr();
+
+        if (securityInterceptor.containsXss(payload)) {
+            securityLogService.logAttack("XSS (Cross-Site Scripting)",
+                    ip, payload, "/admin/simulate-attack", "HIGH");
+            redirectAttributes.addFlashAttribute("message",
+                    "Payload XSS detectat și blocat: " + payload);
+            redirectAttributes.addFlashAttribute("status", "BLOCAT DE WAF");
+        } else if (securityInterceptor.containsSqli(payload)) {
+            securityLogService.logAttack("SQL Injection",
+                    ip, payload, "/admin/simulate-attack", "CRITICAL");
+            redirectAttributes.addFlashAttribute("message",
+                    "Payload SQL Injection detectat și blocat: " + payload);
+            redirectAttributes.addFlashAttribute("status", "BLOCAT DE WAF");
+        } else {
+            redirectAttributes.addFlashAttribute("message",
+                    "Payload inofensiv: " + payload);
+            redirectAttributes.addFlashAttribute("status",
+                    "Payload-ul nu a declanșat filtrele WAF");
+        }
 
         return "redirect:/admin/simulator";
     }

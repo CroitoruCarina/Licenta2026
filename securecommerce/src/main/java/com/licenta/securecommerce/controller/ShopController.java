@@ -34,32 +34,15 @@ import java.util.stream.Collectors;
 @Controller
 public class ShopController {
 
-    @Autowired
-    CategoryService categoryService;
-
-    @Autowired
-    ProductService productService;
-
-    @Autowired
-    OrderService orderService;
-
-    @Autowired
-    private ReviewRepository reviewRepository;
-
-    @Autowired
-    StoreSettingsRepository storeSettingsRepository;
-
-    @Autowired
-    private CartItemRepository cartItemRepository;
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private com.licenta.securecommerce.service.ImageSecurityService imageSecurityService;
-
-    @Autowired
-    private com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
+    @Autowired CategoryService categoryService;
+    @Autowired ProductService productService;
+    @Autowired OrderService orderService;
+    @Autowired private ReviewRepository reviewRepository;
+    @Autowired StoreSettingsRepository storeSettingsRepository;
+    @Autowired private CartItemRepository cartItemRepository;
+    @Autowired private UserRepository userRepository;
+    @Autowired private com.licenta.securecommerce.service.ImageSecurityService imageSecurityService;
+    @Autowired private com.licenta.securecommerce.repository.VoucherRepository voucherRepository;
 
     private boolean isMaintenanceActive() {
         StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
@@ -68,7 +51,7 @@ public class ShopController {
 
     @GetMapping({"/", "/shop"})
     public String shop(Model model, Principal principal) {
-        if (isMaintenanceActive()) return "maintenance"; // CHECK MENTENANȚĂ
+        if (isMaintenanceActive()) return "maintenance";
 
         model.addAttribute("categories", categoryService.getAllCategoryExcludingStickers());
         model.addAttribute("products", productService.getAllProductExcludingStickers());
@@ -203,6 +186,13 @@ public class ShopController {
         cartItem.setSize(size);
         cartItem.setQuantity(1);
 
+        StoreSettings settings = storeSettingsRepository.findById(1).orElseGet(StoreSettings::new);
+        double finalUnitPrice = product.getPrice();
+        if (customImageBase64 != null && !customImageBase64.isEmpty()) {
+            finalUnitPrice += settings.getPersonalizationFee();
+        }
+        cartItem.setUnitPrice(finalUnitPrice);
+
         if (customImageBase64 != null && !customImageBase64.isEmpty()) {
             Path produsFinalPath = Paths.get(AdminController.uploadDir, "produsFinal");
             if (!Files.exists(produsFinalPath)) {
@@ -317,7 +307,7 @@ public class ShopController {
         User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
         List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
 
-        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
+        double total = cartItems.stream().mapToDouble(item -> item.getUnitPrice() * item.getQuantity()).sum();
         double discountAmount = 0.0;
 
         com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
@@ -343,7 +333,7 @@ public class ShopController {
         User user = userRepository.findUserByEmail(principal.getName()).orElseThrow();
         List<CartItem> cartItems = cartItemRepository.findAllByUser(user);
 
-        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
+        double total = cartItems.stream().mapToDouble(item -> item.getUnitPrice() * item.getQuantity()).sum();
         double discountAmount = 0.0;
 
         com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
@@ -381,8 +371,7 @@ public class ShopController {
         newOrder.setEmail(telefon);
         newOrder.setAddress((adresa + " " + address).trim());
 
-        double total = cartItems.stream().mapToDouble(item -> item.getProduct().getPrice() * item.getQuantity()).sum();
-
+        double total = cartItems.stream().mapToDouble(item -> item.getUnitPrice() * item.getQuantity()).sum();
         StringBuilder details = new StringBuilder();
         com.licenta.securecommerce.model.Voucher appliedVoucher = (com.licenta.securecommerce.model.Voucher) session.getAttribute("appliedVoucher");
         if (appliedVoucher != null) {

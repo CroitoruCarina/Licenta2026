@@ -16,8 +16,7 @@ public class IPBlacklistFilter implements Filter {
     private BlackListedIPRepository blacklistedIPRepository;
 
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
 
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
@@ -26,7 +25,6 @@ public class IPBlacklistFilter implements Filter {
             chain.doFilter(request, response);
             return;
         }
-
 
         String clientIp = req.getRemoteAddr();
         if (clientIp.equals("0:0:0:0:0:0:0:1")) {
@@ -41,3 +39,6 @@ public class IPBlacklistFilter implements Filter {
         chain.doFilter(request, response);
     }
 }
+
+
+

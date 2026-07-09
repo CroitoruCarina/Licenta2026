@@ -17,11 +17,11 @@ public class AuthenticationFailureListener implements ApplicationListener<Authen
 
     @Override
     public void onApplicationEvent(AuthenticationFailureBadCredentialsEvent e) {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest();
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest(); //ia ip din cererea curenta http
 
         String ip = request.getRemoteAddr();
         if (ip.equals("0:0:0:0:0:0:0:1")) {
-            ip = "127.0.0.1";
+            ip = "127.0.0.1"; //ipv6 - ipv4 pt local
         }
         loginAttemptService.loginFailed(ip);
     }

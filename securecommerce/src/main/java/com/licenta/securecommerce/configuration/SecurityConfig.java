@@ -15,19 +15,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    @Autowired
-    CustomUserDetailService customUserDetailService;
-
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception //se def lantul de filtre prin care trece orice cerere
     {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/shop/**", "/login", "/error", "/register",
                                 "/productImages/**", "/static/**", "/css/**", "/js/**", "/addToCart/**",
-                                "/cart/**", "/checkout", "/payNow", "/api/ai/**", "/alertWaf").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                                "/cart/**", "/checkout", "/payNow", "/api/ai/**", "/alertWaf").permitAll() //lista de rute publice
+                        .requestMatchers("/admin/**").hasRole("ADMIN") //RBAC
                         .anyRequest().authenticated()
                 )
 
@@ -36,7 +33,7 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
                         .defaultSuccessUrl("/", true)
-                        .usernameParameter("email")
+                        .usernameParameter("email") //username = email
                         .passwordParameter("password")
                         .permitAll()
                 )
@@ -44,7 +41,7 @@ public class SecurityConfig {
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
-                        .deleteCookies("JSESSIONID")
+                        .deleteCookies("JSESSIONID") //distruge sesiunea, sterge cookie-ul
                         .permitAll()
                 );
 
@@ -55,10 +52,16 @@ public class SecurityConfig {
     public BCryptPasswordEncoder bCryptPasswordEncoder()
     {
         return new BCryptPasswordEncoder();
-    }
+    } //encoder parole
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
         return authConfig.getAuthenticationManager();
     }
+    //metoda ii cere lui spring mecanismul care verifica daca emailul si parola sunt corecte si i-l preda inapoi
+    //lui spring sa-l tina la dispozitie
+
+    //AuthenticationManager - tipul de obiect pe care il intoarce metoda
+    //(AuthenticationConfiguration authConfig) - parametrii metodei, in acest caz un obiect de tip AuthenticationConfiguration
+    //throws Exception - declara ca metoda ar putea da eroare
 }

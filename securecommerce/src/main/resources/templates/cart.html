@@ -135,7 +135,7 @@
                             </div>
 
                             <div class="cart-item-price">
-                                <span th:text="${item.product.price + ' RON'}">0.00 RON</span>
+                                <span th:text="${item.unitPrice + ' RON'}">0.00 RON</span>
                                 <span th:if="${item.quantity > 1}" style="font-size: 0.75rem; color: #999; font-weight: 300; margin-left: 5px;" th:text="'(x' + ${item.quantity} + ')'"></span>
                             </div>
 

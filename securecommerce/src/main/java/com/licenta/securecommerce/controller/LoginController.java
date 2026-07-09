@@ -32,7 +32,7 @@ public class LoginController {
     @GetMapping("/login")
     public String login() {
         return "login";
-    }
+    } //afiseaza pagina de login
 
     @GetMapping("/register")
     public String registerGet(Model model) {
@@ -58,7 +58,7 @@ public class LoginController {
                 Role r = new Role(); r.setName("ROLE_USER"); return roleRepository.save(r);
             });
             roles.add(userRole);
-        }
+        } // rolurile sunt create lazy
 
         user.setRoles(roles);
 
